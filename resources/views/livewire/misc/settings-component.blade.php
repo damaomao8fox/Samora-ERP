@@ -1,16 +1,16 @@
 <div>
 
   <div class="h4 o-heading py-3 pt-4">
-    Settings
+    {{ __('Settings') }}
   </div>
 
   <div class="mb-3 py-3 px-3 bg-white border o-linear-gradient o-border-radius">
     <h1 class="h5 o-heading o-linear-gradient-text-color pt-2">
       <i class="fas fa-exclamation-circle mr-1"></i>
-      Caution
+      {{ __('Caution') }}
     </h1>
     <div class="">
-      Please be careful while making settings changes.
+      {{ __('Please be careful while making settings changes.') }}
     </div>
   </div>
 
@@ -20,11 +20,11 @@
         {{-- Sales settings --}}
         @if (has_module('shop'))
         <div class="bg-white p-2 mb-3 shadow-sm border rounded-lg">
-          <h2 class="h5 o-heading mt-2">Sale invoice</h2>
+          <h2 class="h5 o-heading mt-2">{{ __('Sale invoice') }}</h2>
           <hr />
           {{-- Sale invoice payment types --}}
           <div class="mb-4">
-            <h3 class="h6 o-heading">Sale invoice payment types</h3>
+            <h3 class="h6 o-heading">{{ __('Sale invoice payment types') }}</h3>
             <div>
               @foreach ($saleInvoicePaymentTypes as $saleInvoicePaymentType)
                 <span class="badge badge-light badge-pill border p-2 mr-2">
@@ -33,7 +33,7 @@
               @endforeach
               <button class="btn btn-light" wire:click="enterMultiMode('createSaleInvoicePaymentType')">
                 <i class="fas fa-plus-circle mr-2"></i>
-                New
+                {{ __('New') }}
               </button>
             </div>
 
@@ -41,7 +41,7 @@
             @if ($multiModes['createSaleInvoicePaymentType'])
               <div class="my-2 p-3 border shadow-sm" style="max-width: 500px;">
                 <div class="form-group">
-                  <label>Name</label>
+                  <label>{{ __('Name') }}</label>
                   <input type="text"
                       class="form-control"
                       wire:model="new_sale_invoice_payment_type_name">
@@ -53,12 +53,12 @@
                   <button type="submit"
                       class="btn btn-success"
                       wire:click="storeSaleInvoicePaymentType">
-                    Submit
+                    {{ __('Submit') }}
                   </button>
                   <button type="submit"
                       class="btn btn-danger"
                       wire:click="exitMultiMode('createSaleInvoicePaymentType')">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 </div>
               </div>
@@ -67,7 +67,7 @@
 
           {{-- Sale invoice additions --}}
           <div class="mb-4">
-            <h3 class="h6 o-heading">Sale invoice additions</h3>
+            <h3 class="h6 o-heading">{{ __('Sale invoice additions') }}</h3>
             <div>
               @foreach ($saleInvoiceAdditionHeadings as $saleInvoiceAdditionHeading)
                 <span class="badge badge-light badge-pill border p-2 mr-2">
@@ -81,14 +81,14 @@
               @endforeach
               <button class="btn btn-light" wire:click="enterMultiMode('createSaleInvoiceAdditionHeading')">
                 <i class="fas fa-plus-circle mr-2"></i>
-                New
+                {{ __('New') }}
               </button>
             </div>
 
             @if ($multiModes['createSaleInvoiceAdditionHeading'])
               <div class="my-2 p-3 border shadow-sm" style="max-width: 500px;">
                 <div class="form-group">
-                  <label>Name</label>
+                  <label>{{ __('Name') }}</label>
                   <input type="text"
                       class="form-control"
                       wire:model="new_sale_invoice_addition_heading_name">
@@ -98,11 +98,11 @@
                 </div>
 
                 <div class="form-group">
-                  <label>Effect</label>
+                  <label>{{ __('Effect') }}</label>
                   <select class="custom-select" wire:model="new_sale_invoice_addition_heading_effect">
                     <option>---</option>
-                      <option value="plus">Plus</option>
-                      <option value="minus">Minus</option>
+                      <option value="plus">{{ __('Plus') }}</option>
+                      <option value="minus">{{ __('Minus') }}</option>
                   </select>
                   @error ('new_sale_invoice_addition_heading_effect')
                     <span class="text-danger">{{ $message }}</span>
@@ -113,12 +113,12 @@
                   <button type="submit"
                       class="btn btn-success"
                       wire:click="storeSaleInvoiceAdditionHeading">
-                    Submit
+                    {{ __('Submit') }}
                   </button>
                   <button type="submit"
                       class="btn btn-danger"
                       wire:click="exitMultiMode('createSaleInvoiceAdditionHeading')">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 </div>
               </div>
@@ -129,9 +129,9 @@
         {{-- Purchase payment types --}}
         <div class="bg-white p-2 mb-3 border shadow-sm rounded-lg">
           <div class="mb-4">
-            <h2 class="h5 o-heading">Purchase</h2>
+            <h2 class="h5 o-heading">{{ __('Purchase') }}</h2>
             <hr />
-            <h3 class="h6 o-heading">Purchase payment types</h3>
+            <h3 class="h6 o-heading">{{ __('Purchase payment types') }}</h3>
             <div>
               @foreach ($purchasePaymentTypes as $purchasePaymentType)
                 <span class="badge badge-light badge-pill border p-2 mr-2">
@@ -140,7 +140,7 @@
               @endforeach
               <button class="btn btn-light" wire:click="enterMultiMode('createPurchasePaymentType')">
                 <i class="fas fa-plus-circle mr-2"></i>
-                New
+                {{ __('New') }}
               </button>
             </div>
 
@@ -148,7 +148,7 @@
             @if ($multiModes['createPurchasePaymentType'])
               <div class="my-2 p-3 border shadow-sm" style="max-width: 500px;">
                 <div class="form-group">
-                  <label>Name</label>
+                  <label>{{ __('Name') }}</label>
                   <input type="text"
                       class="form-control"
                       wire:model="new_purchase_payment_type_name">
@@ -160,11 +160,11 @@
                   <button type="submit"
                       class="btn btn-success"
                       wire:click="storePurchasePaymentType">
-                    Submit
+                    {{ __('Submit') }}
                   </button>
                   <button type="submit"
                       class="btn btn-danger" wire:click="exitMultiMode('createPurchasePaymentType')">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 </div>
               </div>
@@ -173,7 +173,7 @@
 
           {{-- Purchase additions --}}
           <div class="mb-4">
-            <h3 class="h6 o-heading">Purchase additions</h3>
+            <h3 class="h6 o-heading">{{ __('Purchase additions') }}</h3>
             <div>
               @foreach ($purchaseAdditionHeadings as $purchaseAdditionHeading)
                 <span class="badge badge-light badge-pill border p-2 mr-2">
@@ -187,14 +187,14 @@
               @endforeach
               <button class="btn btn-light" wire:click="enterMultiMode('createPurchaseAdditionHeading')">
                 <i class="fas fa-plus-circle mr-2"></i>
-                New
+                {{ __('New') }}
               </button>
             </div>
 
             @if ($multiModes['createPurchaseAdditionHeading'])
               <div class="my-2 p-3 border shadow-sm" style="max-width: 500px;">
                 <div class="form-group">
-                  <label>Name</label>
+                  <label>{{ __('Name') }}</label>
                   <input type="text"
                       class="form-control"
                       wire:model="new_purchase_addition_heading_name">
@@ -204,11 +204,11 @@
                 </div>
 
                 <div class="form-group">
-                  <label>Effect</label>
+                  <label>{{ __('Effect') }}</label>
                   <select class="custom-select" wire:model="new_purchase_addition_heading_effect">
                     <option>---</option>
-                      <option value="plus">Plus</option>
-                      <option value="minus">Minus</option>
+                      <option value="plus">{{ __('Plus') }}</option>
+                      <option value="minus">{{ __('Minus') }}</option>
                   </select>
                   @error ('new_purchase_addition_heading_effect')
                     <span class="text-danger">{{ $message }}</span>
@@ -218,12 +218,12 @@
                   <button type="submit"
                       class="btn btn-success"
                       wire:click="storePurchaseAdditionHeading">
-                    Submit
+                    {{ __('Submit') }}
                   </button>
                   <button type="submit"
                       class="btn btn-danger"
                       wire:click="exitMultiMode('createPurchaseAdditionHeading')">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 </div>
               </div>
@@ -234,9 +234,9 @@
         {{-- Expense payment types --}}
         <div class="bg-white p-2 mb-3 border shadow-sm rounded-lg">
           <div class="mb-4">
-            <h2 class="h5 o-heading">Expense</h2>
+            <h2 class="h5 o-heading">{{ __('Expense') }}</h2>
             <hr />
-            <h3 class="h6 o-heading">Expense payment types</h3>
+            <h3 class="h6 o-heading">{{ __('Expense payment types') }}</h3>
             <div>
               @foreach ($expensePaymentTypes as $expensePaymentType)
                 <span class="badge badge-light badge-pill border p-2 mr-2">
@@ -245,7 +245,7 @@
               @endforeach
               <button class="btn btn-light" wire:click="enterMultiMode('createExpensePaymentType')">
                 <i class="fas fa-plus-circle mr-2"></i>
-                New
+                {{ __('New') }}
               </button>
             </div>
 
@@ -253,7 +253,7 @@
             @if ($multiModes['createExpensePaymentType'])
               <div class="my-2 p-3 border shadow-sm" style="max-width: 500px;">
                 <div class="form-group">
-                  <label>Name</label>
+                  <label>{{ __('Name') }}</label>
                   <input type="text"
                       class="form-control"
                       wire:model="new_expense_payment_type_name">
@@ -265,12 +265,12 @@
                   <button type="submit"
                       class="btn btn-success"
                       wire:click="storeExpensePaymentType">
-                    Submit
+                    {{ __('Submit') }}
                   </button>
                   <button type="submit"
                       class="btn btn-danger"
                       wire:click="exitMultiMode('createExpensePaymentType')">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 </div>
               </div>
@@ -279,7 +279,7 @@
 
           {{-- Expense additions --}}
           <div class="mb-4">
-            <h3 class="h6 o-heading">Expense additions</h3>
+            <h3 class="h6 o-heading">{{ __('Expense additions') }}</h3>
             <div>
               @foreach ($expenseAdditionHeadings as $expenseAdditionHeading)
                 <span class="badge badge-light badge-pill border p-2 mr-2">
@@ -293,14 +293,14 @@
               @endforeach
               <button class="btn btn-light" wire:click="enterMultiMode('createExpenseAdditionHeading')">
                 <i class="fas fa-plus-circle mr-2"></i>
-                New
+                {{ __('New') }}
               </button>
             </div>
 
             @if ($multiModes['createExpenseAdditionHeading'])
               <div class="my-2 p-3 border shadow-sm" style="max-width: 500px;">
                 <div class="form-group">
-                  <label>Name</label>
+                  <label>{{ __('Name') }}</label>
                   <input type="text"
                       class="form-control"
                       wire:model="new_expense_addition_heading_name">
@@ -309,11 +309,11 @@
                   @enderror
                 </div>
                 <div class="form-group">
-                  <label>Effect</label>
+                  <label>{{ __('Effect') }}</label>
                   <select class="custom-select" wire:model="new_expense_addition_heading_effect">
                     <option>---</option>
-                      <option value="plus">Plus</option>
-                      <option value="minus">Minus</option>
+                      <option value="plus">{{ __('Plus') }}</option>
+                      <option value="minus">{{ __('Minus') }}</option>
                   </select>
                   @error ('new_expense_addition_heading_effect')
                     <span class="text-danger">{{ $message }}</span>
@@ -323,12 +323,12 @@
                   <button type="submit"
                       class="btn btn-success"
                       wire:click="storeExpenseAdditionHeading">
-                    Submit
+                    {{ __('Submit') }}
                   </button>
                   <button type="submit"
                       class="btn btn-danger"
                       wire:click="exitMultiMode('createExpenseAdditionHeading')">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 </div>
               </div>
@@ -340,15 +340,15 @@
         {{-- Back date setting --}}
         <div class="bg-white p-2 mb-3 border shadow-sm rounded-lg">
           <h2 class="h5 o-heading">
-            Back date entry
+            {{ __('Back date entry') }}
           </h2>
           <hr />
           <h2 class="h6">
-            Allow back date entry?
+            {{ __('Allow back date entry?') }}
           </h2>
           <select>
-            <option value="yes">Yes</option>
-            <option value="yes">No</option>
+            <option value="yes">{{ __('Yes') }}</option>
+            <option value="yes">{{ __('No') }}</option>
           </select>
         </div>
         @endif
@@ -364,15 +364,15 @@
   {{-- Site type --}}
   @if (false)
   <div class="bg-white p-2 mb-3 border shadow-sm rounded-lg">
-    <h2 class="h5 o-heading">Site type</h2>
+    <h2 class="h5 o-heading">{{ __('Site type') }}</h2>
     <hr />
     <div class="my-3 px-2">
       <h2 class="h6">
-        Site type
+        {{ __('Site type') }}
       </h2>
       <select>
-        <option value="ecomm">E-commerce</option>
-        <option value="cms">CMS</option>
+        <option value="ecomm">{{ __('E-commerce') }}</option>
+        <option value="cms">{{ __('CMS') }}</option>
       </select>
     </div>
   </div>

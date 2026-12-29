@@ -1,8 +1,8 @@
 <div class="">
 
-  <x-create-box-component title="Create Seat Table">
+  <x-create-box-component title="{{ __('Create Seat Table') }}">
     <div class="form-group">
-      <label for="">Name</label>
+      <label for="">{{ __('Name') }}</label>
       <input type="text"
           class="form-control"
           wire:model="name">

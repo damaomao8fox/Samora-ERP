@@ -136,7 +136,7 @@ class PurchaseEditorPaymentRecorder extends Component
             $this->enterMode('paid');
         } catch (\Exception $e) {
             DB::rollback();
-            session()->flash('errorDbTransaction', 'Some error in DB transaction.');
+            session()->flash('errorDbTransaction', __('Some error in DB transaction.'));
         }
 
     }

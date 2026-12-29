@@ -35,7 +35,7 @@
               {{ $person->phone }}
             @else
               <span class="text-muted">
-                Not available
+                {{ __('Not available') }}
               </span>
             @endif
           </div>
@@ -45,7 +45,7 @@
               {{ $person->email }}
             @else
               <span class="text-muted">
-                Not available
+                {{ __('Not available') }}
               </span>
             @endif
           </div>
@@ -74,10 +74,10 @@
       @if ($deletingTeamMember->team_member_id == $person->team_member_id)
         <div class="p-2">
           <span class="btn btn-danger mr-3" wire:click="confirmDeleteTeamMember">
-            Confirm delete
+            {{ __('Confirm delete') }}
           </span>
           <span class="btn btn-light mr-3" wire:click="deleteTeamMemberCancel">
-            Cancel
+            {{ __('Cancel') }}
           </span>
         </div>
       @endif

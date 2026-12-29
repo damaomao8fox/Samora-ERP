@@ -15,7 +15,7 @@
       </div>
     @else
       <span class="text-danger">
-        No gallery to show
+        {{ __('No gallery to show') }}
       </span>
     @endif
   </div>

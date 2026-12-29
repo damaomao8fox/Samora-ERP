@@ -19,10 +19,10 @@
 
   <div>
     <button class="btn btn-success" wire:click="store">
-      Save
+      {{ __('Save') }}
     </button>
     <button class="btn btn-danger" wire:click="$dispatch('webpageContentCreateParagraphCancelled')">
-      Cancel
+      {{ __('Cancel') }}
     </button>
   </div>
 

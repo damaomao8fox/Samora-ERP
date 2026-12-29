@@ -23,7 +23,7 @@ class ProductVendorCreate extends Component
 
         ProductVendor::create($validatedData);
 
-        session()->flash('message', 'Product Vendor Added');
+        session()->flash('message', __('Product Vendor Added'));
 
         $this->dispatch('productVendorCreateCompleted');
     }

@@ -5,7 +5,7 @@
           <!-- Scrolling Ticker Notice -->
           <div class="o-ticker-container o-ticker-fast">
               <div class="o-ticker-label bg-danger text-white o-heading o-border-radius-sm px-3 py-2 mr-3">
-                  Latest Notice:
+                  {{ __('Latest Notice:') }}
               </div>
               <div class="o-ticker-content">
                   @if ($notices != null && count($notices) >0)
@@ -20,7 +20,7 @@
                   @else
                     <span class="o-ticker-item">
                        <i class="fas fa-exclamation-circle mr-1"></i>
-                       No notice to display. Please check again for latest notice.
+                       {{ __('No notice to display. Please check again for latest notice.') }}
                     </span>
                   @endif
               </div>

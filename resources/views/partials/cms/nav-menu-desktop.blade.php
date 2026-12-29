@@ -14,7 +14,7 @@
     @include ('partials.cms.top-menu-button', [
       'btnRoute' => 'website-home',
       'iconFaClass' => 'fas fa-building',
-      'btnText' => 'Home',
+      'btnText' => __('Home'),
     ])
 
     @foreach ($cmsNavMenu->cmsNavMenuItems()->orderBy('order', 'asc')->get() as $cmsNavMenuItem)

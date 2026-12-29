@@ -3,7 +3,7 @@
   <div class="bg-white border p-3 mb-4">
     <div class="mb-4">
       <h1 class="h6 o-heading">
-        Product search
+        {{ __('Product search') }}
       </h1>
     </div>
     <div class="my-4">
@@ -14,7 +14,7 @@
           autofocus>
     </div>
     <div>
-      @include ('partials.button-general', ['clickMethod' => "search", 'btnText' => 'Search',])
+      @include ('partials.button-general', ['clickMethod' => "search", 'btnText' => __('Search'),])
     </div>
   </div>
 
@@ -22,24 +22,24 @@
   @if ($searchDone)
   <x-list-component>
     <x-slot name="listInfo">
-      Total: {{ count($products) }}
+      {{ __('Total:') }} {{ count($products) }}
     </x-slot>
 
     <x-slot name="listHeadingRow">
       <th>
-        Product ID
+        {{ __('Product ID') }}
       </th>
       <th>
-        Name
+        {{ __('Name') }}
       </th>
       <th>
-        Active status
+        {{ __('Active status') }}
       </th>
       <th>
-        Selling price
+        {{ __('Selling price') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -56,11 +56,11 @@
             <td class="h6 font-weight-bold">
               @if ($product->is_active == 1)
                 <span class="badge badge-pill badge-success">
-                  Active
+                  {{ __('Active') }}
                 </span>
               @else
                 <span class="badge badge-pill badge-danger">
-                  Inactive
+                  {{ __('Inactive') }}
                 </span>
               @endif
             </td>
@@ -72,10 +72,10 @@
               @if ($modes['confirmDelete'])
                 @if ($deletingProduct->product_id == $product->product_id)
                   <button class="btn btn-danger mr-1" wire:click="deleteProduct">
-                    Confirm delete
+                    {{ __('Confirm delete') }}
                   </button>
                   <button class="btn btn-light mr-1" wire:click="cancelDeleteProduct">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 @endif
               @endif
@@ -83,10 +83,10 @@
                 @if ($deletingProduct->product_id == $product->product_id)
                   <span class="text-danger mr-3">
                     <i class="fas fa-exclamation-circle mr-1"></i>
-                    Product cannot be deleted
+                    {{ __('Product cannot be deleted') }}
                   </span>
                   <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteProduct">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 @endif
               @endif
@@ -101,7 +101,7 @@
         @endforeach
       @else
         <td>
-          No results
+          {{ __('No results') }}
         </td>
       @endif
     </x-slot>

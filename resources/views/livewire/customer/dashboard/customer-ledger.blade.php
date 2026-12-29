@@ -5,7 +5,7 @@
       <div class="d-flex justify-content-center h-100">
         <div class="justify-content-center align-self-center text-center">
           <h2>
-            Total Bills
+            {{ __('Total Bills') }}
           </h2>
           <div>
             {{ $customer->getTotalSaleInvoices() }}
@@ -17,7 +17,7 @@
       <div class="d-flex justify-content-center h-100">
         <div class="justify-content-center align-self-center text-center">
           <h2>
-            Total Sales
+            {{ __('Total Sales') }}
           </h2>
           <div>
             <i class="fas fa-rupee-sign"></i>
@@ -30,7 +30,7 @@
       <div class="d-flex justify-content-center h-100">
         <div class="justify-content-center align-self-center text-center">
           <h2>
-            Pending Bills 
+            {{ __('Pending Bills') }}
           </h2>
           <div>
             {{ $customer->getTotalPendingSaleInvoices() }}
@@ -42,7 +42,7 @@
       <div class="d-flex justify-content-center h-100">
         <div class="justify-content-center align-self-center text-center">
           <h2>
-            Pending Amount
+            {{ __('Pending Amount') }}
           </h2>
           <div class="text-danger">
             <i class="fas fa-rupee-sign"></i>
@@ -58,12 +58,12 @@
       <table class="table table-sm table-bordered">
         <thead>
           <tr class="text-secondary">
-            <th>Bill ID</th>
-            <th>Bill date</th>
-            <th>Customer</th>
-            <th>Amount</th>
-            <th>Paid</th>
-            <th>Pending</th>
+            <th>{{ __('Bill ID') }}</th>
+            <th>{{ __('Bill date') }}</th>
+            <th>{{ __('Customer') }}</th>
+            <th>{{ __('Amount') }}</th>
+            <th>{{ __('Paid') }}</th>
+            <th>{{ __('Pending') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -91,7 +91,7 @@
           @endforeach
           <tr>
             <td colspan="3" class="font-weight-bold text-right pr-3">
-              Total
+              {{ __('Total') }}
             </td>
             <td class="font-weight-bold">
               {{ $customer->getTotalSaleAmount() }}

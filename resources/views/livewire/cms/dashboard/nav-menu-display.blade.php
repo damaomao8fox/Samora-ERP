@@ -1,12 +1,12 @@
 <div>
 
-  <x-toolbar-classic toolbarTitle="Navigation menu" titleNone="yes">
+  <x-toolbar-classic toolbarTitle="{{ __('Navigation menu') }}" titleNone="yes">
     @include ('partials.dashboard.spinner-button')
     @if (!array_search(true, $modes))
       @include ('partials.dashboard.tool-bar-button-pill', [
           'btnClickMethod' => "enterMode('createNavMenuItem')",
           'btnIconFaClass' => 'fas fa-plus-circle',
-          'btnText' => 'Add item',
+          'btnText' => __('Add item'),
           'btnCheckMode' => '',
       ])
     @else
@@ -22,9 +22,9 @@
       <div class="table-responsive bg-white border">
         <table class="table">
           <thead>
-            <th class="o-heading text-muted">Name</th>
-            <th class="o-heading text-muted">Webpage</th>
-            <th class="o-heading text-muted text-right">Action</th>
+            <th class="o-heading text-muted">{{ __('Name') }}</th>
+            <th class="o-heading text-muted">{{ __('Webpage') }}</th>
+            <th class="o-heading text-muted text-right">{{ __('Action') }}</th>
           </thead>
           <tbody>
             @foreach ($cmsNavMenu->cmsNavMenuItems()->orderBy('order', 'asc')->get() as $cmsNavMenuItem)
@@ -46,7 +46,7 @@
                   @if ($cmsNavMenuItem->webpage)
                     {{ $cmsNavMenuItem->webpage->name }}
                   @else
-                    DROPDOWN
+                    {{ __('DROPDOWN') }}
                   @endif
                 </td>
                 <td class="text-right">
@@ -73,7 +73,7 @@
       </div>
     @else
       <div class="text-secondary">
-        No nav menu items
+        {{ __('No nav menu items') }}
       </div>
     @endif
   @endif

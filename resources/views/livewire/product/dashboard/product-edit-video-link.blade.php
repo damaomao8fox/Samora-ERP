@@ -2,7 +2,7 @@
 
   <div class="p-3">
     <h1 class="h5 font-weight-bold mb-4">
-      Edit video link
+      {{ __('Edit video link') }}
     </h1>
 
     <div class="form-group">

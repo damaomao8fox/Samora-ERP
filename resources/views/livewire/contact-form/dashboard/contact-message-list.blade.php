@@ -6,7 +6,7 @@
         <div class="pt-2">
           <div class="d-flex">
             <div class="mr-4 px-2 font-weight-bold">
-              Total : {{ $totalContactMessageCount }}
+              {{ __('Total :') }} {{ $totalContactMessageCount }}
             </div>
           </div>
         </div>
@@ -14,7 +14,7 @@
           <div class="d-flex">
             <div class="d-flex flex-column justify-content-center mr-3 o-heading o-linear-gradient-text-color">
               <i class="fas fa-funnel mr-1"></i>
-              Filter
+              {{ __('Filter') }}
             </div>
             <div class="dropdown">
               <button class="btn
@@ -31,29 +31,29 @@
                   style="min-width: 100px;"
                   type="button" id="dropdownMenuButtonToolbar" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 @if ($modes['showOnlyNewMode'])
-                  New
+                  {{ __('New') }}
                 @elseif ($modes['showOnlyDoneMode'])
-                  Done
+                  {{ __('Done') }}
                 @elseif ($modes['showOnlyProgressMode'])
-                  Progress
+                  {{ __('Progress') }}
                 @elseif ($modes['showAllMode'])
-                  All
+                  {{ __('All') }}
                 @else
-                  Whoops
+                  {{ __('Whoops') }}
                 @endif
               </button>
               <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButtonToolbar">
                 <button class="dropdown-item" wire:click="enterMode('showOnlyNewMode')">
-                  New
+                  {{ __('New') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showOnlyProgressMode')">
-                  Progress
+                  {{ __('Progress') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showOnlyDoneMode')">
-                  Done
+                  {{ __('Done') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showAllMode')">
-                  All
+                  {{ __('All') }}
                 </button>
               </div>
             </div>
@@ -64,22 +64,22 @@
 
     <x-slot name="listHeadingRow">
       <th>
-        ID
+        {{ __('ID') }}
       </th>
       <th>
-        Date
+        {{ __('Date') }}
       </th>
       <th>
-        Sender name
+        {{ __('Sender name') }}
       </th>
       <th>
-        Message
+        {{ __('Message') }}
       </th>
       <th>
-        Status
+        {{ __('Status') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -105,15 +105,15 @@
           <td>
             @if ($contactMessage->status == 'new')
               <span class="badge badge-pill badge-danger">
-                New
+                {{ __('New') }}
               </span>
             @elseif ($contactMessage->status == 'progress')
               <span class="badge badge-pill badge-warning">
-                Progress
+                {{ __('Progress') }}
               </span>
             @elseif ($contactMessage->status == 'done')
               <span class="badge badge-pill badge-success">
-                Done
+                {{ __('Done') }}
               </span>
             @else
               {{ $contactMessage->status }}
@@ -123,10 +123,10 @@
               @if ($modes['confirmDelete'])
                 @if ($deletingContactMessage->contact_message_id == $contactMessage->contact_message_id)
                   <button class="btn btn-danger mr-1" wire:click="deleteContactMessage">
-                    Confirm delete
+                    {{ __('Confirm delete') }}
                   </button>
                   <button class="btn btn-light mr-1" wire:click="cancelDeleteContactMessage">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 @endif
               @endif
@@ -134,10 +134,10 @@
                 @if ($deletingContactMessage->contact_message_id == $contactMessage->contact_message_id)
                   <span class="text-danger mr-3">
                     <i class="fas fa-exclamation-circle mr-1"></i>
-                    Contact message cannot be deleted
+                    {{ __('Contact message cannot be deleted') }}
                   </span>
                   <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteContactMessage">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 @endif
               @endif

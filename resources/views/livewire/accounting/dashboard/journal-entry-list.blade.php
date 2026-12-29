@@ -11,11 +11,11 @@
     <table class="table table-sm table-bordered mb-0">
       <thead>
         <tr class="bg-success text-white">
-          <th>Date</th>
-          <th>Particulars</th>
+          <th>{{ __('Date') }}</th>
+          <th>{{ __('Particulars') }}</th>
           <th>LF</th>
-          <th>Debit</th>
-          <th>Credit</th>
+          <th>{{ __('Debit') }}</th>
+          <th>{{ __('Credit') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -35,7 +35,7 @@
               </td>
               <td>
                 @if ($journalEntryItem->type == 'credit')
-                  To
+                  {{ __('To') }}
                 @endif
                 {{ $journalEntryItem->abAccount->name }} A/c
               </td>

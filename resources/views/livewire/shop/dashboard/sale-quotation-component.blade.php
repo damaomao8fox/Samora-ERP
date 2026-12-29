@@ -1,6 +1,6 @@
 <div>
   
-  <x-base-component moduleName="Sale quotation">
+  <x-base-component moduleName="{{ __('Sale quotation') }}">
 
     {{--
     |
@@ -15,7 +15,7 @@
         @include ('partials.dashboard.tool-bar-button-pill', [
             'btnClickMethod' => "enterMode('createSaleQuotationMode')",
             'btnIconFaClass' => 'fas fa-plus-circle',
-            'btnText' => 'New',
+            'btnText' => __('New'),
             'btnCheckMode' => 'createSaleQuotationMode',
         ])
       @endif
@@ -23,7 +23,7 @@
       @if ($modes['listSaleQuotationMode'] || !array_search(true, $modes))
         <x-toolbar-dropdown-component toolbarButtonDropdownId="saleQuotationToolbarDropdown">
           <x-toolbar-dropdown-item-component clickMethod="enterMode('search')">
-            Search
+            {{ __('Search') }}
           </x-toolbar-dropdown-item-component>
         </x-toolbar-dropdown-button>
       @endif

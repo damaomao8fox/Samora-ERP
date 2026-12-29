@@ -3,8 +3,8 @@
   <div class="form-group">
     <select class="form-control" wire:model="visibility">
       <option value="---">---</option>
-      <option value="private">Private</option>
-      <option value="public">Public</option>
+      <option value="private">{{ __('Private') }}</option>
+      <option value="public">{{ __('Public') }}</option>
     </select>
     @error ('visibility')
       <div class="text-danger">

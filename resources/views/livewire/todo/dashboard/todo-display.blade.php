@@ -18,7 +18,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Task
+      {{ __('Task') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $todo->todo_id }}
     </x-slot>
@@ -28,7 +28,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitTodoDisplay')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -52,7 +52,7 @@
           </div>
           <div>
             <button class="btn mx-3" wire:click="enterMode('updateTitleMode')">
-              Edit
+              {{ __('Edit') }}
             </button>
           </div>
         </div>
@@ -62,7 +62,7 @@
     <div>
       <div class="row border-bottom" style="margin: auto;">
         <div class="col-md-2 border-rm p-3 bg-white o-heading">
-          Task ID
+          {{ __('Task ID') }}
         </div>
         <div class="col-md-10 border-rm bg-white p-3">
           {{ $todo->todo_id }}
@@ -73,7 +73,7 @@
     <div>
       <div class="row border-bottom" style="margin: auto;">
         <div class="col-md-2 border-rm p-3 bg-light o-heading">
-          Posted Date
+          {{ __('Posted Date') }}
         </div>
         <div class="col-md-10 border-rm bg-white p-3">
           {{ $todo->created_at->toDateString() }}
@@ -84,7 +84,7 @@
     <div>
       <div class="row border-bottom" style="margin: auto;">
         <div class="col-md-2 border-rm p-3 bg-light o-heading">
-          Due Date
+          {{ __('Due Date') }}
         </div>
         <div class="col-md-10 border-rm bg-white p-3">
           @if ($modes['updateDueDateMode'])
@@ -98,13 +98,13 @@
                   {{ $todo->due_date }}
                 @else
                   <span class="badge badge-warning badge-pill">
-                    Not set
+                    {{ __('Not set') }}
                   </span>
                 @endif
               </div>
               <div>
                 <button class="btn" wire:click="enterMode('updateDueDateMode')">
-                  Edit
+                  {{ __('Edit') }}
                 </button>
               </div>
             </div>
@@ -116,7 +116,7 @@
     <div>
       <div class="row border-bottom" style="margin: auto;">
         <div class="col-md-2 border-rm p-3 bg-light o-heading">
-          Priority
+          {{ __('Priority') }}
         </div>
         <div class="col-md-10 border-rm bg-white p-3">
           @if ($modes['updatePriorityMode'])
@@ -130,7 +130,7 @@
               </div>
               <div>
                 <button class="btn" wire:click="enterMode('updatePriorityMode')">
-                  Edit
+                  {{ __('Edit') }}
                 </button>
               </div>
             </div>
@@ -142,7 +142,7 @@
     <div>
       <div class="row border-bottom" style="margin: auto;">
         <div class="col-md-2 border-rm p-3 bg-light o-heading">
-          Description
+          {{ __('Description') }}
         </div>
         <div class="col-md-10 border-rm bg-white p-3">
           @if ($modes['updateDescriptionMode'])
@@ -154,13 +154,13 @@
                   {{ $todo->description }}
                 @else
                   <div class="text-secondary">
-                    Description not provided
+                    {{ __('Description not provided') }}
                   </div>
                 @endif
               </div>
               <div>
                 <button class="btn" wire:click="enterMode('updateDescriptionMode')">
-                  Edit
+                  {{ __('Edit') }}
                 </button>
               </div>
             </div>
@@ -180,7 +180,7 @@
   <div class="bg-white border p-3 my-3">
 
     <div class="o-heading mb-3">
-      Assigned to
+      {{ __('Assigned to') }}
     </div>
 
     <div>
@@ -195,14 +195,14 @@
               {{ $todo->assignedTo->name }}
             @else
               <span class="badge badge-warning badge-pill">
-                Not set
+                {{ __('Not set') }}
               </span>
             @endif
           </div>
 
           <div>
             <button class="btn" wire:click="enterMode('updateAssignedToMode')">
-              Edit
+              {{ __('Edit') }}
             </button>
           </div>
         </div>
@@ -219,7 +219,7 @@
   <div class="bg-white border p-3 my-3">
 
     <div class="o-heading mb-3">
-      Status
+      {{ __('Status') }}
     </div>
 
     <div>
@@ -231,23 +231,23 @@
           <div>
             @if ($todo->status == 'pending')
               <span class="badge badge-danger badge-pill">
-                Pending
+                {{ __('Pending') }}
               </span>
             @elseif ($todo->status == 'progress')
               <span class="badge badge-warning badge-pill">
-                Progress
+                {{ __('Progress') }}
               </span>
             @elseif ($todo->status == 'deferred')
               <span class="badge badge-light badge-pill">
-                Deferred
+                {{ __('Deferred') }}
               </span>
             @elseif ($todo->status == 'cancelled')
               <span class="badge badge-light badge-pill">
-                Cancelled
+                {{ __('Cancelled') }}
               </span>
             @elseif ($todo->status == 'done')
               <span class="badge badge-success badge-pill">
-                Done
+                {{ __('Done') }}
               </span>
             @else
               {{ $todo->status }}
@@ -256,7 +256,7 @@
 
           <div>
             <button class="btn" wire:click="enterMode('updateStatusMode')">
-              Edit
+              {{ __('Edit') }}
             </button>
           </div>
         </div>
@@ -275,23 +275,23 @@
       <div class="d-flex justify-content-between p-3">
         <div>
           <div class="o-heading">
-              Delete this task
+              {{ __('Delete this task') }}
           </div>
           <div>
-            Please be sure
+            {{ __('Please be sure') }}
           </div>
         </div>
         <div>
           @if ($modes['deleteMode'])
             <button class="btn btn-danger" wire:click="deleteTodo">
-              Confirm delete
+              {{ __('Confirm delete') }}
             </button>
             <button class="btn btn-light" wire:click="exitMode('deleteMode')">
-              Cancel
+              {{ __('Cancel') }}
             </button>
           @else
             <button class="btn btn-danger" wire:click="enterMode('deleteMode')">
-              Delete
+              {{ __('Delete') }}
             </button>
           @endif
         </div>

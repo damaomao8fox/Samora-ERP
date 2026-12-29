@@ -5,7 +5,7 @@
     {{-- Margin top --}}
     <div class="d-flex mb-3">
       <div class="font-weight-bold" style="min-width: 200px;">
-        Margin top:
+        {{ __('Margin top:') }}
       </div>
       <div>
         <input type="text" wire:model.live="margin_top">
@@ -15,7 +15,7 @@
     {{-- Margin bottom --}}
     <div class="d-flex mb-3">
       <div class="font-weight-bold" style="min-width: 200px;">
-        Margin bottom:
+        {{ __('Margin bottom:') }}
       </div>
       <div>
         <input type="text" wire:model.live="margin_bottom">
@@ -25,7 +25,7 @@
     {{-- Margin left --}}
     <div class="d-flex mb-3">
       <div class="font-weight-bold" style="min-width: 200px;">
-        Margin left:
+        {{ __('Margin left:') }}
       </div>
       <div>
         <input type="text" wire:model.live="margin_left">
@@ -35,7 +35,7 @@
     {{-- Margin right --}}
     <div class="d-flex mb-3">
       <div class="font-weight-bold" style="min-width: 200px;">
-        Margin right:
+        {{ __('Margin right:') }}
       </div>
       <div>
         <input type="text" wire:model.live="margin_right">
@@ -50,7 +50,7 @@
     {{-- Padding top --}}
     <div class="d-flex mb-3">
       <div class="font-weight-bold" style="min-width: 200px;">
-        Padding top:
+        {{ __('Padding top:') }}
       </div>
       <div>
         <input type="text" wire:model.live="padding_top">
@@ -60,7 +60,7 @@
     {{-- Padding bottom --}}
     <div class="d-flex mb-3">
       <div class="font-weight-bold" style="min-width: 200px;">
-        Padding bottom:
+        {{ __('Padding bottom:') }}
       </div>
       <div>
         <input type="text" wire:model.live="padding_bottom">
@@ -70,7 +70,7 @@
     {{-- Padding left --}}
     <div class="d-flex mb-3">
       <div class="font-weight-bold" style="min-width: 200px;">
-        Padding left:
+        {{ __('Padding left:') }}
       </div>
       <div>
         <input type="text" wire:model.live="padding_left">
@@ -80,7 +80,7 @@
     {{-- Padding right --}}
     <div class="d-flex mb-3">
       <div class="font-weight-bold" style="min-width: 200px;">
-        Padding right:
+        {{ __('Padding right:') }}
       </div>
       <div>
         <input type="text" wire:model.live="padding_right">
@@ -95,7 +95,7 @@
     {{-- Background color --}}
     <div class="d-flex mb-3">
       <div class="font-weight-bold" style="min-width: 200px;">
-        Background color:
+        {{ __('Background color:') }}
       </div>
       <div>
         <input type="text" wire:model.live="bg_color">
@@ -105,7 +105,7 @@
     {{-- Text color --}}
     <div class="d-flex mb-3">
       <div class="font-weight-bold" style="min-width: 200px;">
-        Text color:
+        {{ __('Text color:') }}
       </div>
       <div>
         <input type="text" wire:model.live="text_color">
@@ -120,14 +120,14 @@
   <div class="cssOptions" id="editAnimation">
     <div class="d-flex mb-3">
       <div class="font-weight-bold" style="min-width: 200px;">
-        Animation:
+        {{ __('Animation:') }}
       </div>
       <div>
         <select wire:model="animation">
-          <option value="fade-in 2s">Fade in</option>
-          <option value="fade-in 2s infinite">Fade in continuous</option>
-          <option value="fade-out 2s">Fade out</option>
-          <option value="fade-out 2s infinite">Fade out continuous</option>
+          <option value="fade-in 2s">{{ __('Fade in') }}</option>
+          <option value="fade-in 2s infinite">{{ __('Fade in continuous') }}</option>
+          <option value="fade-out 2s">{{ __('Fade out') }}</option>
+          <option value="fade-out 2s infinite">{{ __('Fade out continuous') }}</option>
         </select>
       </div>
     </div>

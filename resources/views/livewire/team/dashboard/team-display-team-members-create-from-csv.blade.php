@@ -1,22 +1,22 @@
 <div class="card">
 
   <div class="card-body">
-    <h3 class="h5">Upload members from file</h3>
+    <h3 class="h5">{{ __('Upload members from file') }}</h3>
     <div wire:loading class="text-primary">
       <div class="spinner-border text-primary" role="status">
       </div>
-       Processing ...
+       {{ __('Processing ...') }}
     </div>
 
     @if ($startMode)
-      <button type="submit" class="btn btn-primary" wire:click="preview">Upload</button>
+      <button type="submit" class="btn btn-primary" wire:click="preview">{{ __('Upload') }}</button>
     @elseif ($previewMode)
-      <button type="submit" class="btn btn-primary" wire:click="importFromFile">Import</button>
+      <button type="submit" class="btn btn-primary" wire:click="importFromFile">{{ __('Import') }}</button>
     @endif
-    <button type="submit" class="btn btn-danger" wire:click="$dispatch('exitAddNewStudentsFromFileMode')">Cancel</button>
+    <button type="submit" class="btn btn-danger" wire:click="$dispatch('exitAddNewStudentsFromFileMode')">{{ __('Cancel') }}</button>
 
     <div class="form-group">
-      <label for="">File</label>
+      <label for="">{{ __('File') }}</label>
       <input type="file" class="form-control" wire:model.live="members_file">
       @error('members_file') <span class="text-danger">{{ $message }}</span> @enderror
     </div>
@@ -28,11 +28,11 @@
         <thead>
           <tr class="bg-light table-info">
             <th>#</th>
-            <th>Member</th>
-            <th>Post</th>
-            <th>Phone</th>
-            <th>Email</th>
-            <th>Address</th>
+            <th>{{ __('Member') }}</th>
+            <th>{{ __('Post') }}</th>
+            <th>{{ __('Phone') }}</th>
+            <th>{{ __('Email') }}</th>
+            <th>{{ __('Address') }}</th>
           </tr>
         <thead>
         <tbody>

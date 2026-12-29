@@ -2,24 +2,24 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total : {{ $totalUrlLinkCount }}
+      {{ __('Total :') }} {{ $totalUrlLinkCount }}
     </x-slot>
 
     <x-slot name="listHeadingRow">
       <th>
-        ID
+        {{ __('ID') }}
       </th>
       <th>
-        Link
+        {{ __('Link') }}
       </th>
       <th>
-        Description
+        {{ __('Description') }}
       </th>
       <th>
-        Groups
+        {{ __('Groups') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -48,10 +48,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingUrlLink->url_link_id == $urlLink->url_link_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteUrlLink">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteUrlLink">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -59,10 +59,10 @@
               @if ($deletingUrlLink->url_link_id == $urlLink->url_link_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Url link cannot be deleted
+                  {{ __('Url link cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteUrlLink">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

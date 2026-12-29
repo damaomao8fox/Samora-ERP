@@ -8,16 +8,16 @@
           <tbody>
             <tr class="bg-success text-white">
               <th class="pl-3">
-                Customer
+                {{ __('Customer') }}
               </th>
               <td style="font-weight: bold;">
                 @if ($customer)
-                self
+                {{ __('self') }}
               </td>
             </tr>
             <tr class="text-secondary">
               <th class="pl-3">
-                Bill ID
+                {{ __('Bill ID') }}
               </th>
               <td style="font-weight: bold;">
                 90{{ $seatTableBooking->seat_table_booking_id }}
@@ -25,7 +25,7 @@
             </tr>
             <tr class="text-secondary">
               <th class="pl-3">
-                Total
+                {{ __('Total') }}
               </th>
               <td class="text-danger" style="font-weight: bold;">
                 <i class="fas fa-rupee-sign mr-3"></i>
@@ -34,11 +34,11 @@
             </tr>
             <tr class="text-secondary">
               <th class="pl-3">
-                Payment Status
+                {{ __('Payment Status') }}
               </th>
               <td style="font-weight: bold;">
                 <span class="badge badge-success">
-                  Paid
+                  {{ __('Paid') }}
                 </span>
               </td>
             </tr>
@@ -54,10 +54,10 @@
       <thead>
         <tr class="bg-success text-white">
           <th>#</th>
-          <th>Item</th>
-          <th>Price</th>
-          <th>Quantity</th>
-          <th>Amount</th>
+          <th>{{ __('Item') }}</th>
+          <th>{{ __('Price') }}</th>
+          <th>{{ __('Quantity') }}</th>
+          <th>{{ __('Amount') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -85,7 +85,7 @@
       <tfoot>
         <td colspan="4" class="font-weight-bold text-right">
           <strong>
-          TOTAL
+          {{ __('TOTAL') }}
           </strong>
         </td>
         <td class="font-weight-bold">

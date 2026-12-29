@@ -40,7 +40,7 @@
       </div>
     @else
       <div class="p-2 text-secondary">
-        No products
+        {{ __('No products') }}
       </div>
     @endif
   </div>

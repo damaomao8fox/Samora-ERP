@@ -2,12 +2,12 @@
 
   <div class="mb-3">
     <div class="font-weight-bold">
-      Add product option
+      {{ __('Add product option') }}
     </div>
   </div>
 
   <div class="form-group">
-    <label>Option</label>
+    <label>{{ __('Option') }}</label>
     <input type="text" class="form-control" wire:model="product_option_name">
     @error ('product_option_name')
       <div class="text-danger">
@@ -18,7 +18,7 @@
   </div>
 
   <div class="form-group">
-    <label class="h5">Product option heading</label>
+    <label class="h5">{{ __('Product option heading') }}</label>
     <select class="custom-select shadow-sm" wire:model="product_option_heading_id">
       <option>---</option>
       @foreach ($productOptionHeadings as $productOptionHeading)

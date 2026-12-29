@@ -1,6 +1,6 @@
 <div>
   
-  <x-base-component moduleName="Contact Message">
+  <x-base-component moduleName="{{ __('Contact Message') }}">
 
     {{--
     |
@@ -14,7 +14,7 @@
       @if (! array_search(true, $modes) || $modes['listContactMessageMode'])
         <x-toolbar-dropdown-component toolbarButtonDropdownId="contactFormToolbarDropdown">
           <x-toolbar-dropdown-item-component clickMethod="enterMode('search')">
-            Search
+            {{ __('Search') }}
           </x-toolbar-dropdown-item-component>
         </x-toolbar-dropdown-button>
       @endif

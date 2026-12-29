@@ -6,14 +6,14 @@
       <table class="table mb-0">
         <thead>
           <tr>
-            <th>ID</th>
-            <th>Date</th>
-            <th>Vendor</th>
-            <th>Items</th>
-            <th>Payment</th>
-            <th>Pending</th>
-            <th>Amount</th>
-            <th>Action</th>
+            <th>{{ __('ID') }}</th>
+            <th>{{ __('Date') }}</th>
+            <th>{{ __('Vendor') }}</th>
+            <th>{{ __('Items') }}</th>
+            <th>{{ __('Payment') }}</th>
+            <th>{{ __('Pending') }}</th>
+            <th>{{ __('Amount') }}</th>
+            <th>{{ __('Action') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -31,7 +31,7 @@
                 @else
                   <i class="fas fa-exclamation-circle mr-3 text-warning"></i>
                   <span class="text-secondary">
-                    Unknown
+                    {{ __('Unknown') }}
                   </span>
                 @endif
               </td>
@@ -41,21 +41,21 @@
                     {{ $purchaseItem->product->name }}
                   @endforeach
                 @else
-                  NONE
+                  {{ __('NONE') }}
                 @endif
               </td>
               <td>
                 @if ($purchase->payment_status == 'pending')
                   <span class="badge badge-pill badge-danger">
-                    Pending
+                    {{ __('Pending') }}
                   </span>
                 @elseif ($purchase->payment_status == 'partially_paid')
                   <span class="badge badge-pill badge-warning">
-                    Partial
+                    {{ __('Partial') }}
                   </span>
                 @elseif ($purchase->payment_status == 'paid')
                   <span class="badge badge-pill badge-success">
-                    Paid
+                    {{ __('Paid') }}
                   </span>
                 @else
                   {{ $purchase->payment_status }}
@@ -77,15 +77,15 @@
                   <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                     <button class="dropdown-item" wire:click="$dispatch('displayPurchase', {purchase: {{ $purchase }} })">
                       <i class="fas fa-folder text-primary mr-2"></i>
-                      View bill
+                      {{ __('View bill') }}
                     </button>
                     <button class="dropdown-item" wire:click="$dispatch('makePurchasePayment', {purchaseId: {{ $purchase->purchase_id }} })">
                       <i class="fas fa-money-check-alt text-primary mr-2"></i>
-                      Make payment
+                      {{ __('Make payment') }}
                     </button>
                     <button class="dropdown-item" wire:click="">
                       <i class="fas fa-print text-primary mr-2"></i>
-                      Print
+                      {{ __('Print') }}
                     </button>
                   </div>
                 </div>
@@ -114,7 +114,7 @@
                     {{ $purchaseItem->product->name }}
                   @endforeach
                 @else
-                  NONE
+                  {{ __('NONE') }}
                 @endif
               </td>
               <td>
@@ -125,15 +125,15 @@
                 <div>
                   @if ($purchase->payment_status == 'pending')
                     <span class="badge badge-pill badge-danger">
-                      Pending
+                      {{ __('Pending') }}
                     </span>
                   @elseif ($purchase->payment_status == 'partially_paid')
                     <span class="badge badge-pill badge-warning">
-                      Partial
+                      {{ __('Partial') }}
                     </span>
                   @elseif ($purchase->payment_status == 'paid')
                     <span class="badge badge-pill badge-success">
-                      Paid
+                      {{ __('Paid') }}
                     </span>
                   @else
                     {{ $purchase->payment_status }}
@@ -148,11 +148,11 @@
                   <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                     <button class="dropdown-item" wire:click="">
                       <i class="fas fa-money-check-alt text-primary mr-2"></i>
-                      Receive payment
+                      {{ __('Receive payment') }}
                     </button>
                     <button class="dropdown-item" wire:click="">
                       <i class="fas fa-print text-primary mr-2"></i>
-                      Print
+                      {{ __('Print') }}
                     </button>
                   </div>
                 </div>
@@ -164,7 +164,7 @@
     </div>
   @else
     <div class="p-3 text-secondary">
-      No purchases
+      {{ __('No purchases') }}
     </div>
   @endif
 

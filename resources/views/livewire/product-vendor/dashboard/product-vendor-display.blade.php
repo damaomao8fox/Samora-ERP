@@ -15,7 +15,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Product vendor
+      {{ __('Product vendor') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $productVendor->product_vendor_id }}
     </x-slot>
@@ -25,7 +25,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitProductVendorDisplay')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -37,7 +37,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Product vendor ID
+          {{ __('Product vendor ID') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $productVendor->product_vendor_id }}
@@ -47,7 +47,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Name
+          {{ __('Name') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $productVendor->name }}
@@ -57,7 +57,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Creaeted Date
+          {{ __('Creaeted Date') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $productVendor->created_at->toDateString() }}
@@ -75,11 +75,11 @@
           <div>
             <div>
               <strong>
-                Delete this product vendor
+                {{ __('Delete this product vendor') }}
               </strong>
             </div>
             <div>
-              Once you delete, it cannot be undone. Please be sure.
+              {{ __('Once you delete, it cannot be undone. Please be sure.') }}
             </div>
           </div>
         </div>

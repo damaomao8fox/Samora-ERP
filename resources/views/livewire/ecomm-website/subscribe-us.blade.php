@@ -4,7 +4,7 @@
     <div class="row">
       <div class="col-md-12">
         <h2 class="h5 o-heading mb-4" style="color: {{ $headingTextColor }};">
-          Subscribe us
+          {{ __('Subscribe us') }}
         </h2>
         <p>
           {{ $introMessage }}
@@ -16,7 +16,7 @@
             <div class="alert alert-dismissible fade show px-0" role="alert">
               <i class="fas fa-check-circle mr-3"></i>
               {{ session('subscriptionMessage') }}
-              <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close">
+              <button type="button" class="close text-white" data-dismiss="alert" aria-label="{{ __('Close') }}">
                 <span class="text-danger" aria-hidden="true">&times;</span>
               </button>
             </div>
@@ -24,7 +24,7 @@
         @endif
 
         <div class="form-group">
-          <input type="text" class="form-control" wire:model="email" placeholder="Enter a valid email address" />
+          <input type="text" class="form-control" wire:model="email" placeholder="{{ __('Enter a valid email address') }}" />
           @error ('email')
             <div class="my-2m">
               <i class="fas fa-exclamation-circle r-1"></i>
@@ -49,7 +49,7 @@
                   @endif
                   "
           >
-            Subscribe
+            {{ __('Subscribe') }}
           </button>
         </div>
       </div>

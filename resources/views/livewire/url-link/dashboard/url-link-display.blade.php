@@ -8,7 +8,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Link
+      {{ __('Link') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $urlLink->url_link_id }}
     </x-slot>
@@ -18,7 +18,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitUrlLinkDisplay')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -32,7 +32,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Url
+          {{ __('Url') }}
         </div>
         <div class="col-md-9 border p-3">
           @if ($modes['updateUrlMode'])
@@ -46,7 +46,7 @@
               </div>
               <div>
                 <button class="btn btn-light" wire:click="enterMode('updateUrlMode')">
-                  Edit
+                  {{ __('Edit') }}
                 </button>
               </div>
             </div>
@@ -58,7 +58,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Url link ID
+          {{ __('Url link ID') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $urlLink->url_link_id }}
@@ -69,7 +69,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Posted Date
+          {{ __('Posted Date') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $urlLink->created_at->toDateString() }}
@@ -80,7 +80,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Posted By
+          {{ __('Posted By') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $urlLink->creator->name }}
@@ -91,7 +91,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Description
+          {{ __('Description') }}
         </div>
         <div class="col-md-9 border p-3">
           @if ($modes['updateDescriptionMode'])
@@ -103,7 +103,7 @@
               </div>
               <div>
                 <button class="btn btn-light" wire:click="enterMode('updateDescriptionMode')">
-                  Edit
+                  {{ __('Edit') }}
                 </button>
               </div>
             </div>
@@ -116,7 +116,7 @@
   <div class="bg-white border p-3 my-3">
     <div class="mb-3">
       <h2 class="h5 font-weight-bold">
-        User group
+        {{ __('User group') }}
       </h2>
     </div>
 
@@ -133,7 +133,7 @@
                 </span>
               @endforeach
             @else
-              None
+              {{ __('None') }}
             @endif
           </div>
 
@@ -153,11 +153,11 @@
           <div>
             <div>
               <strong>
-                Delete this url link
+                {{ __('Delete this url link') }}
               </strong>
             </div>
             <div>
-              Once you delete, it cannot be undone. Please be sure.
+              {{ __('Once you delete, it cannot be undone. Please be sure.') }}
             </div>
           </div>
         </div>

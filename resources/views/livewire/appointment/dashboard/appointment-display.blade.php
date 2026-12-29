@@ -18,7 +18,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Appointment
+      {{ __('Appointment') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $appointment->appointment_id }}
     </x-slot>
@@ -28,7 +28,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitAppointmentDisplay')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -39,7 +39,7 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-user-circle mr-1"></i>
-            Employee name
+            {{ __('Employee name') }}
           </th>
           <td>
             {{ $appointment->teamMember->name }}
@@ -48,7 +48,7 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-user-circle mr-1"></i>
-            Applicant Name
+            {{ __('Applicant Name') }}
           </th>
           <td>
             {{ $appointment->applicant_name }}
@@ -57,7 +57,7 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-user-circle mr-1"></i>
-            Appointment date time
+            {{ __('Appointment date time') }}
           </th>
           <td>
             {{ $appointment->appointment_date_time }}
@@ -66,7 +66,7 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-phone mr-1"></i>
-            Applicant Phone
+            {{ __('Applicant Phone') }}
           </th>
           <td>
             {{ $appointment->applicant_phone }}
@@ -75,7 +75,7 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-envelope mr-1"></i>
-            Description
+            {{ __('Description') }}
           </th>
           <td>
             {{ $appointment->applicant_description }}
@@ -89,10 +89,10 @@
   {{-- Delete appointment --}}
   <div class="bg-white border p-3 mb-2">
     <div class="o-heading">
-      Delete this appointment
+      {{ __('Delete this appointment') }}
     </div>
     <div>
-      Please delete from the list
+      {{ __('Please delete from the list') }}
     </div>
   </div>
   @endif

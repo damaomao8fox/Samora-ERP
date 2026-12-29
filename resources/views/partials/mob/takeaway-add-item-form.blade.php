@@ -4,7 +4,7 @@
     {{-- Category --}}
     <div class="form-group">
       <label>
-        Category
+        {{ __('Category') }}
       </label>
       <select class="w-100 h-100 custom-control" wire:model="search_product_category_id" wire:change="selectProductCategory">
         <option>---</option>
@@ -20,7 +20,7 @@
     {{-- Products --}}
     <div class="form-group">
       <label>
-        Product
+        {{ __('Product') }}
       </label>
       <select class="w-100 h-100 custom-control border-0-rm" wire:model="product_id" wire:change="selectItem">
         <option>---</option>
@@ -36,14 +36,14 @@
     {{-- Price --}}
     <div class="form-group">
       <label>
-        Price
+        {{ __('Price') }}
       </label>
       <div>
         @if ($selectedProduct)
           @php echo number_format( $total ); @endphp
         @else
           <span class="text-muted">
-            No product selected
+            {{ __('No product selected') }}
           </span>
         @endif
       </div>
@@ -52,7 +52,7 @@
     {{-- Count --}}
     <div class="form-group">
       <label>
-        Quantity
+        {{ __('Quantity') }}
       </label>
       <input class="w-100 h-100 font-weight-bold border-0-rm" type="text" wire:model="quantity" wire:keydown.enter="updateTotal"/>
     </div>
@@ -62,13 +62,13 @@
     <div class="my-3">
       <button class="btn btn-lg btn-success mr-3" wire:click.prevent="addItemToTakeaway">
         <i class="fas fa-plus-circle mr-2"></i>
-        Add
+        {{ __('Add') }}
       </button>
   
       @if (true)
       <button class="btn btn-lg btn-danger" wire:click.prevent="resetInputFields">
         <i class="fas fa-sync mr-2"></i>
-        Reset
+        {{ __('Reset') }}
       </button>
       @endif
   

@@ -9,7 +9,7 @@
 <div class="d-inline-block bg-danger h-100">
   {{-- Nav menu --}}
   <nav class="navbar navbar-light navbar-expand-lg navbar-dark-rm bg-light h-100" style="background-color: #eee; !important">
-    <button class="navbar-toggler border border-white" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler border border-white" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
       <span class="navbar-toggler-icon"></span>
     </button>
   
@@ -39,7 +39,7 @@
   
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle text-secondary" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            More
+            {{ __('More') }}
           </a>
           <div class="dropdown-menu" aria-labelledby="navbarDropdown">
             @php

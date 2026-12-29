@@ -3,7 +3,7 @@
   {{-- Breadcrumb --}}
   <div class="py-1">
     <a class="text-reset" href="{{ route('website-home') }}">
-      Home
+      {{ __('Home') }}
     </a>
     <i class="fas fa-angle-right  mx-1"></i>
     <a class="text-reset"
@@ -21,7 +21,7 @@
               {{ $productCategory->name }}
             </h2>
             <p class="text-secondary">
-              Total products:
+              {{ __('Total products:') }}
               {{ count($productCategory->products) }}
             </p>
           </div>
@@ -71,7 +71,7 @@
       </div>
     @else
       <div class="p-2 text-secondary">
-        No products
+        {{ __('No products') }}
       </div>
     @endif
   </div>

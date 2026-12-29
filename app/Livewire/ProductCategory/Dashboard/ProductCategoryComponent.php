@@ -41,7 +41,7 @@ class ProductCategoryComponent extends Component
 
     public function productCategoryCreateCompleted(): void
     {
-        session()->flash('message', 'Product category created.');
+        session()->flash('message', __('Product category created.'));
         $this->exitMode('create');
     }
 

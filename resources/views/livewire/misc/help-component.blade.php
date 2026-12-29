@@ -1,17 +1,17 @@
 <div>
 
   <x-component-header>
-    Help
+    {{ __('Help') }}
   </x-component-header>
 
   {{-- Temporary message --}}
   <div class="mb-3 p-2 bg-white border">
     <h1 class="h5 pt-2 font-weight-bold">
       <i class="fas fa-exclamation-circle mr-1 text-danger"></i>
-      Help documentation is coming soon
+      {{ __('Help documentation is coming soon') }}
     </h1>
     <div class="text-muted">
-      We are creating help documentation for our users. We will soon update the help pages. Please check back in future.
+      {{ __('We are creating help documentation for our users. We will soon update the help pages. Please check back in future.') }}
     </div>
   </div>
 
@@ -20,7 +20,7 @@
     <div>
       <div class="bg-light p-3 mb-0">
         <h2 class="h5 font-weight-bold mb-3-rm mb-0">
-          CMS
+          {{ __('CMS') }}
         </h2>
       </div>
       <div class="mb-4">
@@ -31,7 +31,7 @@
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
                 <span class="o-text-bigger-rm">
                 </span>
-                Create webpages
+                {{ __('Create webpages') }}
               </div>
             </div>
           </div>
@@ -39,7 +39,7 @@
             <div class="card">
               <div class="card-body p-2 bg-white o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Create posts
+                {{ __('Create posts') }}
               </div>
             </div>
           </div>
@@ -47,7 +47,7 @@
             <div class="card o-pulled-up">
               <div class="card-body p-2 bg-white-rm o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Create post category
+                {{ __('Create post category') }}
               </div>
             </div>
           </div>
@@ -55,7 +55,7 @@
             <div class="card o-pulled-up">
               <div class="card-body p-2 bg-white-rm o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Edit navigation menu
+                {{ __('Edit navigation menu') }}
               </div>
             </div>
           </div>
@@ -63,7 +63,7 @@
             <div class="card o-pulled-up">
               <div class="card-body p-2 bg-white-rm o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Create gallery
+                {{ __('Create gallery') }}
               </div>
             </div>
           </div>
@@ -71,7 +71,7 @@
             <div class="card o-pulled-up">
               <div class="card-body p-2 bg-white-rm o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Theme settings
+                {{ __('Theme settings') }}
               </div>
             </div>
           </div>
@@ -85,7 +85,7 @@
     <div>
       <div class="bg-light p-3 mb-0">
         <h2 class="h5 font-weight-bold mb-3-rm mb-0">
-          Product
+          {{ __('Product') }}
         </h2>
       </div>
       <div class="mb-4">
@@ -94,7 +94,7 @@
             <div class="card">
               <div class="card-body p-2 bg-white o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Create product category
+                {{ __('Create product category') }}
               </div>
             </div>
           </div>
@@ -102,7 +102,7 @@
             <div class="card">
               <div class="card-body p-2 bg-white o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Create product
+                {{ __('Create product') }}
               </div>
             </div>
           </div>
@@ -116,7 +116,7 @@
     <div>
       <div class="bg-light p-3 mb-0">
         <h2 class="h5 font-weight-bold mb-3-rm mb-0">
-          Shop
+          {{ __('Shop') }}
         </h2>
       </div>
       <div class="mb-4">
@@ -125,7 +125,7 @@
             <div class="card">
               <div class="card-body p-2 bg-white o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Create sale
+                {{ __('Create sale') }}
               </div>
             </div>
           </div>
@@ -133,7 +133,7 @@
             <div class="card">
               <div class="card-body p-2 bg-white o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Create purchase
+                {{ __('Create purchase') }}
               </div>
             </div>
           </div>
@@ -141,7 +141,7 @@
             <div class="card">
               <div class="card-body p-2 bg-white o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Create expense
+                {{ __('Create expense') }}
               </div>
             </div>
           </div>
@@ -155,7 +155,7 @@
     <div>
       <div class="bg-light p-3 mb-0">
         <h2 class="h5 font-weight-bold mb-3-rm mb-0">
-          Team
+          {{ __('Team') }}
         </h2>
       </div>
       <div class="mb-4">
@@ -164,7 +164,7 @@
             <div class="card">
               <div class="card-body p-2 bg-white o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Create team
+                {{ __('Create team') }}
               </div>
             </div>
           </div>
@@ -172,7 +172,7 @@
             <div class="card">
               <div class="card-body p-2 bg-white o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Add team member
+                {{ __('Add team member') }}
               </div>
             </div>
           </div>
@@ -180,7 +180,7 @@
             <div class="card">
               <div class="card-body p-2 bg-white o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Team member appointment settings
+                {{ __('Team member appointment settings') }}
               </div>
             </div>
           </div>
@@ -194,7 +194,7 @@
     <div>
       <div class="bg-light p-3 mb-0">
         <h2 class="h5 font-weight-bold mb-3-rm mb-0">
-          Appointment
+          {{ __('Appointment') }}
         </h2>
       </div>
       <div class="mb-4">
@@ -203,7 +203,7 @@
             <div class="card">
               <div class="card-body p-2 bg-white o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                List appointments
+                {{ __('List appointments') }}
               </div>
             </div>
           </div>
@@ -211,7 +211,7 @@
             <div class="card">
               <div class="card-body p-2 bg-white o-text-bigger-rm">
                 <i class="fas fa-arrow-alt-circle-right mr-2"></i>
-                Change appointment status
+                {{ __('Change appointment status') }}
               </div>
             </div>
           </div>
@@ -224,7 +224,7 @@
   <div>
     <div class="bg-light p-2 mb-0">
       <h2 class="h5 font-weight-bold mb-3-rm mb-0">
-        Other resources
+        {{ __('Other resources') }}
       </h2>
     </div>
     <div>
@@ -240,7 +240,7 @@
         <div class="card">
           <div class="card-body p-2 bg-white">
             <i class="fas fa-user mr-2"></i>
-            Contact support
+            {{ __('Contact support') }}
           </div>
         </div>
       </div>

@@ -2,17 +2,17 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total: {{ $totalPurchaseCount }}
+      {{ __('Total:') }} {{ $totalPurchaseCount }}
     </x-slot>
 
     <x-slot name="listHeadingRow">
-      <th class="d-none d-md-table-cell">ID</th>
-      <th class="d-none d-md-table-cell">Date</th>
-      <th class="d-none d-md-table-cell">Time</th>
-      <th class="d-none d-md-table-cell">Vendor</th>
-      <th class="d-none d-md-table-cell">Amount</th>
-      <th class="d-none d-md-table-cell" style="width: 200px;">Payment Status</th>
-      <th class="d-none d-md-table-cell text-right">Action</th>
+      <th class="d-none d-md-table-cell">{{ __('ID') }}</th>
+      <th class="d-none d-md-table-cell">{{ __('Date') }}</th>
+      <th class="d-none d-md-table-cell">{{ __('Time') }}</th>
+      <th class="d-none d-md-table-cell">{{ __('Vendor') }}</th>
+      <th class="d-none d-md-table-cell">{{ __('Amount') }}</th>
+      <th class="d-none d-md-table-cell" style="width: 200px;">{{ __('Payment Status') }}</th>
+      <th class="d-none d-md-table-cell text-right">{{ __('Action') }}</th>
     </x-slot>
 
     <x-slot name="listBody">
@@ -46,15 +46,15 @@
             @if ($purchase)
               @if ($purchase->payment_status == 'pending')
                 <span class="badge badge-pill badge-danger">
-                  Pending
+                  {{ __('Pending') }}
                 </span>
               @elseif ($purchase->payment_status == 'partially_paid')
                 <span class="badge badge-pill badge-warning">
-                  Partial
+                  {{ __('Partial') }}
                 </span>
               @elseif ($purchase->payment_status == 'paid')
                 <span class="badge badge-pill badge-success">
-                  Paid
+                  {{ __('Paid') }}
                 </span>
               @else
                 {{ $purchase->payment_status }}
@@ -65,10 +65,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingPurchase->purchase_id == $purchase->purchase_id)
                 <button class="btn btn-danger mr-1" wire:click="deletePurchase">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeletePurchase">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -76,10 +76,10 @@
               @if ($deletingPurchase->purchase_id == $purchase->purchase_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Purchase cannot be deleted
+                  {{ __('Purchase cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeletePurchase">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

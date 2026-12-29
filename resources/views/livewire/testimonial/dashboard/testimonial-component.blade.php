@@ -1,6 +1,6 @@
 <div>
   
-  <x-base-component moduleName="Testimonial">
+  <x-base-component moduleName="{{ __('Testimonial') }}">
 
     {{--
     |
@@ -14,7 +14,7 @@
       @if (! array_search(true, $modes) || $modes['listTestimonialMode'])
         <x-toolbar-dropdown-component toolbarButtonDropdownId="testimonialToolbarDropdown">
           <x-toolbar-dropdown-item-component clickMethod="enterMode('search')">
-            Search
+            {{ __('Search') }}
           </x-toolbar-dropdown-item-component>
         </x-toolbar-dropdown-button>
       @endif

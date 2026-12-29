@@ -90,7 +90,7 @@
     @if (! $company)
       <div class="my-4 p-3 border bg-white">
         <i class="fas fa-exclamation-circle text-danger mr-1"></i>
-        It seems you have not created company yet. Please create company.
+        {{ __('It seems you have not created company yet. Please create company.') }}
         <br />
         <i class="fas fa-exclamation-circle text-danger mr-1"></i>
         Please got to More > Company from the left menu to create company.

@@ -62,7 +62,7 @@ class TodoComponent extends Component
 
     public function finishCreate(): void
     {
-        session()->flash('message', 'Todo created');
+        session()->flash('message', __('Todo created'));
         $this->exitMode('createMode');
         $this->dispatch('updateList');
     }

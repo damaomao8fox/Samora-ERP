@@ -2,7 +2,7 @@
 
   <div class="bg-white p-3 mt-3 mb-4">
     <h1 class="h4 text-primary o-heading">
-      Trial Balance
+      {{ __('Trial Balance') }}
     </h1>
     <h2 class="h5">
       {{ $company->name }}
@@ -21,9 +21,9 @@
     <table class="table table-bordered table-striped bg-white mb-0">
       <thead>
         <tr class="border bg-success text-white" style="border-width: 10px;">
-          <th>Account</th>
-          <th>Debit Balance</th>
-          <th>Credit Balance</th>
+          <th>{{ __('Account') }}</th>
+          <th>{{ __('Debit Balance') }}</th>
+          <th>{{ __('Credit Balance') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -58,7 +58,7 @@
       <tfoot>
         <tr>
           <th>
-            Total
+            {{ __('Total') }}
           </th>
           <td class="font-weight-bold">
             @php echo number_format( $debitBalance ); @endphp

@@ -5,9 +5,9 @@
       Total product vendors: {{ $totalProductVendorCount }}
     </x-slot>
     <x-slot name="listHeadingRow">
-      <th>ID</th>
-      <th>Product Vendor</th>
-      <th class="text-right">Action</th>
+      <th>{{ __('ID') }}</th>
+      <th>{{ __('Product Vendor') }}</th>
+      <th class="text-right">{{ __('Action') }}</th>
     </x-slot>
   
     <x-slot name="listBody">
@@ -23,10 +23,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingProductVendor->product_vendor_id == $productVendor->product_vendor_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteProductVendor">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteProductVendor">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -34,10 +34,10 @@
               @if ($deletingProductVendor->product_vendor_id == $productVendor->product_vendor_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Product vendor cannot be deleted
+                  {{ __('Product vendor cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteProductVendor">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

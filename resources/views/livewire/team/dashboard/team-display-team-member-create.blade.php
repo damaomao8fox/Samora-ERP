@@ -1,8 +1,8 @@
 <div>
 
-  <x-create-box-component title="Create team member">
+  <x-create-box-component title="{{ __('Create team member') }}">
     <div class="form-group">
-      <label>Name</label>
+      <label>{{ __('Name') }}</label>
       <input type="text"
           class="form-control"
           wire:model="name">
@@ -10,19 +10,19 @@
     </div>
 
     <div>
-      Image
+      {{ __('Image') }}
     </div>
 
     <div class="my-4">
       <div class="d-flex">
         <div class="mr-3">
           <button class="btn btn-primary" wire:click="enterMode('selectImageFromNewUploadMode')">
-            Upload
+            {{ __('Upload') }}
           </button>
         </div>
         <div class="mr-3">
           <button class="btn btn-success" wire:click="enterMode('selectImageFromLibraryMode')">
-            Media library
+            {{ __('Media library') }}
           </button>
         </div>
       </div>
@@ -30,7 +30,7 @@
 
     @if ($modes['selectImageFromNewUploadMode'])
       <div class="form-group">
-        <label>Image</label>
+        <label>{{ __('Image') }}</label>
         <input type="file" class="form-control" wire:model.live="image">
         @error('image') <span class="text-danger">{{ $message }}</span> @enderror
       </div>
@@ -39,19 +39,19 @@
     @endif
 
     <div class="form-group">
-      <label>Post</label>
+      <label>{{ __('Post') }}</label>
       <input type="text" class="form-control" wire:model="comment">
       @error ('comment') <span class="text-danger">{{ $message }}</span> @enderror
     </div>
 
     <div class="form-group">
-      <label>Phone</label>
+      <label>{{ __('Phone') }}</label>
       <input type="text" class="form-control" wire:model="phone">
       @error ('phone') <span class="text-danger">{{ $message }}</span> @enderror
     </div>
 
     <div class="form-group">
-      <label>Email</label>
+      <label>{{ __('Email') }}</label>
       <input type="text" class="form-control" wire:model="email">
       @error ('email') <span class="text-danger">{{ $message }}</span> @enderror
     </div>

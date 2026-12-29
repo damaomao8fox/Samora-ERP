@@ -1,6 +1,6 @@
 <div>
 
-  <x-create-box-component title="Create institution">
+  <x-create-box-component title="{{ __('Create institution') }}">
     <div class="form-group">
       <label>Name *</label>
       <input type="text" class="form-control" wire:model="name">

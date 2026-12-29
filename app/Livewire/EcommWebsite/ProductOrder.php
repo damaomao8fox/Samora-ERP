@@ -29,7 +29,7 @@ class ProductOrder extends Component
 
         WebsiteOrder::create($validatedData);
 
-        session()->flash('message', 'Order received');
+        session()->flash('message', __('Order received'));
         $this->resetInputFields();
     }
 

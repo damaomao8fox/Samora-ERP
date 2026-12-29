@@ -1,7 +1,7 @@
 <div class="my-3 bg-white border o-border-radius">
   <div class="d-flex justify-content-between p-3">
     <h2 class="h6 o-heading">
-      Product features
+      {{ __('Product features') }}
     </h2>
     <div class="d-flex">
       <x-spinner-component wireTarget="enterMode('updateProductAddProductFeatureHeadingMode')">
@@ -10,14 +10,14 @@
       </x-spinner-component >
       <x-toolbar-dropdown-component toolbarButtonDropdownId="toolbar-prod-features" toolbarIcon="fas fa-ellipsis-h">
         <x-toolbar-dropdown-item-component clickMethod="enterMode('updateProductAddProductFeatureHeadingMode')">
-          Add feature heading
+          {{ __('Add feature heading') }}
         </x-toolbar-dropdown-item-component>
       </x-toolbar-dropdown-button>
       <button class="btn btn-light m-0 border o-linear-gradient text-white o-border-radius-sm"
           style="min-width: 200px;"
           wire:click="enterMode('updateProductAddProductFeatureMode')">
         <i class="fas fa-plus-circle mr-1"></i>
-        Add feature
+        {{ __('Add feature') }}
       </button>
     </div>
   </div>
@@ -28,7 +28,7 @@
       <div class="alert alert-success alert-dismissible fade show" role="alert">
         <i class="fas fa-check-circle mr-3"></i>
         {{ session('addFeatureMessage') }}
-        <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close">
+        <button type="button" class="close text-white" data-dismiss="alert" aria-label="{{ __('Close') }}">
           <span class="text-danger" aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -74,19 +74,19 @@
                   @if ($modes['deleteProductFeatureMode'])
                     @if ($deletingProductFeature->product_feature_id == $productFeature->product_feature_id)
                       <button class="btn btn-danger" wire:click="confirmDeleteProductFeature({{ $productFeature }})">
-                        Confirm delete
+                        {{ __('Confirm delete') }}
                       </button>
                       <button class="btn btn-light" wire:click="cancelDeleteProductFeature">
-                        Cancel
+                        {{ __('Cancel') }}
                       </button>
                     @endif
                   @endif
                   <x-toolbar-dropdown-component toolbarButtonDropdownId="{{ 'toolbar-feature-' . $productFeature->product_feature_id }}" toolbarIcon="fas fa-ellipsis-h">
                     <x-toolbar-dropdown-item-component clickMethod="updateProductFeature({{ $productFeature->product_feature_id }})">
-                      Edit
+                      {{ __('Edit') }}
                     </x-toolbar-dropdown-item-component>
                     <x-toolbar-dropdown-item-component clickMethod="deleteProductFeature({{ $productFeature->product_feature_id }})">
-                      Delete
+                      {{ __('Delete') }}
                     </x-toolbar-dropdown-item-component>
                   </x-toolbar-dropdown-button>
                 </td>
@@ -104,7 +104,7 @@
         <table class="table table-bordered mb-0">
           <tr class="o-table-header">
             <th colspan="2" class="o-heading" style="width: 200px;">
-              General features
+              {{ __('General features') }}
             </th>
           </tr>
           @foreach ($product->productFeatures as $productFeature)
@@ -129,19 +129,19 @@
                   @if ($modes['deleteProductFeatureMode'])
                     @if ($deletingProductFeature->product_feature_id == $productFeature->product_feature_id)
                       <button class="btn btn-danger" wire:click="confirmDeleteProductFeature({{ $productFeature }})">
-                        Confirm delete
+                        {{ __('Confirm delete') }}
                       </button>
                       <button class="btn btn-light" wire:click="cancelDeleteProductFeature">
-                        Cancel
+                        {{ __('Cancel') }}
                       </button>
                     @endif
                   @endif
                   <x-toolbar-dropdown-component toolbarButtonDropdownId="{{ 'toolbar-feature-' . $productFeature->product_feature_id }}" toolbarIcon="fas fa-ellipsis-h">
                     <x-toolbar-dropdown-item-component clickMethod="updateProductFeature({{ $productFeature->product_feature_id }})">
-                      Edit
+                      {{ __('Edit') }}
                     </x-toolbar-dropdown-item-component>
                     <x-toolbar-dropdown-item-component clickMethod="deleteProductFeature({{ $productFeature->product_feature_id }})">
-                      Delete
+                      {{ __('Delete') }}
                     </x-toolbar-dropdown-item-component>
                   </x-toolbar-dropdown-button>
                 </td>

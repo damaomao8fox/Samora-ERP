@@ -30,7 +30,7 @@
                                     <i class="fas fa-map-marker-alt"></i>
                                 </div>
                                 <div>
-                                    <h5 class="mb-1 o-heading">Address</h5>
+                                    <h5 class="mb-1 o-heading">{{ __('Address') }}</h5>
                                     <p class="mb-0 text-muted">{{ $company->address }}</p>
                                 </div>
                             </div>
@@ -44,7 +44,7 @@
                                     <i class="fas fa-phone"></i>
                                 </div>
                                 <div>
-                                    <h5 class="mb-1 o-heading">Phone</h5>
+                                    <h5 class="mb-1 o-heading">{{ __('Phone') }}</h5>
                                     <p class="mb-0 text-muted">{{ $company->phone }}</p>
                                 </div>
                             </div>
@@ -58,7 +58,7 @@
                                     <i class="fas fa-envelope"></i>
                                 </div>
                                 <div>
-                                    <h5 class="mb-1 o-heading">Email</h5>
+                                    <h5 class="mb-1 o-heading">{{ __('Email') }}</h5>
                                     <p class="mb-0 text-muted">{{ $company->email }}</p>
                                 </div>
                             </div>
@@ -70,7 +70,7 @@
                             <div class="d-flex flex-column justify-content-center h-100 p-3">
                               <h2 class="h4 o-heading mb-4 mb-md-5">
                                   <i class="fas fa-share-alt mr-2"></i>
-                                  Follow Us
+                                  {{ __('Follow Us') }}
                               </h2>
                               <div class="d-flex">
                                   @if ($company->fb_link)
@@ -118,11 +118,11 @@
               @if (false)
               <i class="fas fa-comment mr-2"></i>
               @endif
-              Send us a message
+              {{ __('Send us a message') }}
             </h2>
             <p class="px-4 py-3 table-primary text-primary mx-3 o-border-radius">
-              Please write us your message.
-              We will get back to you soon!
+              {{ __('Please write us your message.') }}
+              {{ __('We will get back to you soon!') }}
             </p>
           </div>
           @if (false)
@@ -136,27 +136,27 @@
             @endif
           
             <div class="form-group">
-              <input type="text" class="form-control o-border-radius" wire:model="sender_name" placeholder="Name">
+              <input type="text" class="form-control o-border-radius" wire:model="sender_name" placeholder="{{ __('Name') }}">
               @error('sender_name') <span class="text-danger">{{ $message }}</span> @enderror
             </div>
           
             <div class="form-group">
-              <input type="email" class="form-control o-border-radius" wire:model="sender_email" placeholder="Email">
+              <input type="email" class="form-control o-border-radius" wire:model="sender_email" placeholder="{{ __('Email') }}">
               @error('sender_email') <span class="text-danger">{{ $message }}</span> @enderror
             </div>
           
             <div class="form-group">
-              <input type="text" class="form-control o-border-radius" wire:model="sender_phone" placeholder="Phone">
+              <input type="text" class="form-control o-border-radius" wire:model="sender_phone" placeholder="{{ __('Phone') }}">
               @error('sender_phone') <span class="text-danger">{{ $message }}</span> @enderror
             </div>
           
             <div class="form-group mb-4">
-              <textarea class="form-control o-border-radius" rows="3" wire:model="message" placeholder="Message"></textarea>
+              <textarea class="form-control o-border-radius" rows="3" wire:model="message" placeholder="{{ __('Message') }}"></textarea>
               @error('message') <span class="text-danger">{{ $message }}</span> @enderror
             </div>
           
             <button type="submit" class="btn btn-block badge-pill py-3 o-ascent-color mt-4" wire:click="store">
-              SEND MESSAGE
+              {{ __('SEND MESSAGE') }}
             </button>
           </div>
         </div>

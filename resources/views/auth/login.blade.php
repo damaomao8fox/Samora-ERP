@@ -65,7 +65,7 @@
           <div class="">
             <i class="fas fa-user-circle fa-4x o-package-color-darker-text"></i>
             <div class="h4 my-3 o-heading o-package-color-darker-text">
-              Login
+              {{ __('Login') }}
             </div>
           </div>
         </div>
@@ -82,14 +82,14 @@
                 --}}
                 <div class="form-group mb-4">
                   <label class="o-heading">
-                    Email Address
+                    {{ __('Email Address') }}
                   </label>
                   <input id="email" type="email"
                       class="form-row form-control o-border-radius-sm @error('email') is-invalid @enderror"
                       name="email" value="{{ old('email') }}"
                       required
                       autocomplete="email"
-                      placeholder="Enter you email address"
+                      placeholder="{{ __('Enter you email address') }}"
                       autofocus>
 
                   @error ('email')
@@ -107,13 +107,13 @@
                 <div class="form-group mb-2">
 
                     <label class="o-heading">
-                      Password
+                      {{ __('Password') }}
                     </label>
                     <input id="password" type="password"
                         class="form-control o-border-radius-sm @error('password') is-invalid @enderror"
                         name="password"
                         required
-                        placeholder="Enter your password"
+                        placeholder="{{ __('Enter your password') }}"
                         autocomplete="current-password">
 
                     @error('password')

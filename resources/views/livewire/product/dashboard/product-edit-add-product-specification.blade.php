@@ -2,12 +2,12 @@
 
   <div class="mb-3">
     <div class="font-weight-bold">
-      Add product Specification
+      {{ __('Add product Specification') }}
     </div>
   </div>
 
   <div class="form-group">
-    <label>Keyword</label>
+    <label>{{ __('Keyword') }}</label>
     <input type="text" class="form-control" wire:model="keyword">
     @error ('keyword')
       <div class="text-danger">
@@ -18,7 +18,7 @@
   </div>
 
   <div class="form-group">
-    <label>Value</label>
+    <label>{{ __('Value') }}</label>
     <input type="text" class="form-control" wire:model="value">
     @error ('value')
       <div class="text-danger">
@@ -29,7 +29,7 @@
   </div>
 
   <div class="form-group">
-    <label class="h5">Specification heading</label>
+    <label class="h5">{{ __('Specification heading') }}</label>
     <select class="custom-select shadow-sm" wire:model="product_specification_heading_id">
       <option>---</option>
       @foreach ($productSpecificationHeadings as $productSpecificationHeading)

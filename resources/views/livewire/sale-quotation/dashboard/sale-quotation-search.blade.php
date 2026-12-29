@@ -3,7 +3,7 @@
   <div class="bg-white border p-3 mb-4">
     <div class="mb-4">
       <h1 class="h5 font-weight-bold">
-        Sale quotation search
+        {{ __('Sale quotation search') }}
       </h1>
     </div>
     <div class="my-4">
@@ -14,14 +14,14 @@
           autofocus>
     </div>
     <div>
-      @include ('partials.button-general', ['clickMethod' => "search", 'btnText' => 'Search',])
+      @include ('partials.button-general', ['clickMethod' => "search", 'btnText' => __('Search'),])
     </div>
   </div>
 
   {{-- Show search results --}}
   <div class="my-3 mt-5">
     <h2 class="h5 font-weight-bold">
-      Search results
+      {{ __('Search results') }}
     </h2>
   </div>
 
@@ -32,19 +32,19 @@
             {{ config('app.oc_ascent_text_color', 'text-white') }}
             p-4">
           <th>
-            ID
+            {{ __('ID') }}
           </th>
           <th class="d-none d-md-table-cell">
-            Customer
+            {{ __('Customer') }}
           </th>
           <th class="d-none d-md-table-cell">
-            Date
+            {{ __('Date') }}
           </th>
           <th class="d-none d-md-table-cell">
-            Time
+            {{ __('Time') }}
           </th>
           <th>
-            Amount
+            {{ __('Amount') }}
           </th>
         </tr>
       </thead>

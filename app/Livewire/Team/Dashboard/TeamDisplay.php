@@ -140,7 +140,7 @@ class TeamDisplay extends Component
         $this->deletingTeamMember->delete();
 
         $this->exitMode('deleteTeamMemberMode');
-        session()->flash('message', 'Team member deleted');
+        session()->flash('message', __('Team member deleted'));
     }
 
     public function closeThisComponent()

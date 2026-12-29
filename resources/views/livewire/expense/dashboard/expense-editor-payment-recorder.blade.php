@@ -11,7 +11,7 @@
 
   <div class="d-flex justify-content-between bg-white">
     <h2 class="h2 o-heading p-3">
-      Payment
+      {{ __('Payment') }}
     </h1>
     <div>
       <div wire:loading>
@@ -22,7 +22,7 @@
     <div class="px-3 mb-2">
       @if ($modes['multiplePayments'])
         <button class="btn btn-sm mr-3 border-secondary" wire:click="exitMultiplePaymentsMode">
-          Single payment
+          {{ __('Single payment') }}
         </button>
       @else
         <button class="btn btn-sm mr-3 text-white" wire:click="enterMultiplePaymentsMode">
@@ -38,7 +38,7 @@
         <tr>
           <td class="w-50 py-2 px-0 o-heading border-0">
             <span class="ml-4 d-inline-block">
-              Total
+              {{ __('Total') }}
             </span>
           </td>
           <td class="h-100 py-2 pl-3 o-heading border-0">
@@ -57,7 +57,7 @@
             <tr style="height: 50px;" class="border-0 bg-white">
               <td class="w-50 p-0 pt-2 p-0 o-heading border-0">
                 <span class="ml-4 d-inline-block mt-2 mb-3">
-                  Paid Amount
+                  {{ __('Paid Amount') }}
                 </span>
                 <span class="pl-2">
                   (
@@ -78,7 +78,7 @@
             <tr style="height: 50px;">
               <td class="w-50 p-0 pt-2 o-heading border-0">
                 <span class="ml-4">
-                  Payment type
+                  {{ __('Payment type') }}
                 </span>
               </td>
               <td class="p-0 h-100 w-50 o-heading border-0">
@@ -129,7 +129,7 @@
             <tr class="border-0" style="height: 50px;" wire:key="{{ $key }}">
               <td class="w-50 p-0 p-0 o-heading border-0">
                 <span class="ml-4">
-                  Tender amount
+                  {{ __('Tender amount') }}
                 </span>
               </td>
               <td class="border-0">
@@ -146,14 +146,14 @@
     @if (! $modes['paid'])
       <button onclick="this.disabled=true;" class="btn btn-block btn-success w-100 py-3" wire:click="store">
         <i class="fas fa-check-circle mr-3"></i>
-        Confirm
+        {{ __('Confirm') }}
       </button>
     @else
       <button onclick="this.disabled=true;" class="btn btn-block btn-lg btn-success" wire:click="finishPayment">
-        FINISH
+        {{ __('FINISH') }}
       </button>
       <button onclick="this.disabled=true;" class="btn btn-block btn-lg btn-primary" wire:click="finishPayment">
-        PRINT
+        {{ __('PRINT') }}
       </button>
     @endif
   </div>

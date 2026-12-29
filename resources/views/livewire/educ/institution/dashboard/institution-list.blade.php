@@ -6,16 +6,16 @@
 
     <x-slot name="listHeadingRow">
       <th>
-        Name
+        {{ __('Name') }}
       </th>
       <th>
-        Country
+        {{ __('Country') }}
       </th>
       <th>
-        Type
+        {{ __('Type') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 

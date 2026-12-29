@@ -8,7 +8,7 @@
           </div>
           <div class="d-flex flex-column justify-content-center h4">
             <div class="text-center mb-3">
-              Call us
+              {{ __('Call us') }}
             </div>
             <br/ >
           </div>
@@ -21,7 +21,7 @@
           </div>
           <div class="d-flex flex-column justify-content-center h4">
             <div class="text-center mb-3">
-              Shipping
+              {{ __('Shipping') }}
             </div>
             <br/ >
           </div>
@@ -34,7 +34,7 @@
           </div>
           <div class="d-flex flex-column justify-content-center h4">
             <div class="text-center mb-3">
-              Cash on delivery
+              {{ __('Cash on delivery') }}
             </div>
             <br/ >
           </div>
@@ -47,7 +47,7 @@
           </div>
           <div class="d-flex flex-column justify-content-center h4">
             <div class="text-center mb-3">
-              Report
+              {{ __('Report') }}
             </div>
             <br/ >
           </div>

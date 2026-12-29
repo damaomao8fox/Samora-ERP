@@ -4,13 +4,13 @@
     <x-slot name="listInfo">
       <div class="py-3 d-flex justify-content-between">
         <div class="px-2 pt-2 font-weight-bold mr-4">
-          Total : {{ $totalTodoCount }}
+          {{ __('Total :') }} {{ $totalTodoCount }}
         </div>
         <div class="font-weight-bold h6 d-flex">
           <div class="d-flex">
             <div class="d-flex flex-column justify-content-center mr-3 o-heading o-linear-gradient-text-color">
               <i class="fas fa-funnel mr-1"></i>
-              Filter
+              {{ __('Filter') }}
             </div>
             <div class="dropdown p-0 px-2">
               <button class="btn
@@ -31,39 +31,39 @@
                   style="min-width: 100px;"
                   type="button" id="dropdownMenuButtonToolbar" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 @if ($modes['showOnlyPendingMode'])
-                  Pending
+                  {{ __('Pending') }}
                 @elseif ($modes['showOnlyDoneMode'])
-                  Done
+                  {{ __('Done') }}
                 @elseif ($modes['showOnlyProgressMode'])
-                  Progress
+                  {{ __('Progress') }}
                 @elseif ($modes['showAllMode'])
-                  All
+                  {{ __('All') }}
                 @elseif ($modes['showOnlyDeferredMode'])
-                  Deferred
+                  {{ __('Deferred') }}
                 @elseif ($modes['showOnlyCancelledMode'])
-                  Cancelled
+                  {{ __('Cancelled') }}
                 @else
-                  Whoops
+                  {{ __('Whoops') }}
                 @endif
               </button>
               <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButtonToolbar">
                 <button class="dropdown-item" wire:click="enterMode('showOnlyPendingMode')">
-                  Pending
+                  {{ __('Pending') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showOnlyProgressMode')">
-                  Progress
+                  {{ __('Progress') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showOnlyDoneMode')">
-                  Done
+                  {{ __('Done') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showOnlyDeferredMode')">
-                  Deferred
+                  {{ __('Deferred') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showOnlyCancelledMode')">
-                  Cancelled
+                  {{ __('Cancelled') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showAllMode')">
-                  All
+                  {{ __('All') }}
                 </button>
               </div>
             </div>
@@ -74,25 +74,25 @@
 
     <x-slot name="listHeadingRow">
       <th>
-        ID
+        {{ __('ID') }}
       </th>
       <th>
-        Title
+        {{ __('Title') }}
       </th>
       <th class="d-none d-md-table-cell">
-        Priority
+        {{ __('Priority') }}
       </th>
       <th class="d-none d-md-table-cell">
-        Due date
+        {{ __('Due date') }}
       </th>
       <th class="d-none d-md-table-cell">
-        Assigned to
+        {{ __('Assigned to') }}
       </th>
       <th>
-        Status
+        {{ __('Status') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -127,15 +127,15 @@
           <td>
             @if ($todo->status == 'pending')
               <span class="badge badge-pill badge-danger">
-                Pending
+                {{ __('Pending') }}
               </span>
             @elseif ($todo->status == 'progress')
               <span class="badge badge-pill badge-warning">
-                Progress
+                {{ __('Progress') }}
               </span>
             @elseif ($todo->status == 'done')
               <span class="badge badge-pill badge-success">
-                Done
+                {{ __('Done') }}
               </span>
             @else
               {{ $todo->status }}
@@ -145,10 +145,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingTodo->todo_id == $todo->todo_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteTodo">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteTodo">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -156,10 +156,10 @@
               @if ($deletingTodo->todo_id == $todo->todo_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Todo cannot be deleted
+                  {{ __('Todo cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteTodo">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

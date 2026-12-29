@@ -3,5 +3,5 @@
   @if (false)
   <i class="fas fa-eye"></i>
   @endif
-  View
+  {{ __('View') }}
 </button>

@@ -2,7 +2,7 @@
 
   <div class="card-body p-3">
     <h1 class="h5 font-weight-bold mb-4">
-      Create customer document file
+      {{ __('Create customer document file') }}
     </h1>
 
     <div class="form-group">

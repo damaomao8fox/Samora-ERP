@@ -2,21 +2,21 @@
   <h2 class="my-4">
     {{ $abAccount->name }}
     A/c 
-    Ledger book
+    {{ __('Ledger book') }}
   </h2>
 
   <div class="table-responsive bg-white">
     <table class="table table-bordered">
       <thead>
         <tr>
-          <th>Date</th>
-          <th>Particulars</th>
-          <th>Journal Entry ID</th>
-          <th>Amount ID</th>
-          <th>Date</th>
-          <th>Particulars</th>
-          <th>Journal Entry ID</th>
-          <th>Amount ID</th>
+          <th>{{ __('Date') }}</th>
+          <th>{{ __('Particulars') }}</th>
+          <th>{{ __('Journal Entry ID') }}</th>
+          <th>{{ __('Amount ID') }}</th>
+          <th>{{ __('Date') }}</th>
+          <th>{{ __('Particulars') }}</th>
+          <th>{{ __('Journal Entry ID') }}</th>
+          <th>{{ __('Amount ID') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -65,7 +65,7 @@
                 {{ $ledgerEntry->amount }}
               </td>
             @else
-              WHOOPS
+              {{ __('WHOOPS') }}
             @endif
           </tr>
         @endforeach

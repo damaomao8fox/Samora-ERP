@@ -1,17 +1,17 @@
 <div class="p-2 border bg-white">
 
   <h1 class="h5 py-3">
-    Create new account type
+    {{ __('Create new account type') }}
   </h1>
 
   <div class="form-group">
-    <label>Name</label>
+    <label>{{ __('Name') }}</label>
     <input type="text" class="form-control" wire:model="name">
     @error('name') <span class="text-danger">{{ $message }}</span> @enderror
   </div>
 
   <div class="form-group">
-    <label>Parent account type</label>
+    <label>{{ __('Parent account type') }}</label>
     <select class="custom-select" wire:model="parent_ab_account_type_id">
       <option>---</option>
       @foreach ($abAccountTypes as $abAccountType)
@@ -25,10 +25,10 @@
 
   <div class="py-3">
     <button type="submit" class="btn btn-success" wire:click="store">
-      Submit
+      {{ __('Submit') }}
     </button>
     <button type="submit" class="btn btn-danger" wire:click="$dispatch('exitAccountTypeCreateMode')">
-      Cancel
+      {{ __('Cancel') }}
     </button>
   </div>
 

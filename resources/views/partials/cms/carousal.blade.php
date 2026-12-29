@@ -1,7 +1,7 @@
 <div class="mt-4">
   <div class="my-3 text-secondary">
     <h2 class="h3">
-      Testimonials
+      {{ __('Testimonials') }}
     </h2>
   </div>
 

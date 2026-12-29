@@ -1,5 +1,5 @@
 <div>
 
-  Coming soon.
+  {{ __('Coming soon.') }}
 
 </div>

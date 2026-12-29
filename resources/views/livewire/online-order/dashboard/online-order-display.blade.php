@@ -15,7 +15,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Online order
+      {{ __('Online order') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $websiteOrder->website_order_id }}
     </x-slot>
@@ -25,7 +25,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitOnlineOrderDisplayMode')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -38,7 +38,7 @@
             <tbody>
               <tr>
                 <td class="o-heading">
-                  Date
+                  {{ __('Date') }}
                 </td>
                 <td>
                   {{ $websiteOrder->created_at->toDateString() }}
@@ -46,7 +46,7 @@
               </tr>
               <tr>
                 <td class="o-heading">
-                  Time
+                  {{ __('Time') }}
                 </td>
                 <td>
                   {{ $websiteOrder->created_at->format('g:i A') }}
@@ -54,7 +54,7 @@
               </tr>
               <tr>
                 <td class="o-heading">
-                  Phone
+                  {{ __('Phone') }}
                 </td>
                 <td>
                   {{ $websiteOrder->phone }}
@@ -62,7 +62,7 @@
               </tr>
               <tr>
                 <td class="o-heading">
-                  Address
+                  {{ __('Address') }}
                 </td>
                 <td>
                   {{ $websiteOrder->address }}
@@ -70,24 +70,24 @@
               </tr>
               <tr>
                 <td class="o-heading">
-                  Status
+                  {{ __('Status') }}
                 </td>
                 <td>
                   @if ($websiteOrder->status == 'new')
                     <span class="badge badge-danger">
-                      New
+                      {{ __('New') }}
                     </span>
                   @elseif ($websiteOrder->status == 'open')
                     <span class="badge badge-warning">
-                      Open
+                      {{ __('Open') }}
                     </span>
                   @elseif ($websiteOrder->status == 'delivered')
                     <span class="badge badge-success">
-                      Delivered
+                      {{ __('Delivered') }}
                     </span>
                   @elseif ($websiteOrder->status == 'rejected')
                     <span class="badge badge-secondary">
-                      Rejected
+                      {{ __('Rejected') }}
                     </span>
                   @else
                     {{ $websiteOrder->status }}
@@ -96,23 +96,23 @@
               </tr>
               <tr>
                 <td class="o-heading">
-                  Action
+                  {{ __('Action') }}
                 </td>
                 <td>
                   @if ($websiteOrder->status == 'new')
                     <button class="btn btn-light mr-3" wire:click="acceptOrder">
                       <i class="fas fa-check-circle text-success mr-2"></i>
-                      Accept
+                      {{ __('Accept') }}
                     </button>
 
                     <button class="btn btn-light mr-3" wire:click="rejectOrder">
                       <i class="fas fa-times-circle text-danger mr-2"></i>
-                      Reject
+                      {{ __('Reject') }}
                     </button>
                   @elseif ($websiteOrder->status == 'open')
                     <button class="btn btn-success mr-3" wire:click="markAsDelivered">
                       <i class="fas fa-check-circle mr-2"></i>
-                      Mark delivered
+                      {{ __('Mark delivered') }}
                     </button>
                   @endif
                 </td>
@@ -126,10 +126,10 @@
         <table class="table table-hover table-bordered mb-0">
           <thead>
             <tr>
-              <th class="o-heading">Item</th>
-              <th class="o-heading">Quantity</th>
-              <th class="o-heading">Rate</th>
-              <th class="o-heading">Total</th>
+              <th class="o-heading">{{ __('Item') }}</th>
+              <th class="o-heading">{{ __('Quantity') }}</th>
+              <th class="o-heading">{{ __('Rate') }}</th>
+              <th class="o-heading">{{ __('Total') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -155,7 +155,7 @@
           <tfoot>
             <tr>
               <th colspan="3" class="o-heading text-right">
-                Grand Total
+                {{ __('Grand Total') }}
               </th>
               <td class="o-heading">
                 {{ config('app.transaction_currency_symbol') }}

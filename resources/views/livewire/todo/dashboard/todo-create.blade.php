@@ -1,6 +1,6 @@
 <div>
 
-  <x-create-box-component title="Create todo">
+  <x-create-box-component title="{{ __('Create todo') }}">
     <div class="form-group">
       <label>Title *</label>
       <input type="text"
@@ -10,7 +10,7 @@
     </div>
 
     <div class="form-group">
-      <label>Description</label>
+      <label>{{ __('Description') }}</label>
       <input type="text"
           class="form-control"
           wire:model="description">

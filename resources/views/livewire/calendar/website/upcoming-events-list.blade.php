@@ -6,7 +6,7 @@
         <i class="fas fa-check-circle fa-2x"></i>
       </div>
       <h2 class="h4 o-heading">
-        Upcoming events
+        {{ __('Upcoming events') }}
       </h2>
     </div>
   </div>
@@ -27,7 +27,7 @@
         <div class="d-flex py-3">
           <div class="dropdown mr-4" style="position: relative; z-index: 10000;">
             <button class="btn btn-success border o-border-radius-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              Select Calendar Group
+              {{ __('Select Calendar Group') }}
             </button>
             <div class="dropdown-menu" aria-labelledby="calendarGroupDropdownMenu">
               @foreach ($calendarGroups as $calendarGroup)
@@ -86,7 +86,7 @@
                 <i class="fas fa-circle text-success"></i>
               </div>
               <div class="text-success">
-                Today
+                {{ __('Today') }}
               </div>
             </div>
           @endif
@@ -107,7 +107,7 @@
                 @if ($day['day']->format('l') == 'Saturday' || $day['is_holiday'])
                   <span class="mx-4 text-danger">
                     <i class="fas fa-exclamation-circle"></i>
-                    Holiday
+                    {{ __('Holiday') }}
                   </span>
                 @endif
               </div>
@@ -123,17 +123,17 @@
         <i class="fas fa-exclamation-circle fa-2x text-danger"></i>
       </div>
       <div class="h6 o-heading text-center-rm">
-        No upcoming events
+        {{ __('No upcoming events') }}
       </div>
       <div class="text-center-rm text-muted">
-        There are currently no events scheduled.
+        {{ __('There are currently no events scheduled.') }}
       </div>
     </div>
   @endif
 
   <div class="my-3">
     <a href="./calendar" class="btn btn-primary btn-block badge-pill o-heading text-white h5 py-3">
-      Visit calendar
+      {{ __('Visit calendar') }}
       <i class="fas fa-arrow-right ml-2"></i>
     </a>
   </div>

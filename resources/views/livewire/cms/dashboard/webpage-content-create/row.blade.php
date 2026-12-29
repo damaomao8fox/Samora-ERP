@@ -3,7 +3,7 @@
   <div class="my-3">
     <div>
       <div class="form-group">
-        <label>Num of rows</label>
+        <label>{{ __('Num of rows') }}</label>
         <select class="form-control">
           <option value="2">2</option>
           <option value="2">3</option>
@@ -19,7 +19,7 @@
         <div class="p-3 border">
 
           <div class="form-group">
-            <label>Image</label>
+            <label>{{ __('Image') }}</label>
             <input type="file" class="form-control" wire:model="contents.{{ $i }}.image">
             @error('image') <span class="text-danger">{{ $message }}</span> @enderror
           </div>
@@ -39,7 +39,7 @@
 
   <div class="p-3">
     <button class="btn btn-success" wire:click="store">
-      Save
+      {{ __('Save') }}
     </button>
   </div>
 

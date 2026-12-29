@@ -1,11 +1,11 @@
 <div>
 
   <select class="custom-control w-75" wire:model="status">
-    <option value="pending">Pending</option>
-    <option value="progress">Progress</option>
-    <option value="deferred">Deferred</option>
-    <option value="cancelled">Cancelled</option>
-    <option value="done">Done</option>
+    <option value="pending">{{ __('Pending') }}</option>
+    <option value="progress">{{ __('Progress') }}</option>
+    <option value="deferred">{{ __('Deferred') }}</option>
+    <option value="cancelled">{{ __('Cancelled') }}</option>
+    <option value="done">{{ __('Done') }}</option>
   </select>
 
   <div class="my-3">

@@ -4,8 +4,8 @@
       <thead>
         <tr class="bg-success text-white">
           <th></th>
-          <th>ID</th>
-          <th>Name</th>
+          <th>{{ __('ID') }}</th>
+          <th>{{ __('Name') }}</th>
         </tr>
       </thead>
 
@@ -20,7 +20,7 @@
                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                   <button class="dropdown-item" wire:click="">
                     <i class="fas fa-folder text-primary mr-2"></i>
-                    Todo
+                    {{ __('Todo') }}
                   </button>
                 </div>
               </div>

@@ -1,7 +1,7 @@
 <div class="card shadow-sm h-100">
   <div class="card-body ">
     <h2 class="">
-      Expense by category
+      {{ __('Expense by category') }}
     </h2>
     <div class="bg-white">
       <canvas id="chartExpenseByCategory"></canvas>

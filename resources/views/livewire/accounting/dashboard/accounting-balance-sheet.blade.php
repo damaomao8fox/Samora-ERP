@@ -1,7 +1,7 @@
 <div class="border bg-white p-3">
 
   <h1 class="h4 text-primary mb-4">
-    Balance sheet
+    {{ __('Balance sheet') }}
   </h1>
 
   {{-- Toolbar --}}
@@ -9,25 +9,25 @@
     <button class="btn border mr-3 text-primary">
       <i class="fas fa-print mr-2"></i>
       <br />
-      Print
+      {{ __('Print') }}
     </button>
 
     <button class="btn border text-primary">
       <i class="fas fa-share mr-2"></i>
       <br />
-      Share
+      {{ __('Share') }}
     </button>
   </div>
 
   {{-- Assets --}}
   <div class="mb-3">
     <h2 class="text-primary h5 border-bottom">
-      Assets
+      {{ __('Assets') }}
     </h2>
 
     <div class="row">
       <div class="col-6">
-        Current assets
+        {{ __('Current assets') }}
       </div>
       <div class="col-6">
         Rs
@@ -37,7 +37,7 @@
 
     <div class="row">
       <div class="col-6">
-        Non-current assets
+        {{ __('Non-current assets') }}
       </div>
       <div class="col-6">
         Rs 0
@@ -48,12 +48,12 @@
   {{-- Liabilities --}}
   <div class="mb-3">
     <h2 class="text-primary h5 border-bottom">
-      Liabilities
+      {{ __('Liabilities') }}
     </h2>
 
     <div class="row">
       <div class="col-6">
-        Current liabilities
+        {{ __('Current liabilities') }}
       </div>
       <div class="col-6">
         Rs
@@ -63,7 +63,7 @@
 
     <div class="row">
       <div class="col-6">
-        Non-current liabilities
+        {{ __('Non-current liabilities') }}
       </div>
       <div class="col-6">
         Rs 0
@@ -74,12 +74,12 @@
   {{-- Equity --}}
   <div class="mb-3">
     <h2 class="text-primary h5 border-bottom">
-      Equity
+      {{ __('Equity') }}
     </h2>
 
     <div class="row">
       <div class="col-6">
-        Equity
+        {{ __('Equity') }}
       </div>
       <div class="col-6">
         Rs

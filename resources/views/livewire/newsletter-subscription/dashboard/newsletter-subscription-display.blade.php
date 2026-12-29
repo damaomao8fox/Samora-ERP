@@ -18,7 +18,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Newsletter subscription
+      {{ __('Newsletter subscription') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $newsletterSubscription->newsletter_subscription_id }}
     </x-slot>
@@ -28,7 +28,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitNewsletterSubscriptionDisplay')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -39,7 +39,7 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-user-circle mr-1"></i>
-            Email
+            {{ __('Email') }}
           </th>
           <td>
             {{ $newsletterSubscription->email }}
@@ -48,7 +48,7 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-user-circle mr-1"></i>
-            Subscription ID
+            {{ __('Subscription ID') }}
           </th>
           <td>
             {{ $newsletterSubscription->newsletter_subscription_id }}
@@ -57,7 +57,7 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-user-circle mr-1"></i>
-            Subscription Date
+            {{ __('Subscription Date') }}
           </th>
           <td>
             {{ $newsletterSubscription->created_at->toDateString() }}
@@ -66,10 +66,10 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-phone mr-1"></i>
-            Status
+            {{ __('Status') }}
           </th>
           <td>
-            Active
+            {{ __('Active') }}
           </td>
         </tr>
       </tbody>
@@ -81,10 +81,10 @@
   <div class="bg-white border p-3 mb-2">
     <div class="col-md-6 p-3 border rounded">
       <div class="o-heading">
-        Delete this newsletter subscription
+        {{ __('Delete this newsletter subscription') }}
       </div>
       <div>
-        Once you delete, it cannot be undone. Please be sure.
+        {{ __('Once you delete, it cannot be undone. Please be sure.') }}
       </div>
     </div>
   </div>

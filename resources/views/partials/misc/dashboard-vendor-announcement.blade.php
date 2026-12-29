@@ -4,7 +4,7 @@
     <span>
     {{ config('app.announcement') }}
     </span>
-    <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close">
+    <button type="button" class="close text-white" data-dismiss="alert" aria-label="{{ __('Close') }}">
       <span class="text-danger" aria-hidden="true">&times;</span>
     </button>
   </div>

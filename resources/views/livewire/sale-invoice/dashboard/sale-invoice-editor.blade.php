@@ -45,7 +45,7 @@
         <div class="d-flex justify-content-between px-1 o-linear-gradient o-border-radius mb-3 pl-3 py-3">
           <div class="d-flex flex-column justify-content-center">
             <div>
-              Sale Invoice ID:
+              {{ __('Sale Invoice ID:') }}
               &nbsp;
               <span class="o-heading o-linear-gradient-text-color">
                 {{ $saleInvoice->sale_invoice_id }}
@@ -55,7 +55,7 @@
               &nbsp;
               &nbsp;
               &nbsp;
-              Date:
+              {{ __('Date:') }}
               &nbsp;
               <span class="o-heading o-linear-gradient-text-color">
                 {{ $saleInvoice->created_at->toDateString() }}
@@ -68,15 +68,15 @@
             </span>
             <span class="btn btn-light border o-border-radius px-4 mr-3 o-heading" wire:click="">
               <i class="fas fa-envelope"></i>
-              Email
+              {{ __('Email') }}
             </span>
             <span class="btn btn-light border o-border-radius px-4 mr-3 o-heading" wire:click="">
               <i class="fas fa-print"></i>
-              Print
+              {{ __('Print') }}
             </span>
             <span class="btn btn-light border o-border-radius px-4 mr-3 o-heading" wire:click="closeThisComponent">
               <i class="fas fa-times-circle text-danger mr-1"></i>
-              Close
+              {{ __('Close') }}
             </span>
             @if (false)
             <x-toolbar-button-component btnBsClass="btn-success border-0" btnClickMethod="$refresh">
@@ -84,15 +84,15 @@
             </x-toolbar-button-component>
             <x-toolbar-button-component btnBsClass="btn-primary border-0" btnClickMethod="">
               <i class="fas fa-envelope"></i>
-              Email
+              {{ __('Email') }}
             </x-toolbar-button-component>
             <x-toolbar-button-component btnBsClass="btn-dark border-0" btnClickMethod="">
               <i class="fas fa-print"></i>
-              Print
+              {{ __('Print') }}
             </x-toolbar-button-component>
             <x-toolbar-button-component btnBsClass="btn-danger border-0" btnClickMethod="closeThisComponent">
               <i class="fas fa-times-circle mr-1"></i>
-              Close
+              {{ __('Close') }}
             </x-toolbar-button-component>
             @endif
           </div>
@@ -137,10 +137,10 @@
                   <thead>
                     <tr>
                       <th class="o-heading">--</th>
-                      <th class="o-heading">ITEM</th>
-                      <th class="o-heading">QTY</th>
-                      <th class="o-heading">PRICE</th>
-                      <th class="o-heading">TOTAL</th>
+                      <th class="o-heading">{{ __('ITEM') }}</th>
+                      <th class="o-heading">{{ __('QTY') }}</th>
+                      <th class="o-heading">{{ __('PRICE') }}</th>
+                      <th class="o-heading">{{ __('TOTAL') }}</th>
                     </tr>
                   </thead>
                   @if (count($saleInvoice->saleInvoiceItems) > 0)
@@ -154,7 +154,7 @@
                           @endif
                           </a>
                           <span class="bg-danger text-white px-2 h-100 mx-1">
-                            DEL
+                            {{ __('DEL') }}
                           </span>
                         </td>
                         <td>
@@ -181,14 +181,14 @@
                     <tr class="font-weight-bold">
                       <td colspan="5" class="py-4 text-center">
                         <i class="fas fa-exclamation-circle mr-1"></i>
-                        No products added
+                        {{ __('No products added') }}
                       </td>
                     </tr>
                   @endif
                   <tfoot>
                     <tr class="py-0">
                       <td colspan="4" class="o-heading text-right pr-4 py-3">
-                        Subtotal
+                        {{ __('Subtotal') }}
                       </td>
                       <td class="o-heading py-3">
                         {{ config('app.transaction_currency_symbol') }}

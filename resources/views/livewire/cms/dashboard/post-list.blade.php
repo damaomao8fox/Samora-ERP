@@ -7,22 +7,22 @@
 
     <x-slot name="listHeadingRow">
       <th>
-        Name
+        {{ __('Name') }}
       </th>
       <th>
-        Author
+        {{ __('Author') }}
       </th>
       <th>
-        Categories
+        {{ __('Categories') }}
       </th>
       <th>
-        Date
+        {{ __('Date') }}
       </th>
       <th>
-        Visibility
+        {{ __('Visibility') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -41,7 +41,7 @@
             @else
               <span>
                 <i class="fas fa-exclamation-circle text-secondary mr-1"></i>
-                Not set
+                {{ __('Not set') }}
               </span>
             @endif
           </td>
@@ -57,33 +57,33 @@
             @endif
           </td>
           <td>
-            Published
+            {{ __('Published') }}
             <br/>
             {{ $post->created_at->toDateString() }}
           </td>
           <td>
             @if ($post->visibility == 'private')
               <i class="fas fa-user text-secondary mr-2"></i>
-              Private
+              {{ __('Private') }}
             @elseif ($post->visibility == 'public')
               <span class="text-success">
               <i class="fas fa-check-circle mr-1"></i>
-                Public
+                {{ __('Public') }}
               </span>
             @elseif ($post->visibility == null)
               <i class="fas fa-exclamation-circle text-secondary"></i>
             @else
-              Whoops!
+              {{ __('Whoops!') }}
             @endif
           </td>
           <td class="text-right">
             @if ($modes['confirmDelete'])
               @if ($deletingPost->webpage_id == $post->webpage_id)
                 <button class="btn btn-danger mr-1" wire:click="deletePost">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeletePost">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -91,10 +91,10 @@
               @if ($deletingPost->webpage_id == $post->webpage_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Post cannot be deleted
+                  {{ __('Post cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeletePost">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

@@ -44,7 +44,7 @@ class TeamComponent extends Component
 
     public function teamCreated(): void
     {
-        session()->flash('message', 'Team created');
+        session()->flash('message', __('Team created'));
         $this->exitMode('createMode');
     }
 

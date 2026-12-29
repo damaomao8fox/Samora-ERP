@@ -23,11 +23,11 @@
     <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdownMenu">
       <a class="dropdown-item" href="{{ route('dashboard-user-own-profile') }}">
         <i class="fas fa-user-circle text-secondary mr-2"></i>
-        User profile
+        {{ __('User profile') }}
       </a>
       <a class="dropdown-item" href="{{ route('dashboard-change-password') }}">
         <i class="fas fa-key text-secondary mr-2"></i>
-        Change password
+        {{ __('Change password') }}
       </a>
       <div class="dropdown-divider mb-0"></div>
       <a class="dropdown-item mb-0" href="{{ route('logout') }}"
@@ -35,7 +35,7 @@
               document.getElementById('logout-form').submit();"
       >
         <i class="fas fa-power-off mr-2"></i>
-        Logout
+        {{ __('Logout') }}
       </a>
       <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
           @csrf

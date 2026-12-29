@@ -1,17 +1,17 @@
 <div class="p-3 border bg-white">
 
   <h2 class="h5 mb-4">
-    Create user group
+    {{ __('Create user group') }}
   </h2>
 
   <div class="form-group">
-    <label for="">Name</label>
+    <label for="">{{ __('Name') }}</label>
     <input type="text" class="form-control" wire:model="name">
     @error('name') <span class="text-danger">{{ $message }}</span> @enderror
   </div>
 
   <div class="form-group">
-    <label for="">Description</label>
+    <label for="">{{ __('Description') }}</label>
     <input type="text" class="form-control" wire:model="description">
     @error('description') <span class="text-danger">{{ $message }}</span> @enderror
   </div>

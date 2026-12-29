@@ -5,7 +5,7 @@
   @else
     <div class="text-secondary">
       <i class="fas fa-exclamation-circle mr-1"></i>
-      No quick contact team
+      {{ __('No quick contact team') }}
     </div>
   @endif
 @endsection

@@ -5,7 +5,7 @@
   @endsection
   
   @section ('pageTitleTag')
-    <title>Book appointment</title>
+    <title>{{ __('Book appointment') }}</title>
   @endsection
   
   @section ('googleAnalyticsTag')

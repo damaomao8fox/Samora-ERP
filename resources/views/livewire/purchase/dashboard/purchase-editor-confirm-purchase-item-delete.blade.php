@@ -6,7 +6,7 @@
         <div class="modal-header">
           <h5 class="modal-title">
             <i class="fas fa-exclamation-circle text-danger mr-2"></i>
-              Delete purchase item?
+              {{ __('Delete purchase item?') }}
           </h5>
         </div>
   
@@ -35,12 +35,12 @@
             <button wire:click="deletePurchaseItem({{ $purchaseItem }})"
                 class="btn btn-sm btn-danger mr-3 p-2"
                 data-dismiss="modal">
-              Remove
+              {{ __('Remove') }}
             </button>
             <button wire:click="$dispatch('exitConfirmPurchaseItemDelete')"
                 class="btn btn-sm btn-secondary mr-3 p-2"
                 data-dismiss="modal">
-              Cancel
+              {{ __('Cancel') }}
             </button>
           </div>
         </div>

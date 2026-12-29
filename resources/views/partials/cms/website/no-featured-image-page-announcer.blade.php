@@ -19,7 +19,7 @@
 
   {{-- Published info --}}
   <div class="px-3 text-secondary">
-    Published on:
+    {{ __('Published on:') }}
     @if (config('app.date_type') == 'standard')
       {{ $webpage->created_at->toDateString() }}
     @else
@@ -33,7 +33,7 @@
       {{-- View count --}}
       <div class="mr-4">
         <strong>
-          Views
+          {{ __('Views') }}
         </strong>
         <div>
           {{ $webpage->website_views }}
@@ -43,7 +43,7 @@
       {{-- Share buttons --}}
       <div>
         <strong>
-          Share
+          {{ __('Share') }}
         </strong>
         <div>
           <a href="http://www.facebook.com/sharer.php?u={{ url()->current() }}" target="_blank" class="text-decoration-none text-primary">

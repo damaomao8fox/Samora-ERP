@@ -1,6 +1,6 @@
 <div>
 
-  <x-create-box-component title="Create vendor">
+  <x-create-box-component title="{{ __('Create vendor') }}">
     <div class="form-group">
       <label>Name *</label>
       <input type="text" class="form-control" wire:model="name">
@@ -8,25 +8,25 @@
     </div>
 
     <div class="form-group">
-      <label>Phone <span class="text-muted">(optional)</span></label>
+      <label>{{ __('Phone') }} <span class="text-muted">(optional)</span></label>
       <input type="text" class="form-control" wire:model="phone">
       @error('phone') <span class="text-danger">{{ $message }}</span> @enderror
     </div>
 
     <div class="form-group">
-      <label>Email <span class="text-muted">(optional)</span></label>
+      <label>{{ __('Email') }} <span class="text-muted">(optional)</span></label>
       <input type="text" class="form-control" wire:model="email">
       @error('email') <span class="text-danger">{{ $message }}</span> @enderror
     </div>
 
     <div class="form-group">
-      <label>Address <span class="text-muted">(optional)</span></label>
+      <label>{{ __('Address') }} <span class="text-muted">(optional)</span></label>
       <input type="text" class="form-control" wire:model="address">
       @error('email') <span class="text-danger">{{ $message }}</span> @enderror
     </div>
 
     <div class="form-group">
-      <label>PAN Number <span class="text-muted">(optional)</span></label>
+      <label>{{ __('PAN Number') }} <span class="text-muted">(optional)</span></label>
       <input type="text" class="form-control" wire:model="pan_num">
       @error('pan_num') <span class="text-danger">{{ $message }}</span> @enderror
     </div>

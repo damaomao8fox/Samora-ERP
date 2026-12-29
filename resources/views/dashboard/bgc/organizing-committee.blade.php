@@ -5,7 +5,7 @@
   @else
     <div class="text-secondary">
       <i class="fas fa-exclamation-circle mr-1"></i>
-      No organizing committee team
+      {{ __('No organizing committee team') }}
     </div>
   @endif
 @endsection

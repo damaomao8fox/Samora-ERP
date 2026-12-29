@@ -1,9 +1,9 @@
 <div>
 
   <select class="custom-control w-75" wire:model="priority">
-    <option value="low">Low</option>
-    <option value="medium">Medium</option>
-    <option value="high">High</option>
+    <option value="low">{{ __('Low') }}</option>
+    <option value="medium">{{ __('Medium') }}</option>
+    <option value="high">{{ __('High') }}</option>
   </select>
 
   <div class="my-3">

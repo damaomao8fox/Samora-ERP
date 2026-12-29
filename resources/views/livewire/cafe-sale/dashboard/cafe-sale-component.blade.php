@@ -1,6 +1,6 @@
 <div>
   
-  <x-base-component moduleName="Tables">
+  <x-base-component moduleName="{{ __('Tables') }}">
 
     {{--
     |
@@ -14,7 +14,7 @@
       @include ('partials.dashboard.tool-bar-button-pill', [
           'btnClickMethod' => "enterMode('editSettingsMode')",
           'btnIconFaClass' => 'fas fa-cogs',
-          'btnText' => 'Settings',
+          'btnText' => __('Settings'),
           'btnCheckMode' => 'editSettingsMode',
       ])
     </x-slot>

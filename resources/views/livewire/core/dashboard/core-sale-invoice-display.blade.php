@@ -9,7 +9,7 @@
   @if ($display_toolbar == true)
     <x-toolbar-component>
       <x-slot name="toolbarInfo">
-        Sale invoice
+        {{ __('Sale invoice') }}
         <i class="fas fa-angle-right mx-2"></i>
         {{ $saleInvoice->sale_invoice_id }}
       </x-slot>
@@ -19,7 +19,7 @@
         </x-toolbar-button-component>
         <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$refresh">
           <i class="fas fa-print mr-1"></i>
-          Print
+          {{ __('Print') }}
         </x-toolbar-button-component>
         <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$refresh">
           <i class="fas fa-file-pdf-o mr-1"></i>
@@ -31,7 +31,7 @@
         </x-toolbar-button-component>
         <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('{{ $exitDispatchEvent }}')">
           <i class="fas fa-times-circle text-danger mr-1"></i>
-          Close
+          {{ __('Close') }}
         </x-toolbar-button-component>
       </x-slot>
     </x-toolbar-component>
@@ -59,7 +59,7 @@
                     <table class="table table-sm mb-0">
                       <tr>
                         <td class="font-weight-bold border-0 px-0 py-0 pr-4">
-                          Address
+                          {{ __('Address') }}
                         </td>
                         <td class="border-0 py-0">
                           {{ $company->address }}
@@ -67,7 +67,7 @@
                       </tr>
                       <tr>
                         <td class="o-heading border-0 px-0">
-                          PAN No
+                          {{ __('PAN No') }}
                         </td>
                         <td class="border-0">
                           {{ $company->pan_number }}
@@ -83,7 +83,7 @@
           <div class="d-flex justify-content-between mb-0 py-3 border-top border-bottom">
             <div>
               <div class="mb-2 o-heading">
-                To
+                {{ __('To') }}
               </div>
 
               <div>
@@ -114,7 +114,7 @@
                   <tr>
                     <td class="border-0 px-0 p-0 py-3">
                       <span class="o-heading">
-                      PAN No:
+                      {{ __('PAN No:') }}
                       </span>
                       @if ($saleInvoice->customer)
                         @if ($saleInvoice->customer->pan_num)
@@ -134,7 +134,7 @@
             <div class="px-4">
               <div class="mb-1">
                 <div class="o-heading">
-                  Invoice no:
+                  {{ __('Invoice no:') }}
                 </div>
                 <div>
                   {{ $saleInvoice->sale_invoice_id }}
@@ -142,7 +142,7 @@
               </div>
               <div>
                 <div class="o-heading">
-                  Date:
+                  {{ __('Date:') }}
                 </div>
                 <div>
                   {{ $saleInvoice->sale_invoice_date }}
@@ -166,11 +166,11 @@
           <table class="table table-sm table-hover border-dark shadow-sm mb-0">
             <thead>
               <tr>
-                <th class="py-2 pl-2 o-heading" style="border: 1px solid black;">SN</th>
-                <th class="py-2 pl-2 o-heading" style="border: 1px solid black;">Item</th>
-                <th class="py-2 o-heading" style="border: 1px solid black;">Qty</th>
-                <th class="py-2 o-heading" style="border: 1px solid black;">Rate</th>
-                <th class="py-2 o-heading" style="border: 1px solid black;">Amount</th>
+                <th class="py-2 pl-2 o-heading" style="border: 1px solid black;">{{ __('SN') }}</th>
+                <th class="py-2 pl-2 o-heading" style="border: 1px solid black;">{{ __('Item') }}</th>
+                <th class="py-2 o-heading" style="border: 1px solid black;">{{ __('Qty') }}</th>
+                <th class="py-2 o-heading" style="border: 1px solid black;">{{ __('Rate') }}</th>
+                <th class="py-2 o-heading" style="border: 1px solid black;">{{ __('Amount') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -202,7 +202,7 @@
                <td class="border-0"></td>
                <td class="border-0"></td>
                <td style="border: 1px solid black;" class="o-heading text-right pr-3">
-                Subtotal
+                {{ __('Subtotal') }}
                 </td>
                 <td style="border: 1px solid black;" class="o-heading">
                   {{ config('app.transaction_currency_symbol') }}
@@ -238,7 +238,7 @@
                 <td class="border-0"></td>
                 <td class="border-0"></td>
                 <td style="border: 1px solid black;" class="o-heading text-right pr-3">
-                  Total
+                  {{ __('Total') }}
                 </td>
                 <td style="border: 1px solid black;" class="o-heading">
                   {{ config('app.transaction_currency_symbol') }}
@@ -265,7 +265,7 @@
                       Rs @php echo number_format( $item->price_per_unit); @endphp
                     </span>
                     <span class="text-secondary">
-                      Qty: {{ $item->quantity }}
+                      {{ __('Qty:') }} {{ $item->quantity }}
                     </span>
                   </td>
                   <td class="text-right">
@@ -283,7 +283,7 @@
               <tr>
                 <td class="font-weight-bold">
                   <strong>
-                  Total
+                  {{ __('Total') }}
                   </strong>
                 </td>
                 <td class="font-weight-bold text-right">
@@ -294,7 +294,7 @@
               <tr class="border-0">
                 <td class="font-weight-bold border-0">
                   <strong>
-                  Grand total
+                  {{ __('Grand total') }}
                   </strong>
                 </td>
                 <td class="font-weight-bold text-right border-0">
@@ -315,7 +315,7 @@
         <div class="p-5"style="border-bottom: 1px solid black;">
         </div>
         <div>
-          Signature
+          {{ __('Signature') }}
         </div>
       </div>
     </div>

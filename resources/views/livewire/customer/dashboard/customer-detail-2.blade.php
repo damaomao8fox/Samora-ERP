@@ -8,7 +8,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Customer
+      {{ __('Customer') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $customer->name }}
     </x-slot>
@@ -18,7 +18,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-danger" btnClickMethod="$dispatch('exitCustomerDisplayMode')">
         <i class="fas fa-times"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -31,50 +31,50 @@
           <table class="table">
             <tbody>
               <tr>
-                <th class="o-heading">Name</th>
+                <th class="o-heading">{{ __('Name') }}</th>
                 <td>{{ $customer->name }}</td>
               </tr>
               <tr>
-                <th class="o-heading">Email</th>
+                <th class="o-heading">{{ __('Email') }}</th>
                 <td>
                   @if ($customer->email)
                     {{ $customer->email}}
                   @else
                     <i class="fas fa-exclamation-circle text-secondary mr-1"></i>
                     <span class="text-secondary">
-                    Email unknown
+                    {{ __('Email unknown') }}
                     </span>
                   @endif
                 </td>
               </tr>
               <tr>
-                <th class="o-heading">Phone</th>
+                <th class="o-heading">{{ __('Phone') }}</th>
                 <td>
                   @if ($customer->phone)
                     {{ $customer->phone}}
                   @else
                     <i class="fas fa-exclamation-circle text-secondary mr-1"></i>
                     <span class="text-secondary">
-                    Phone unknown
+                    {{ __('Phone unknown') }}
                     </span>
                   @endif
                 </td>
               </tr>
               <tr>
-                <th class="o-heading">PAN Num</th>
+                <th class="o-heading">{{ __('PAN Num') }}</th>
                 <td>
                   @if ($customer->pan_num)
                     {{ $customer->pan_num}}
                   @else
                     <i class="fas fa-exclamation-circle text-secondary mr-1"></i>
                     <span class="text-secondary">
-                    PAN number unknown
+                    {{ __('PAN number unknown') }}
                     </span>
                   @endif
                 </td>
               </tr>
               <tr>
-                <th class="o-heading">Balance</th>
+                <th class="o-heading">{{ __('Balance') }}</th>
                 <td>
                   Rs
                   @php echo number_format( $customer->getBalance() ); @endphp
@@ -90,11 +90,11 @@
 
         <div class="d-flex justify-content-between p-3">
           <h2 class="h6 font-weight-bold text-secondary-rm" style="font-weight: 900; font-family: arial; color: #123;">
-            Applications
+            {{ __('Applications') }}
           </h2>
           <button class="btn btn-primary" wire:click="enterMode('educApplicationCreateMode')">
             <i class="fas fa-plus-circle"></i>
-            Add an application
+            {{ __('Add an application') }}
           </button>
         </div>
 
@@ -113,7 +113,7 @@
                   </td>
                   <td>
                     <span class="badge badge-success p-2">
-                      In progress
+                      {{ __('In progress') }}
                     </span>
                   </td>
                   <td>
@@ -137,7 +137,7 @@
       <div class="mb-2 bg-white border p-2">
         <div class="d-flex justify-content-between">
           <h2 class="h6 font-weight-bold text-secondary-rm" style="font-weight: 900; font-family: arial; color: #123;">
-            Sales
+            {{ __('Sales') }}
           </h2>
           <div class="mb-3-rm">
             <button wire:loading class="btn m-0">
@@ -152,7 +152,7 @@
                 wire:click="enterMode('salesHistory')"
                 style="min-width: 200px;">
               <i class="fas fa-book mr-1"></i>
-              Sales history
+              {{ __('Sales history') }}
             </button>
 
           </div>
@@ -177,18 +177,18 @@
       <div class="bg-white border p-3 mb-3">
         <div class="d-flex justify-content-between">
           <h2 class="h6 font-weight-bold text-secondary">
-            View/Edit Remarks
+            {{ __('View/Edit Remarks') }}
           </h2>
           <button class="btn btn-primary" wire:click="enterMode('customerCommentCreateMode')">
-            Add remarks
+            {{ __('Add remarks') }}
           </button>
         </div>
         <div class="">
           <button class="btn btn-outline-primary">
-            Notes
+            {{ __('Notes') }}
           </button>
           <button class="btn btn-primary">
-            Followups
+            {{ __('Followups') }}
           </button>
         </div>
 
@@ -216,7 +216,7 @@
       <div class="bg-white border p-3 mb-3">
         <div class="d-flex">
           <div class="mr-2">
-            Application Status
+            {{ __('Application Status') }}
           </div>
           <div>
             <span class="badge badge-primary p-1">
@@ -230,20 +230,20 @@
         <div class="col-md-6">
           <div class="bg-white border p-2">
             <h2 class="h6 font-weight-bold">
-              View Documents
+              {{ __('View Documents') }}
             </h2>
             <div class="">
               <button class="btn btn-outline-primary mb-2">
-                General
+                {{ __('General') }}
               </button>
               <button class="btn btn-primary mb-2">
-                Other docs
+                {{ __('Other docs') }}
               </button>
               <button class="btn btn-primary mb-2">
-                Compliace docs
+                {{ __('Compliace docs') }}
               </button>
               <button class="btn btn-primary mb-2">
-                Visa docs
+                {{ __('Visa docs') }}
               </button>
             </div>
 
@@ -256,7 +256,7 @@
                     </td>
                     <td>
                       <span class="badge badge-success p-2">
-                        Approved
+                        {{ __('Approved') }}
                       </span>
                     </td>
                     <td>
@@ -274,17 +274,17 @@
         <div class="col-md-6">
           <div class="bg-white border p-2">
             <h2 class="h6 font-weight-bold">
-              Upload Documents
+              {{ __('Upload Documents') }}
             </h2>
 
             <div class="d-flex justify-content-between">
               <div class="">
-                Upload Documents here 
+                {{ __('Upload Documents here') }}
               </div>
               <div class="">
                 <button class="btn btn-success" wire:click="enterMode('customerDocumentFileCreateMode')">
                   <i class="fas fa-plus-circle"></i>
-                  Add files
+                  {{ __('Add files') }}
                 </button>
               </div>
             </div>
@@ -311,7 +311,7 @@
   <div class="mb-2 bg-white border p-2">
     <div class="d-flex justify-content-between">
       <h2 class="h6 font-weight-bold text-secondary-rm" style="font-weight: 900; font-family: arial; color: #123;">
-        Settlement
+        {{ __('Settlement') }}
       </h2>
       <div class="mb-3-rm">
         <button wire:loading class="btn m-0">
@@ -326,7 +326,7 @@
             style="min-width: 200px;"
             wire:click="enterMode('customerPaymentCreate')">
           <i class="fas fa-plus-circle mr-1"></i>
-          Add settlement
+          {{ __('Add settlement') }}
         </button>
       </div>
     </div>
@@ -348,7 +348,7 @@
   <div class="my-4-rm bg-white border p-2">
     <div class="d-flex justify-content-between">
       <h2 class="h6 font-weight-bold text-secondary-rm" style="font-weight: 900; font-family: arial; color: #123;">
-        Notes
+        {{ __('Notes') }}
       </h2>
       <div class="mb-3-rm">
         <button wire:loading class="btn m-0">
@@ -363,7 +363,7 @@
             style="min-width: 200px;"
             wire:click="enterMode('customerCommentCreateMode')">
           <i class="fas fa-plus-circle"></i>
-          Add a note
+          {{ __('Add a note') }}
         </button>
       </div>
     </div>
@@ -391,7 +391,7 @@
           @endforeach
         @else
           <div class="my-3">
-            No notes
+            {{ __('No notes') }}
           </div>
         @endif
       @endif

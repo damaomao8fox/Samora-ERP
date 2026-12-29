@@ -38,7 +38,7 @@ class ContactComponent extends Component
         ContactMessage::create($validatedData);
 
         $this->resetInputFields();
-        session()->flash('message', 'Contact message received. Thanks!');
+        session()->flash('message', __('Contact message received. Thanks!'));
     }
 
     public function resetInputFields(): void

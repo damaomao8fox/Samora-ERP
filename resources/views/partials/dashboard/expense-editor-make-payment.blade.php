@@ -3,7 +3,7 @@
     <div class="d-flex justify-content-between py-1-rm">
       <div class="d-flex flex-column justify-content-center">
         <h2 class="h4 o-heading">
-          Payment
+          {{ __('Payment') }}
         </h1>
       </div>
       <div>
@@ -21,7 +21,7 @@
               <tr style="height: 50px;" class="bg-light-rm border-bottom bg-danger-rm">
                 <td class="w-50 p-0 pt-2 bg-success-rm text-white-rm p-0 o-heading border-0">
                   <span class="ml-4 d-inline-block mt-2 mb-3">
-                    Subtotal
+                    {{ __('Subtotal') }}
                   </span>
                 </td>
                 <td class="p-0 h-100 bg-warning-rm o-heading pl-3 pt-2 border-0">
@@ -62,7 +62,7 @@
               <tr class="bg-light border-bottom">
                 <td class="w-50 p-0 pt-2 bg-info-rm o-heading border-0">
                   <span class="ml-4 d-inline-block">
-                    Total
+                    {{ __('Total') }}
                   </span>
                 </td>
                 <td class="p-0 h-100 bg-warning-rm text-primary o-heading pl-3 border-0">
@@ -73,7 +73,7 @@
               <tr style="height: 50px;" class="bg-light-rm border-bottom">
                 <td class="w-50 p-0 pt-2 bg-success-rm text-white-rm p-0 o-heading border-0">
                   <span class="ml-4 d-inline-block mt-2 mb-3">
-                    Paid Amount
+                    {{ __('Paid Amount') }}
                   </span>
                   (
                   {{ config('app.transaction_currency_symbol') }}
@@ -95,7 +95,7 @@
               <tr style="height: 50px;" class="bg-light border-bottom">
                 <td class="w-50 p-0 pt-2 bg-info-rm o-heading border-0">
                   <span class="ml-4">
-                    Payment type
+                    {{ __('Payment type') }}
                   </span>
                 </td>
                 <td class="p-0 h-100 w-50 o-heading border-0">
@@ -146,7 +146,7 @@
               <tr class="border-0" style="height: 50px;" wire:key="{{ $key }}">
                 <td class="w-50 p-0 bg-info-rm p-0 o-heading border-0">
                   <span class="ml-4">
-                    Tender amount
+                    {{ __('Tender amount') }}
                   </span>
                 </td>
                 <td class="border-0">

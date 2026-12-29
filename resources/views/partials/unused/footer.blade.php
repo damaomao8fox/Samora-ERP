@@ -6,102 +6,102 @@
       
         <div class="col-md-3 text-secondary mb-5" style="">
           <h3 class="h4 text-dark font-weight-bold mb-4">
-            ABOUT
+            {{ __('ABOUT') }}
           </h3>
           <div class="mb-2">
             <a href="{{ route('ecomm-collection-webpage-display-about-us') }}"
                 class="text-secondary text-decoration-none text-reset h5">
               <i class="fas fa-angle-right mr-2"></i>
-              About us
+              {{ __('About us') }}
             </a>
           </div>
           <div class="mb-2">
             <a href=""
                 class="text-secondary text-decoration-none text-reset h5">
               <i class="fas fa-angle-right mr-2"></i>
-              Contact us
+              {{ __('Contact us') }}
             </a>
           </div>
           <div class="mb-2">
             <a href="{{ route('ecomm-collection-webpage-display-careers') }}"
                 class="text-secondary text-decoration-none text-reset h5">
               <i class="fas fa-angle-right mr-2"></i>
-              Careers
+              {{ __('Careers') }}
             </a>
           </div>
           <div class="mb-2">
             <a href=""
                 class="text-secondary text-decoration-none text-reset h5">
               <i class="fas fa-angle-right mr-2"></i>
-              Press
+              {{ __('Press') }}
             </a>
           </div>
         </div>
 
         <div class="col-md-3 text-secondary mb-5" style="">
           <h3 class="h4 text-dark font-weight-bold mb-4">
-            HELP
+            {{ __('HELP') }}
           </h3>
           <div class="mb-2">
             <a href="{{ route('ecomm-collection-webpage-display-payments') }}"
                 class="text-secondary text-decoration-none text-reset h5">
               <i class="fas fa-angle-right mr-2"></i>
-              Payments
+              {{ __('Payments') }}
             </a>
           </div>
           <div class="mb-2">
             <a href="{{ route('ecomm-collection-webpage-display-shipping') }}"
                 class="text-secondary text-decoration-none text-reset h5">
               <i class="fas fa-angle-right mr-2"></i>
-              Shipping
+              {{ __('Shipping') }}
             </a>
           </div>
           <div class="mb-2">
             <a href="{{ route('ecomm-collection-webpage-display-cancellation-and-returns') }}"
                 class="text-secondary text-decoration-none text-reset h5">
               <i class="fas fa-angle-right mr-2"></i>
-              Cancellation and returns
+              {{ __('Cancellation and returns') }}
             </a>
           </div>
           <div class="mb-2">
             <a href=""
                 class="text-secondary text-decoration-none text-reset h5">
               <i class="fas fa-angle-right mr-2"></i>
-              FAQ
+              {{ __('FAQ') }}
             </a>
           </div>
         </div>
       
         <div class="col-md-3 text-secondary mb-5" style="">
           <h3 class="h4 text-dark font-weight-bold mb-4">
-            POLICY
+            {{ __('POLICY') }}
           </h3>
           <div class="mb-2">
             <a href="{{ route('ecomm-collection-webpage-display-return-policy') }}"
                 class="text-secondary text-decoration-none text-reset h5">
               <i class="fas fa-angle-right mr-2"></i>
-              Return policy
+              {{ __('Return policy') }}
             </a>
           </div>
           <div class="mb-2">
             <a href="{{ route('ecomm-collection-webpage-display-terms-of-use') }}"
                 class="text-secondary text-decoration-none text-reset h5">
               <i class="fas fa-angle-right mr-2"></i>
-              Terms of use
+              {{ __('Terms of use') }}
             </a>
           </div>
           <div class="mb-2">
             <a href="{{ route('ecomm-collection-webpage-display-privacy') }}"
                 class="text-secondary text-decoration-none text-reset h5">
               <i class="fas fa-angle-right mr-2"></i>
-              Privacy
+              {{ __('Privacy') }}
             </a>
           </div>
           <div class="mb-2">
             <a href="{{ route('ecomm-collection-webpage-display-sitemap') }}"
                 class="text-secondary text-decoration-none text-reset h5">
               <i class="fas fa-angle-right mr-2"></i>
-              Sitemap
+              {{ __('Sitemap') }}
             </a>
           </div>
         </div>
@@ -112,7 +112,7 @@
             <button class="btn btn-success badge-pill py-2 w-100">
               <span class="h5">
                 <i class="fas fa-clock mr-1"></i>
-                Quick service
+                {{ __('Quick service') }}
               </span>
             </button>
           </div>
@@ -120,7 +120,7 @@
             <button class="btn btn-outline-success badge-pill py-2 w-100">
               <span class="h5">
                 <i class="fas fa-phone mr-1"></i>
-                Call us
+                {{ __('Call us') }}
               </span>
             </button>
           </div>
@@ -150,10 +150,10 @@
           &copy; 2023
           {{ $company->name }}
           |
-          All rights reserved
+          {{ __('All rights reserved') }}
         </div>
         <div>
-          Website developed by
+          {{ __('Website developed by') }}
           <a href="https://oit.com.np">
             OIT
           </a>

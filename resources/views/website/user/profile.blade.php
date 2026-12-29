@@ -13,11 +13,11 @@
           <div class="table-responsive">
             <table class="table mb-0">
               <tr class="border-top">
-                <th class="border-0">Name</th>
+                <th class="border-0">{{ __('Name') }}</th>
                 <td class="border-0">{{ Auth::user()->name }}</td>
               </tr>
               <tr>
-                <th class="border-0">Email</th>
+                <th class="border-0">{{ __('Email') }}</th>
                 <td class="border-0">{{ Auth::user()->email }}</td>
               </tr>
             </table>
@@ -27,22 +27,22 @@
         {{-- Cart --}}
         <div class="bg-white border my-3 p-3">
           <h2 class="h5 font-weight-bold">
-            Your cart
+            {{ __('Your cart') }}
           </h2>
           <div class="text-secondary">
-            Visit
-            <a href="{{ route('website-checkout') }}">checkout</a>
-            page to view your shoppping cart.
+            {{ __('Visit') }}
+            <a href="{{ route('website-checkout') }}">{{ __('checkout') }}</a>
+            {{ __('page to view your shoppping cart.') }}
           </div>
         </div>
 
         {{-- Orders --}}
         <div class="bg-white border my-3 p-3">
           <h2 class="h5 font-weight-bold">
-            Your orders
+            {{ __('Your orders') }}
           </h2>
           <div class="text-secondary">
-            No previous orders
+            {{ __('No previous orders') }}
           </div>
         </div>
       </div>

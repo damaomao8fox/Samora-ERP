@@ -1,7 +1,7 @@
 <div class="container-fluid {{ config('app.site_ecs_theme_bs_class') }}">
   <div class="container">
     <nav class="navbar navbar-expand-lg navbar-dark">
-      <button class="navbar-toggler border border-white" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler border border-white" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
         <span class="navbar-toggler-icon"></span>
       </button>
     
@@ -9,34 +9,34 @@
         <ul class="navbar-nav mr-auto">
             <li class="nav-item text-white mr-3 pr-3">
               <a class="nav-link text-white" href="{{ route('website-home') }}">
-                Home
+                {{ __('Home') }}
               </a>
             </li>
             <li class="nav-item dropdown mr-3">
               <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                Study abroad
+                {{ __('Study abroad') }}
               </a>
               <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                   <a class="dropdown-item" href="{{ route('website-ecs-usa') }}">
-                    USA
+                    {{ __('USA') }}
                   </a>
                   <a class="dropdown-item" href="{{ route('website-ecs-uk') }}">
-                    UK
+                    {{ __('UK') }}
                   </a>
                   <a class="dropdown-item" href="{{ route('website-ecs-australia') }}">
-                    Australia
+                    {{ __('Australia') }}
                   </a>
                   <a class="dropdown-item" href="{{ route('website-ecs-newzealand') }}">
-                    New Zealand
+                    {{ __('New Zealand') }}
                   </a>
                   <a class="dropdown-item" href="{{ route('website-ecs-japan') }}">
-                    Japan
+                    {{ __('Japan') }}
                   </a>
               </div>
             </li>
             <li class="nav-item dropdown mr-3">
               <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                Test preparation
+                {{ __('Test preparation') }}
               </a>
               <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                   <a class="dropdown-item" href="{{ route('website-ecs-toefl') }}">
@@ -52,7 +52,7 @@
             </li>
             <li class="nav-item dropdown mr-3">
               <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                Entrance preparation
+                {{ __('Entrance preparation') }}
               </a>
               <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                   <a class="dropdown-item" href="">
@@ -65,12 +65,12 @@
             </li>
             <li class="nav-item text-white mr-3 pr-3">
               <a class="nav-link text-white" href="{{ route('website-ecs-gallery') }}">
-                Gallery
+                {{ __('Gallery') }}
               </a>
             </li>
             <li class="nav-item text-white mr-3 pr-3">
               <a class="nav-link text-white" href="{{ route('website-ecs-contact-us') }}">
-                Contact
+                {{ __('Contact') }}
               </a>
             </li>
         </ul>

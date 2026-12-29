@@ -33,7 +33,7 @@ class CreateWebpageQuestion extends Component
 
         WebpageQuestion::create($validatedData);
         $this->resetInputFields();
-        session()->flash('message', 'Enquiry sumbmitted');
+        session()->flash('message', __('Enquiry sumbmitted'));
     }
 
     public function resetInputFields(): void

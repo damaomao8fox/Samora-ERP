@@ -16,13 +16,13 @@
         <thead>
           <tr class="p-4 bg-white text-dark">
             <th>
-              File name
+              {{ __('File name') }}
             </th>
             <th>
-              Description
+              {{ __('Description') }}
             </th>
             <th>
-              Action
+              {{ __('Action') }}
             </th>
           </tr>
         </thead>
@@ -39,10 +39,10 @@
                 </td>
                 <td>
                   <a href=" {{ route('website-document-file-pdf-display', $documentFile->document_file_id) }}" target="_blank" class="mr-3">
-                    View file
+                    {{ __('View file') }}
                   </a>
                   <a href=" {{ asset('storage/' . $documentFile->file_path) }}" class="mr-3" download="{{ $documentFile->name }}">
-                    Download
+                    {{ __('Download') }}
                   </a>
                 </td>
               </tr>
@@ -50,7 +50,7 @@
           @else
             <tr>
               <td colspan="4" class="text-danger" style="background-color: #feb;">
-                No records.
+                {{ __('No records.') }}
               </td>
             </tr>
           @endif

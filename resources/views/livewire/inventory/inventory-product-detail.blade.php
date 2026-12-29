@@ -6,7 +6,7 @@
 
   <div class="d-flex py-2 mb-3 border-top border-bottom  bg-white">
     <div class="mr-3">
-      Inventory Unit:
+      {{ __('Inventory Unit:') }}
       {{ $product->inventory_unit }}
     </div>
   </div>
@@ -16,7 +16,7 @@
       <input type="date" wire:model="startDate" class="mr-3" />
       <input type="date" wire:model="endDate" class="mr-3" />
       <button class="btn btn-success mr-3" wire:click="getTransactionsForDateRange">
-        Go
+        {{ __('Go') }}
       </button>
     </div>
     @include ('partials.dashboard.spinner-button')
@@ -29,7 +29,7 @@
       </div>
       <div class="d-flex flex-column justify-content-center">
         <h2 class="h5 font-weight-bold">
-          Opening stock:
+          {{ __('Opening stock:') }}
           {{ $startingBalance }}
           {{ $product->inventory_unit }}
         </h2>
@@ -41,19 +41,19 @@
     @endphp
 
     <h2 class="h5">
-      Purchases
+      {{ __('Purchases') }}
     </h2>
     @if (count($purchaseItems) > 0)
     <div class="table-responsive border mb-3 bg-white">
       <table class="table mb-0">
         <thead>
           <tr>
-            <th>Date</th>
-            <th>Purchase ID</th>
-            <th>Item</th>
-            <th>Qty</th>
+            <th>{{ __('Date') }}</th>
+            <th>{{ __('Purchase ID') }}</th>
+            <th>{{ __('Item') }}</th>
+            <th>{{ __('Qty') }}</th>
             @if ($product->subProducts)
-              <th>Units</th>
+              <th>{{ __('Units') }}</th>
             @endif
           </tr>
         </thead>
@@ -90,24 +90,24 @@
     @else
       <div class="my-3 text-muted">
         <i class="fas fa-exclamation-circle mr-3"></i>
-        No purchases
+        {{ __('No purchases') }}
       </div>
     @endif
 
     <h2 class="h5">
-      Sales
+      {{ __('Sales') }}
     </h2>
     @if (count($saleInvoiceItems) > 0)
       <div class="table-responsive border mb-3 bg-white">
         <table class="table mb-0">
           <thead>
             <tr>
-              <th>Date</th>
-              <th>Sale Invoice ID</th>
-              <th>Item</th>
-              <th>Qty</th>
+              <th>{{ __('Date') }}</th>
+              <th>{{ __('Sale Invoice ID') }}</th>
+              <th>{{ __('Item') }}</th>
+              <th>{{ __('Qty') }}</th>
               @if ($product->subProducts)
-                <th>Units</th>
+                <th>{{ __('Units') }}</th>
               @endif
             </tr>
           </thead>
@@ -147,7 +147,7 @@
     @else
       <div class="my-3 text-muted">
         <i class="fas fa-exclamation-circle mr-3"></i>
-        No sales
+        {{ __('No sales') }}
       </div>
     @endif
     <div class="d-flex p-2 mb-3">
@@ -156,7 +156,7 @@
       </div>
       <div class="d-flex flex-column justify-content-center">
         <h2 class="h5 font-weight-bold">
-          Closing stock:
+          {{ __('Closing stock:') }}
           {{ $balance }}
           {{ $product->inventory_unit }}
         </h2>

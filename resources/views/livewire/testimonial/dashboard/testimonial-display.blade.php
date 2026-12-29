@@ -18,7 +18,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Testimonial
+      {{ __('Testimonial') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $testimonial->testimonial_id }}
     </x-slot>
@@ -28,7 +28,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitTestimonialDisplay')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -39,7 +39,7 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-user-circle mr-1"></i>
-            Testimonial
+            {{ __('Testimonial') }}
           </th>
           <td>
             {{ $testimonial->body }}
@@ -48,7 +48,7 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-user-circle mr-1"></i>
-            Testimonial ID
+            {{ __('Testimonial ID') }}
           </th>
           <td>
             {{ $testimonial->testimonial_id }}
@@ -57,7 +57,7 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-user-circle mr-1"></i>
-            Writer name
+            {{ __('Writer name') }}
           </th>
           <td>
             {{ $testimonial->writer_name }}
@@ -66,7 +66,7 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-phone mr-1"></i>
-            Writer info
+            {{ __('Writer info') }}
           </th>
           <td>
             {{ $testimonial->writer_info }}
@@ -75,10 +75,10 @@
         <tr>
           <th class="o-heading">
             <i class="fas fa-envelope mr-1"></i>
-            Status
+            {{ __('Status') }}
           </th>
           <td>
-            Active
+            {{ __('Active') }}
           </td>
         </tr>
       </tbody>
@@ -90,10 +90,10 @@
   <div class="bg-white border p-3 mb-2">
     <div class="col-md-6 p-3 border rounded">
       <div class="o-heading">
-        Delete this testimonial
+        {{ __('Delete this testimonial') }}
       </div>
       <div>
-        Once you delete, it cannot be undone. Please be sure.
+        {{ __('Once you delete, it cannot be undone. Please be sure.') }}
       </div>
     </div>
   </div>

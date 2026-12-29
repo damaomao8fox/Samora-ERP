@@ -19,7 +19,7 @@
             <span class="h5">
               xx
             </span>
-              bills
+              {{ __('bills') }}
           </div>
         </div>
       </div>

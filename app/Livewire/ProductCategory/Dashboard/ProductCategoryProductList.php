@@ -67,7 +67,7 @@ class ProductCategoryProductList extends Component
 
     public function updateProductCategoryCompleted(): void
     {
-        session()->flash('message', 'Product category updated');
+        session()->flash('message', __('Product category updated'));
         $this->exitMode('updateProductCategoryMode');
     }
 

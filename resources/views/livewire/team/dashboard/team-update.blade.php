@@ -2,11 +2,11 @@
 
   <div class="card-body p-3">
     <h2 class="h4 o-heading">
-      Update team
+      {{ __('Update team') }}
     </h2>
 
     <div class="form-group">
-      <label>Name</label>
+      <label>{{ __('Name') }}</label>
       <input type="text"
           class="form-control"
           wire:model="name">
@@ -14,17 +14,17 @@
     </div>
 
     <div class="form-group">
-      <label>Team type</label>
+      <label>{{ __('Team type') }}</label>
       <select class="form-control" wire:model="team_type">
         <option>---</option>
-        <option value="playing_team">Playing Team</option>
-        <option value="organizing_team">Organizing Team</option>
+        <option value="playing_team">{{ __('Playing Team') }}</option>
+        <option value="organizing_team">{{ __('Organizing Team') }}</option>
       </select>
       @error ('team_type') <span class="text-danger">{{ $message }}</span> @enderror
     </div>
 
     <div class="form-group">
-      <label>Comment</label>
+      <label>{{ __('Comment') }}</label>
       <input type="text"
           class="form-control"
           wire:model="comment">
@@ -32,7 +32,7 @@
     </div>
 
     <div class="form-group">
-      <label>Logo</label>
+      <label>{{ __('Logo') }}</label>
       @if ($team->image_path)
         <div class="d-flex justify-content-start mb-3">
           <img src="{{ asset('storage/' . $team->image_path) }}" class="img-fluid" style="height: 50px;">

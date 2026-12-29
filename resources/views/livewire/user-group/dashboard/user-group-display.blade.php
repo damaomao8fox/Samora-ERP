@@ -8,7 +8,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Name
+          {{ __('Name') }}
         </div>
         <div class="col-md-9 border p-3">
           @if ($modes['updateNameMode'])
@@ -20,7 +20,7 @@
               </div>
               <div>
                 <button class="btn btn-light" wire:click="enterMode('updateNameMode')">
-                  Edit
+                  {{ __('Edit') }}
                 </button>
               </div>
             </div>
@@ -31,7 +31,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          User Group ID
+          {{ __('User Group ID') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $userGroup->user_group_id }}
@@ -41,7 +41,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Created Date
+          {{ __('Created Date') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $userGroup->created_at->toDateString() }}
@@ -51,7 +51,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Description
+          {{ __('Description') }}
         </div>
         <div class="col-md-9 border p-3">
           @if ($modes['updateDescriptionMode'])
@@ -63,7 +63,7 @@
               </div>
               <div>
                 <button class="btn btn-light" wire:click="enterMode('updateDescriptionMode')">
-                  Edit
+                  {{ __('Edit') }}
                 </button>
               </div>
             </div>
@@ -75,7 +75,7 @@
 
   <div class="bg-white border p-3 my-3">
     <h2 class="h6 font-weight-bold">
-      Users
+      {{ __('Users') }}
     </h2>
     @foreach ($userGroup->users as $user)
       <div>
@@ -92,11 +92,11 @@
           <div>
             <div>
               <strong>
-                Delete this user group
+                {{ __('Delete this user group') }}
               </strong>
             </div>
             <div>
-              Once you delete, it cannot be undone. Please be sure.
+              {{ __('Once you delete, it cannot be undone. Please be sure.') }}
             </div>
           </div>
         </div>

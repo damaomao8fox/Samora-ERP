@@ -1,12 +1,12 @@
 <div class="card">
 
   <div class="card-body p-3">
-    <h1 class="h5 font-weight-bold mb-4">Upload products from file</h1>
+    <h1 class="h5 font-weight-bold mb-4">{{ __('Upload products from file') }}</h1>
   
     <div wire:loading class="text-primary">
       <div class="spinner-border text-primary" role="status">
       </div>
-       Processing ...
+       {{ __('Processing ...') }}
     </div>
   
     <div class="form-group my-4">
@@ -16,10 +16,10 @@
     </div>
   
     @if ($startMode)
-      @include ('partials.button-general', ['btnText' => 'Upload', 'clickMethod' => 'preview',])
+      @include ('partials.button-general', ['btnText' => __('Upload'), 'clickMethod' => 'preview',])
     @elseif ($previewMode)
-      <button type="submit" class="btn btn-primary" wire:click="importFromFile">Import</button>
-      @include ('partials.button-general', ['btnText' => 'Import', 'clickMethod' => 'preview',])
+      <button type="submit" class="btn btn-primary" wire:click="importFromFile">{{ __('Import') }}</button>
+      @include ('partials.button-general', ['btnText' => __('Import'), 'clickMethod' => 'preview',])
     @endif
     @include ('partials.button-cancel', ['clickEmitEventName' => 'exitCreateProductFromCsvMode',])
   
@@ -31,10 +31,10 @@
         <thead>
           <tr class="bg-light table-info">
             <th>#</th>
-            <th>Product name</th>
-            <th>Category</th>
-            <th>Description</th>
-            <th>Selling price</th>
+            <th>{{ __('Product name') }}</th>
+            <th>{{ __('Category') }}</th>
+            <th>{{ __('Description') }}</th>
+            <th>{{ __('Selling price') }}</th>
           </tr>
         <thead>
         <tbody>

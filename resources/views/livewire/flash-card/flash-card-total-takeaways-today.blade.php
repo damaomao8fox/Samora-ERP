@@ -7,7 +7,7 @@
         <div>
           <div class="d-flex justify-content-between">
             <h2 class="h5 mb-4">
-              Takeaways
+              {{ __('Takeaways') }}
             </h2>
             <i class="fas fa-skating text-muted"></i>
           </div>
@@ -28,7 +28,7 @@
     <div class="border d-flex p-3 w-100 bg-primary text-white rounded">
       <i class="fas fa-skating fa-2x mr-3"></i>
       <h2 class="h4 mr-4">
-        Today takeaways
+        {{ __('Today takeaways') }}
       </h2>
       <h2 class="h4 mr-4 badge badge-pill">
         {{ $count }}

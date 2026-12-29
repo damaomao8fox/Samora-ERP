@@ -1,10 +1,10 @@
 <div>
 
-  <x-create-box-component title="Receive payment">
+  <x-create-box-component title="{{ __('Receive payment') }}">
     <div class="p-0">
       <div class="my-3 font-weight-bold">
         <div class="text-secondary">
-          Payment date
+          {{ __('Payment date') }}
           <span>
             {{ date('Y-m-d') }}
           </span>
@@ -12,7 +12,7 @@
       </div>
 
       <div class="form-group">
-        <label>Deposited by</label>
+        <label>{{ __('Deposited by') }}</label>
         <input type="text" class="form-control" wire:model="deposited_by">
         @error('deposited_by') <span class="text-danger">{{ $message }}</span> @enderror
       </div>
@@ -24,7 +24,7 @@
       </div>
 
       <div class="form-group">
-        <label>Payment type</label>
+        <label>{{ __('Payment type') }}</label>
         <select class="w-100 h-100 custom-control"
             wire:model="sale_invoice_payment_type_id">
           <option>---</option>

@@ -1,6 +1,6 @@
 <div>
 
-  <x-create-box-component title="Create product vendor">
+  <x-create-box-component title="{{ __('Create product vendor') }}">
     <div class="form-group mb-4">
       <label class="h5">Name *</label>
       <input type="text"

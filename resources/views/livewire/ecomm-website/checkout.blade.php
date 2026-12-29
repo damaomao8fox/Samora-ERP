@@ -3,7 +3,7 @@
   <div class="container border p-0">
     <div class="d-flex justify-content-start mb-2 py-3 bg-white border">
       <h1 class="h4 o-heading bg-light text-dark pl-3">
-        Checkout
+        {{ __('Checkout') }}
       </h1>
     </div>
   
@@ -12,7 +12,7 @@
         <div class="col-md-6 bg-white border-right px-5-rm py-2-rm">
           <div class="text-dark mt-3 mb-4">
             <h2 class="h5 o-heading">
-              Products
+              {{ __('Products') }}
             </h2>
           </div>
           <div class="table-responsive border">
@@ -49,7 +49,7 @@
           </div>
           <div class="d-flex justify-content-between px-3 mt-3">
             <div class="h5 o-heading">
-              Total
+              {{ __('Total') }}
             </div>
             <div class="h5 o-heading">
               @php echo number_format( $cartTotalAmount ); @endphp
@@ -60,8 +60,8 @@
           @if (session()->has('message'))
             <div class="alert alert-success alert-dismissible fade show mx-3 my-2" role="alert">
               {{ session('message') }}
-              We will call you soon.
-              <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close">
+              {{ __('We will call you soon.') }}
+              <button type="button" class="close text-white" data-dismiss="alert" aria-label="{{ __('Close') }}">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
@@ -72,14 +72,14 @@
             <div class="card-body">
               <div class="text-dark mb-4">
                 <h2 class="h5 o-heading">
-                  Your details
+                  {{ __('Your details') }}
                 </h2>
               </div>
 
               <div class="form-group">
                 <input class="form-control p-3 w-100" type="text"
                     style="height: 50px; width: 100%; color: #555;"
-                    placeholder="Phone"
+                    placeholder="{{ __('Phone') }}"
                     wire:model="phone">
                 @error ('phone') <div class="text-danger"> {{ $message }} </div> @enderror
               </div>
@@ -87,7 +87,7 @@
               <div class="form-group">
                 <input class="form-control p-3 w-100" type="text"
                     style="height: 50px; width: 100%; color: #555;"
-                    placeholder="Address"
+                    placeholder="{{ __('Address') }}"
                     wire:model="address">
                 @error ('address') <div class="text-danger"> {{ $message }} </div> @enderror
               </div>
@@ -96,16 +96,16 @@
               <div>
                 <button class="btn btn-danger mr-3 w-100 p-3" wire:click="store">
                   <i class="fas fa-check-circle mr-3"></i>
-                  Place order
+                  {{ __('Place order') }}
                 </button>
                 <div class="d-flex justify-content-center my-3 text-secondary">
                   <div>
                     <p>
-                      By placing this order you agree to our
+                      {{ __('By placing this order you agree to our') }}
                       <span class="text-primary">
-                        terms and conditions
+                        {{ __('terms and conditions') }}
                       </span>
-                      and
+                      {{ __('and') }}
                       <span class="text-primary">
                         return policy
                       </span>
@@ -124,13 +124,13 @@
         <div class="bg-white py-4 pl-3">
           <div class="mb-4">
             <h3 class="h6 font-weight-bold mb-3">
-              Shopping cart is empty!
+              {{ __('Shopping cart is empty!') }}
             </h3>
-            No items in cart. Please add products to cart.
+            {{ __('No items in cart. Please add products to cart.') }}
           </div>
           <div>
             <a href="/" class="btn btn-danger">
-              Shop now
+              {{ __('Shop now') }}
             </a>
           </div>
         </div>
@@ -140,14 +140,14 @@
     @guest
       <div class="bg-white border p-3 my-2">
         <div class="font-weight-bold mb-3">
-          You are not signed in!
+          {{ __('You are not signed in!') }}
         </div>
         <div class="mb-3">
-          Sign in to use many more features.
+          {{ __('Sign in to use many more features.') }}
         </div>
         <div>
           <a href="{{ route('login') }}" class="btn btn-success">
-            Sign in
+            {{ __('Sign in') }}
           </a>
         </div>
       </div>

@@ -61,19 +61,19 @@
           </div>
           <div class="col-md-3 pt-3">
               <div class="h5 o-heading o-footer-text-color">
-                ADDRESS
+                {{ __('ADDRESS') }}
               </div>
               {{ $company->address }}
           </div>
           <div class="col-md-3 pt-3">
               <div class="h5 o-heading o-footer-text-color">
-                PHONE
+                {{ __('PHONE') }}
               </div>
               {{ $company->phone }}
           </div>
           <div class="col-md-3 pt-3">
               <div class="h5 o-heading o-footer-text-color">
-                EMAIL
+                {{ __('EMAIL') }}
               </div>
               {{ $company->email }}
           </div>
@@ -99,7 +99,7 @@
         {{-- Company brief description --}}
         <div class="col-md-3 mb-4">
           <h2 class="h5 o-heading o-footer-text-color mb-3">
-            About us
+            {{ __('About us') }}
           </h2>
           <div class="mb-2">
             {{ $company->brief_description }}
@@ -109,22 +109,22 @@
         {{-- Quick links --}}
         <div class="col-md-3 mb-4">
           <h2 class="h5 o-heading o-footer-text-color mb-3">
-            Quick links
+            {{ __('Quick links') }}
           </h2>
           <div>
             <div class="my-1">
               <a href="/contact-us" class="text-reset text-decoration-none text-underline">
-                Contact us
+                {{ __('Contact us') }}
               </a>
             </div>
             <div class="my-1">
               <a href="/post" class="text-reset text-decoration-none text-underline">
-                Posts
+                {{ __('Posts') }}
               </a>
             </div>
             <div class="my-1">
               <a href="/dashboard" class="text-reset text-decoration-none text-underline">
-                Dashboard
+                {{ __('Dashboard') }}
               </a>
             </div>
           </div>
@@ -133,7 +133,7 @@
         {{-- Social media --}}
         <div class="col-md-3 mb-5">
           <h2 class="h5 o-heading o-footer-text-color mb-3">
-            Follow us
+            {{ __('Follow us') }}
           </h2>
           <div>
             @if ($company->fb_link)
@@ -183,7 +183,7 @@
       &copy; {{ date('Y') }} | {{ $company->name }} | All rights reserved
     </div>
     <div>
-      Powered by
+      {{ __('Powered by') }}
       <a href="https://github.com/oitcode/samarium" class="text-reset" target="_blank"><u>Samarium</u></a>
       <i class="fas fa-check-circle ml-2"></i>
     </div>

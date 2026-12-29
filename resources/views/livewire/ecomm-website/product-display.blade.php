@@ -4,7 +4,7 @@
     <a class="text-reset"
         href="{{ route('website-home') }}">
       <i class="fas fa-home mr-1"></i>
-      Home
+      {{ __('Home') }}
     </a>
     <i class="fas fa-angle-right mx-1"></i>
     <a class="text-reset"
@@ -43,14 +43,14 @@
         <div>
           <div class="py-1-rm">
             <span class="o-heading">
-              Posted on:
+              {{ __('Posted on:') }}
             </span>
             {{ $product->created_at->toDateString() }}
             &nbsp;&nbsp;&nbsp;&nbsp;
             <span class="o-heading">
-              Views:
+              {{ __('Views:') }}
             </span>
-            {{ $product->website_views }} views
+            {{ $product->website_views }} {{ __('views') }}
           </div>
         </div>
       </div>
@@ -70,7 +70,7 @@
         <div class="mb-4-rm p-3 border bg-white">
           <div>
             <div class="mb-3 o-heading">
-                Gallery
+                {{ __('Gallery') }}
             </div>
             <div class="px-3">
               <div class="row">
@@ -88,7 +88,7 @@
         <div class="col-md-12 py-3 pl-3 border bg-white">
           <div>
             <h2 class="h6 o-heading">
-              Product description
+              {{ __('Product description') }}
             </h2>
             <p class="h6 mb-3">
               {{ $product->description }}
@@ -100,7 +100,7 @@
       <div class="my-3">
         <button class="btn btn-danger badge-pill w-100 mb-0 p-3 mb-3 o-heading text-white" wire:click="addItemToCart({{ $product->product_id }})">
           <i class="fas fa-shopping-cart mr-1"></i>
-          ADD TO CART
+          {{ __('ADD TO CART') }}
         </button>
         @include ('partials.dashboard.spinner-button')
       </div>
@@ -110,7 +110,7 @@
       <div class="my-3 border">
         <div class="p-3">
           <h2 class="h6 o-heading">
-            Product Vendor
+            {{ __('Product Vendor') }}
           </h2>
           {{ $product->productVendor->name }}
         </div>
@@ -125,7 +125,7 @@
           @if (false)
           <div class="mt-4-rm bg-light-rm text-white-rm p-3">
             <h3 class="h6 o-heading mb-0" style="font-weight: bold;">
-              SPECIFICATIONS
+              {{ __('SPECIFICATIONS') }}
             </h3>
           </div>
           @endif
@@ -139,7 +139,7 @@
                       @if (false && $loop->first)
                         <tr>
                           <th class="p-3 o-heading" style="width: 200px; background-color: #eee;" colspan="2">
-                            General specifications
+                            {{ __('General specifications') }}
                           </th>
                         </tr>
                       @endif
@@ -195,7 +195,7 @@
               @if (false)
               <div class="mt-4-rm text-dark p-3">
                 <h3 class="h6 o-heading mb-0" style="font-weight: bold;">
-                  FEATURES
+                  {{ __('FEATURES') }}
                 </h3>
               </div>
               @endif
@@ -207,7 +207,7 @@
                     <table class="table mb-0 border">
                       <tr>
                         <th class="text-dark o-heading p-3" style="width: 200px;">
-                          General features
+                          {{ __('General features') }}
                         </th>
                       </tr>
                       @foreach ($product->productFeatures as $feature)
@@ -307,7 +307,7 @@
             <div>
               <div class="mt-4 text-dark p-3">
                 <h3 class="h6 o-heading mb-0" style="font-weight: bold;">
-                  Options
+                  {{ __('Options') }}
                 </h3>
               </div>
 
@@ -341,7 +341,7 @@
         <div>
           <div class="d-flex justify-content-between">
             <div class="o-heading">
-              Video preview
+              {{ __('Video preview') }}
             </div>
             <div>
             </div>
@@ -349,11 +349,11 @@
 
           @if ($product->video_link)
             <div class="col-md-12">
-               <iframe class="w-100" height="315" src="https://www.youtube.com/embed/{{ $product->video_link}}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+               <iframe class="w-100" height="315" src="https://www.youtube.com/embed/{{ $product->video_link}}" title="{{ __('YouTube video player') }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
           @else
             <div class="col-md-12 p-0">
-              No video
+              {{ __('No video') }}
             </div>
           @endif
         </div>
@@ -364,14 +364,14 @@
         <div>
           <div class="d-flex justify-content-between">
             <div class="o-heading">
-              Rating and reviews
+              {{ __('Rating and reviews') }}
             </div>
             <div>
               @if ($modes['createProductReviewMode'])
               @else
                 <div class="mb-3">
                   <button class="btn btn-outline-primary badge-pill bg-white-rm pl-0-rm pt-0-rm text-primary-rm" wire:click="enterMode('createProductReviewMode')">
-                    Add your review
+                    {{ __('Add your review') }}
                   </button>
                 </div>
               @endif
@@ -419,12 +419,12 @@
         <div>
           <div class="d-flex justify-content-between">
             <div class="o-heading">
-              Question and answers
+              {{ __('Question and answers') }}
             </div>
             <div>
               <div class="mb-3">
                 <button class="btn btn-outline-primary badge-pill bg-white-rm pl-0-rm pt-0-rm text-primary-rm" wire:click="enterMode('createProductQuestionMode')">
-                  Ask a question
+                  {{ __('Ask a question') }}
                 </button>
               </div>
             </div>
@@ -461,7 +461,7 @@
             </div>
           @endforeach
         @else
-          No questions
+          {{ __('No questions') }}
         @endif
       </div>
     </div>
@@ -472,7 +472,7 @@
         {{-- Share --}}
         <div class="mb-4 p-3 border">
           <div class="mb-3 o-heading">
-              Share
+              {{ __('Share') }}
           </div>
           <div>
             <a href="http://www.facebook.com/sharer.php?u={{ url()->current() }}" target="_blank" class="text-decoration-none text-primary">
@@ -493,7 +493,7 @@
   {{-- You may also like section --}}
   <div class="my-5 px-3 pt-3 bg-white border shadow">
     <h2 class="h5 o-heading mt-2 mb-4" style="font-family: Arial;">
-      YOU MAY ALSO LIKE
+      {{ __('YOU MAY ALSO LIKE') }}
     </h2>
     @livewire ('ecomm-website.product-category-random-product-list', ['productCategory' => $product->productCategory,])
   </div>

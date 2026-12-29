@@ -2,11 +2,11 @@
 
   <div class="container">
     <div class="my-3 text-scondary">
-      Displaying
+      {{ __('Displaying') }}
       {{ count($products) }}
-      out of
+      {{ __('out of') }}
       {{ count($products) }}
-      products
+      {{ __('products') }}
     </div>
 
     @if (count($products) > 0)
@@ -19,7 +19,7 @@
       </div>
     @else
       <div class="p-2 text-secondary">
-        No products
+        {{ __('No products') }}
       </div>
     @endif
   </div>

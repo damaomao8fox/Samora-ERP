@@ -1,8 +1,8 @@
 <div>
 
-  <x-create-box-component title="Create post category">
+  <x-create-box-component title="{{ __('Create post category') }}">
     <div class="form-group">
-      <label for="">Name</label>
+      <label for="">{{ __('Name') }}</label>
       <input type="text"
           class="form-control"
           wire:model="name">

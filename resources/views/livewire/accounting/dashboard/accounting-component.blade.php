@@ -7,18 +7,18 @@
           id="dropdownMenuButtonAccount" data-toggle="dropdown"
           aria-haspopup="true" aria-expanded="false" 
       >
-        Accounts
+        {{ __('Accounts') }}
       </button>
       <div class="dropdown-menu" aria-labelledby="dropdownMenuButtonAccount">
 
         <button class="dropdown-item" wire:click="enterMode('list')">
           <i class="fas fa-list text-primary mr-2"></i>
-          Chart of accounts
+          {{ __('Chart of accounts') }}
         </button>
 
         <button class="dropdown-item" wire:click="enterMode('create')">
           <i class="fas fa-plus-circle text-primary mr-2"></i>
-          Create new
+          {{ __('Create new') }}
         </button>
 
       </div>
@@ -29,22 +29,22 @@
           id="dropdownMenuButtonBooks" data-toggle="dropdown"
           aria-haspopup="true" aria-expanded="false"
       >
-        Books
+        {{ __('Books') }}
       </button>
       <div class="dropdown-menu" aria-labelledby="dropdownMenuButtonBooks">
         <button class="dropdown-item" wire:click="enterMode('journal')">
           <i class="fas fa-file text-primary mr-2"></i>
-          Journal
+          {{ __('Journal') }}
         </button>
         <button class="dropdown-item" wire:click="enterMode('ledger')">
           <i class="fas fa-file text-primary mr-2"></i>
-          Ledger
+          {{ __('Ledger') }}
         </button>
       </div>
     </div>
 
     <button class="btn btn-light m-0 mr-0 p-3" wire:click="enterMode('trialBalance')">
-      Trial Balance
+      {{ __('Trial Balance') }}
     </button>
 
     <div class="dropdown d-inline mr-0">
@@ -52,20 +52,20 @@
           id="dropdownMenuButtonStatements" data-toggle="dropdown"
           aria-haspopup="true" aria-expanded="false"
       >
-        Statements
+        {{ __('Statements') }}
       </button>
       <div class="dropdown-menu" aria-labelledby="dropdownMenuButtonStatements">
         <button class="dropdown-item" wire:click="enterMode('incomeStatement')">
           <i class="fas fa-file text-primary mr-2"></i>
-          Income statement
+          {{ __('Income statement') }}
         </button>
         <button class="dropdown-item" wire:click="enterMode('balanceSheet')">
           <i class="fas fa-file text-primary mr-2"></i>
-          Balance sheet
+          {{ __('Balance sheet') }}
         </button>
         <button class="dropdown-item" wire:click="enterMode('cashFlow')">
           <i class="fas fa-file text-primary mr-2"></i>
-          Cash flow
+          {{ __('Cash flow') }}
         </button>
       </div>
     </div>
@@ -75,16 +75,16 @@
           id="dropdownMenuButtonMore" data-toggle="dropdown"
           aria-haspopup="true" aria-expanded="false"
       >
-        More
+        {{ __('More') }}
       </button>
       <div class="dropdown-menu" aria-labelledby="dropdownMenuButtonMore">
         <button class="dropdown-item" wire:click="enterMode('accountTypeList')">
           <i class="fas fa-list text-primary mr-2"></i>
-          List account types
+          {{ __('List account types') }}
         </button>
         <button class="dropdown-item" wire:click="enterMode('accountTypeCreate')">
           <i class="fas fa-plus-circle text-primary mr-2"></i>
-          Create account type
+          {{ __('Create account type') }}
         </button>
       </div>
     </div>

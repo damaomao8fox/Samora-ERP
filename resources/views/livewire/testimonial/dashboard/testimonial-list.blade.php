@@ -2,24 +2,24 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total : {{ $totalTestimonialCount }}
+      {{ __('Total :') }} {{ $totalTestimonialCount }}
     </x-slot>
 
     <x-slot name="listHeadingRow">
       <th>
-        ID
+        {{ __('ID') }}
       </th>
       <th>
-        Writer name
+        {{ __('Writer name') }}
       </th>
       <th>
-        Writer info
+        {{ __('Writer info') }}
       </th>
       <th>
-        Body
+        {{ __('Body') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -42,10 +42,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingTestimonial->testimonial_id == $testimonial->testimonial_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteTestimonial">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteTestimonial">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -53,10 +53,10 @@
               @if ($deletingTestimonial->testimonial_id == $testimonial->testimonial_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Testimonial cannot be deleted
+                  {{ __('Testimonial cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteTestimonial">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

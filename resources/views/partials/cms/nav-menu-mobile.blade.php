@@ -67,7 +67,7 @@
       @endif
     </div>
 
-    <button class="navbar-toggler m-2" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler m-2" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
       <i class="fas fa-bars fa-2x" style="
           color:
               @if ($cmsTheme)
@@ -132,7 +132,7 @@
           <li class="nav-item px-2 py-1 border-bottom">
             <a class="nav-link text-reset" href="{{ route('login') }}">
               <span class="btn btn-success badge-pill px-3">
-                Login
+                {{ __('Login') }}
               </span>
             </a>
           </li>
@@ -140,7 +140,7 @@
           <li class="nav-item px-2 py-0 border-bottom">
             <a class="nav-link text-dark" href="{{ route('dashboard') }}">
               <span class="btn btn-success badge-pill px-3">
-              Dashboard
+              {{ __('Dashboard') }}
               </span>
             </a>
           </li>
@@ -150,7 +150,7 @@
                           document.getElementById('logout-form').submit();"
             >
               <span class="btn btn-danger badge-pill px-3">
-              Logout
+              {{ __('Logout') }}
               </span>
             </a>
           </li>

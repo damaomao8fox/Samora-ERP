@@ -6,7 +6,7 @@
         <div class="modal-header">
           <h5 class="modal-title">
             <i class="fas fa-exclamation-circle text-danger mr-2"></i>
-              Delete takeaway?
+              {{ __('Delete takeaway?') }}
           </h5>
         </div>
   
@@ -35,12 +35,12 @@
             <button wire:click="deleteTakeaway({{ $takeaway }})"
                 class="btn btn-sm btn-danger mr-3 p-2"
                 data-dismiss="modal">
-              Remove
+              {{ __('Remove') }}
             </button>
             <button wire:click="$dispatch('exitConfirmTakeawayDelete')"
                 class="btn btn-sm btn-secondary mr-3 p-2"
                 data-dismiss="modal">
-              Cancel
+              {{ __('Cancel') }}
             </button>
           </div>
         </div>

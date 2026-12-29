@@ -25,9 +25,9 @@
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
       @if ($webpage->is_post == 'yes')
-        Post
+        {{ __('Post') }}
       @else
-        Webpage
+        {{ __('Webpage') }}
       @endif
       <i class="fas fa-angle-right mx-2"></i>
       {{ $webpage->name }}
@@ -39,7 +39,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="closeThisComponent">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -59,14 +59,14 @@
         @if ($webpage->name == 'Post')
           <div>
             <i class="fas fa-exclamation-circle mr-3" ></i>
-            You cannot add content to this page.
-            This page will show list of all the posts.
+            {{ __('You cannot add content to this page.') }}
+            {{ __('This page will show list of all the posts.') }}
           </div>
         @elseif ($webpage->name == 'Gallery')
           <div>
             <i class="fas fa-exclamation-circle mr-3" ></i>
-            You cannot add content to this page.
-            This page will show all the galleries.
+            {{ __('You cannot add content to this page.') }}
+            {{ __('This page will show all the galleries.') }}
           </div>
         @else
 
@@ -77,7 +77,7 @@
             @include ('partials.dashboard.tool-bar-button-pill', [
                 'btnClickMethod' => "enterMode('createWebpageContent')",
                 'btnIconFaClass' => 'fas fa-plus-circle',
-                'btnText' => 'Add content',
+                'btnText' => __('Add content'),
                 'btnCheckMode' => 'createWebpageContent',
                 'borderLess' => 'yes',
             ])
@@ -103,15 +103,15 @@
       <div class="my-4 bg-white border">
         <h2 class="h6 font-weight-bold py-3 px-3 bg-light">
           @if ($webpage->is_post == 'yes')
-            Post questions
+            {{ __('Post questions') }}
           @else
-            Webpage questions
+            {{ __('Webpage questions') }}
           @endif
         </h2>
 
         @if (! $webpage->webpageQuestions)
           <div class="text-secondary my-2 px-3">
-            No questions
+            {{ __('No questions') }}
           </div>
         @else
           @foreach ($webpage->webpageQuestions as $webpageQuestion)
@@ -122,25 +122,25 @@
               <div class="d-flex text-secondary">
                 <div class="mr-3">
                   <small>
-                  Asked by:
+                  {{ __('Asked by:') }}
                   {{ $webpageQuestion->writer_name }}
                   </small>
                 </div>
                 <div class="mr-3">
                   <small>
-                  Asked on:
+                  {{ __('Asked on:') }}
                   {{ $webpageQuestion->created_at->toDateString() }}
                   </small>
                 </div>
                 <div class="mr-3">
                   <small>
-                  Email:
+                  {{ __('Email:') }}
                   {{ $webpageQuestion->writer_email }}
                   </small>
                 </div>
                 <div class="mr-3">
                   <small>
-                  Phone:
+                  {{ __('Phone:') }}
                   {{ $webpageQuestion->writer_phone }}
                   </small>
                 </div>
@@ -165,19 +165,19 @@
               <table class="table mb-0">
                 <tbody>
                   <tr class="border-0">
-                    <th class="border-0"> Created at </th>
+                    <th class="border-0"> {{ __('Created at') }} </th>
                     <td class="border-0"> {{ $webpage->created_at }} </td>
                   </tr>
                   <tr>
-                    <th class="border-0"> Updated at </th>
+                    <th class="border-0"> {{ __('Updated at') }} </th>
                     <td class="border-0"> {{ $webpage->updated_at }} </td>
                   </tr>
                   <tr>
-                    <th class="border-0"> Permalink </th>
+                    <th class="border-0"> {{ __('Permalink') }} </th>
                     <td class="border-0"> {{ $webpage->permalink }} </td>
                   </tr>
                   <tr>
-                    <th class="border-0"> Visibility </th>
+                    <th class="border-0"> {{ __('Visibility') }} </th>
                     <td class="border-0">
                       @if ($modes['editVisibilityMode'])
                         @livewire ('cms.dashboard.webpage-edit-visibility', ['webpage' => $webpage,])
@@ -186,13 +186,13 @@
                           <div>
                             @if ($webpage->visibility == null)
                               <i class="fas fa-exclamation-circle mr-1"></i>
-                              Not set
+                              {{ __('Not set') }}
                             @elseif ($webpage->visibility == 'public')
-                              Public
+                              {{ __('Public') }}
                             @elseif ($webpage->visibility == 'private')
-                              Private
+                              {{ __('Private') }}
                             @else
-                              Whoops
+                              {{ __('Whoops') }}
                             @endif
                           </div>
                           <div>
@@ -205,7 +205,7 @@
                     </td>
                   </tr>
                   <tr>
-                    <th class="border-0"> Category </th>
+                    <th class="border-0"> {{ __('Category') }} </th>
                     <td class="border-0">
                       @if ($modes['editWebpageCategoryMode'])
                         @livewire ('cms.dashboard.webpage-add-webpage-category', ['webpage' => $webpage,])
@@ -221,7 +221,7 @@
                                 role="button"></i>
                               @endforeach
                             @else
-                              None
+                              {{ __('None') }}
                             @endif
                           </div>
 
@@ -241,7 +241,7 @@
           <div class="mb-4 bg-white border">
             <div class="d-flex justify-content-between">
               <h2 class="h6 font-weight-bold py-3 px-3 bg-light">
-                Featured image
+                {{ __('Featured image') }}
               </h2>
               @if (! $modes['editFeaturedImageMode'])
                 @if ($webpage->featured_image_path)
@@ -263,13 +263,13 @@
                 </div>
               @else
                 <div class="p-3 form-group mb-0">
-                    <label>Featured Image</label>
+                    <label>{{ __('Featured Image') }}</label>
                     <input type="file" class="form-control" wire:model.live="featured_image">
                     @error('featured_image') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
                 <div class="p-3">
                   <button class="btn btn-success" wire:click="addFeaturedImage">
-                    Save
+                    {{ __('Save') }}
                   </button>
                   <button wire:loading class="btn">
                     <span class="spinner-border text-info mr-3" role="status">
@@ -284,7 +284,7 @@
           {{-- Post page part --}}
           <div class="mb-4 bg-white border">
             <h2 class="h6 font-weight-bold py-3 px-3 bg-light">
-              Post page
+              {{ __('Post page') }}
             </h2>
             <div class="px-3">
               @if ($modes['editWebpageCategoryPostpageMode'])
@@ -299,7 +299,7 @@
                         </span>
                       @endforeach
                     @else
-                      None
+                      {{ __('None') }}
                     @endif
                   </div>
                   <button class="btn btn-light mx-3" wire:click="enterModeSilent('editWebpageCategoryPostpageMode')">
@@ -313,7 +313,7 @@
           {{-- Team page part --}}
           <div class="mb-4 bg-white border">
             <h2 class="h6 font-weight-bold py-3 px-3 bg-light">
-              Team page
+              {{ __('Team page') }}
             </h2>
             <div class="px-3">
               @if ($modes['editTeamTeampageMode'])
@@ -328,7 +328,7 @@
                         </span>
                       @endforeach
                     @else
-                      None
+                      {{ __('None') }}
                     @endif
                   </div>
                   <button class="btn btn-light mx-3" wire:click="enterModeSilent('editTeamTeampageMode')">
@@ -342,7 +342,7 @@
           {{-- Team page part --}}
           <div class="mb-4 bg-white border">
             <h2 class="h6 font-weight-bold py-3 px-3 bg-light">
-              Product category page
+              {{ __('Product category page') }}
             </h2>
             <div class="px-3">
               @if ($modes['editWebpageProductCategoryMode'])
@@ -357,7 +357,7 @@
                         </span>
                       @endforeach
                     @else
-                      None
+                      {{ __('None') }}
                     @endif
                   </div>
                   <button class="btn btn-light mx-3" wire:click="enterModeSilent('editWebpageProductCategoryMode')">

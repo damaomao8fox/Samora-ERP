@@ -9,9 +9,9 @@
             <tr class="{{ config('app.oc_ascent_bg_color', 'bg-success') }}
                 {{ config('app.oc_ascent_text_color', 'text-white') }}
                 p-4">
-              <th>User group ID</th>
-              <th>Name</th>
-              <th>Description</th>
+              <th>{{ __('User group ID') }}</th>
+              <th>{{ __('Name') }}</th>
+              <th>{{ __('Description') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -47,7 +47,7 @@
     </div>
   @else
     <div class="p-2 text-muted">
-      No user groups to display.
+      {{ __('No user groups to display.') }}
     </div>
   @endif
 

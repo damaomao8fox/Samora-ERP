@@ -6,10 +6,10 @@
     <div>
       @if ($modes['delete'])
         <button class="btn btn-danger" wire:click="deleteContent">
-          Confirm delete
+          {{ __('Confirm delete') }}
         </button>
         <button class="btn btn-dark" wire:click="exitMode('delete')">
-          Cancel
+          {{ __('Cancel') }}
         </button>
       @endif
     </div>

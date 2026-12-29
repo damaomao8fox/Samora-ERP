@@ -1,10 +1,10 @@
 <div>
 
   <h2 class="h1 o-heading my-4 text-center text-white">
-    What others say
+    {{ __('What others say') }}
   </h2>
   <div class="h5 text-white text-center">
-    Hear from those with whom we have worked. 
+    {{ __('Hear from those with whom we have worked.') }}
   </div>
 
   @if ($testimonials != null && count($testimonials) > 0)
@@ -41,7 +41,7 @@
   @else
     <div class="p-2 text-secondary">
       <i class="fas fa-exclamation-circle mr-2"></i>
-      No testimonials
+      {{ __('No testimonials') }}
     </div>
   @endif
 

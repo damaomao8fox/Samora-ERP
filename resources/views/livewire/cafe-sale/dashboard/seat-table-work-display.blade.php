@@ -16,7 +16,7 @@
             <div class="py-2">
               <button onclick="this.disabled=true;" class="btn btn-success mr-3" style="height: 100px; width: 225px;" wire:click="bookSeatTable">
                 <i class="fas fa-check mr-3"></i>
-                Book table
+                {{ __('Book table') }}
               </button>
             </div>
 
@@ -24,7 +24,7 @@
               <button onclick="this.disabled=true;" class="btn btn-danger mr-3" style="height: 100px; width: 225px;"
                   wire:click="deleteSeatTable">
                 <i class="fas fa-trash mr-3"></i>
-                Delete table
+                {{ __('Delete table') }}
               </button>
             </div>
           </div>

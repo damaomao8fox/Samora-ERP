@@ -65,7 +65,7 @@ class TodoDisplay extends Component
         $this->todo = $this->todo->fresh();
         $this->exitMode('updateStatus');
 
-        session()->flash('message', 'Status updated');
+        session()->flash('message', __('Status updated'));
     }
 
     public function updateTitle(): void
@@ -77,7 +77,7 @@ class TodoDisplay extends Component
         $this->todo = $this->todo->fresh();
         $this->exitMode('updateTitleMode');
 
-        session()->flash('message', 'Title updated');
+        session()->flash('message', __('Title updated'));
     }
 
     public function todoUpdateTitleCancelled(): void
@@ -114,7 +114,7 @@ class TodoDisplay extends Component
     {
         $this->todo->delete();
 
-        session()->flash('message', 'Task deleted.');
+        session()->flash('message', __('Task deleted.'));
 
         /*
          * Is this a good approach? Instead of redirecting cant we just emit some event 

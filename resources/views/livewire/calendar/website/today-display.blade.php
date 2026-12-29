@@ -3,7 +3,7 @@
   <div class="border">
     <div class="h6 px-2 mb-0 mt-3 mb-2">
       <span class="font-weight-bold badge badge-dark">
-        Today
+        {{ __('Today') }}
       </span>
       </br>
       </br>
@@ -21,7 +21,7 @@
       <div class="p-3">
         <div class="badge badge-pill badge-danger px-3">
           <span class="h6">
-            Holiday
+            {{ __('Holiday') }}
           </span>
         </div>
       </div>
@@ -38,7 +38,7 @@
         @endforeach
       @else
         <div class="p-0">
-          No calendar events
+          {{ __('No calendar events') }}
         </div>
       @endif
     </div>

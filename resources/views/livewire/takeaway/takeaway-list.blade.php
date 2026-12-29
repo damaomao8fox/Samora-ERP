@@ -18,29 +18,29 @@
               dropdown-toggle"
               type="button" id="dropdownMenuButtonToolbar" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             @if ($modes['showOnlyPendingMode'])
-              Pending
+              {{ __('Pending') }}
             @elseif ($modes['showOnlyPaidMode'])
-              Paid
+              {{ __('Paid') }}
             @elseif ($modes['showOnlyPartiallyPaidMode'])
-              Partially paid
+              {{ __('Partially paid') }}
             @elseif ($modes['showAllMode'])
-              All
+              {{ __('All') }}
             @else
-              Whoops
+              {{ __('Whoops') }}
             @endif
           </button>
           <div class="dropdown-menu" aria-labelledby="dropdownMenuButtonToolbar">
             <button class="dropdown-item" wire:click="enterMode('showOnlyPendingMode')">
-              Pending
+              {{ __('Pending') }}
             </button>
             <button class="dropdown-item" wire:click="enterMode('showOnlyPartiallyPaidMode')">
-              Partially paid
+              {{ __('Partially paid') }}
             </button>
             <button class="dropdown-item" wire:click="enterMode('showOnlyPaidMode')">
-              Paid
+              {{ __('Paid') }}
             </button>
             <button class="dropdown-item" wire:click="enterMode('showAllMode')">
-              All
+              {{ __('All') }}
             </button>
           </div>
         </div>
@@ -50,10 +50,10 @@
     <div class="pt-2">
       <div class="d-flex">
         <div class="mr-4 font-weight-bold">
-          Today : {{ $todayTakeawayCount }}
+          {{ __('Today :') }} {{ $todayTakeawayCount }}
         </div>
         <div class="mr-4 font-weight-bold">
-          Total : {{ $totalTakeawayCount }}
+          {{ __('Total :') }} {{ $totalTakeawayCount }}
         </div>
       </div>
     </div>
@@ -65,25 +65,25 @@
       <thead>
         <tr class="p-4 bg-white text-dark">
           <th>
-            ID
+            {{ __('ID') }}
           </th>
           <th class="d-none d-md-table-cell">
-            Date
+            {{ __('Date') }}
           </th>
           <th class="d-none d-md-table-cell">
-            Time
+            {{ __('Time') }}
           </th>
           <th>
             <span class="d-none d-md-inline">
-              Payment
+              {{ __('Payment') }}
             </span>
-            Status
+            {{ __('Status') }}
           </th>
           <th class="d-none d-md-table-cell">
-            Pending
+            {{ __('Pending') }}
           </th>
           <th>
-            Amount
+            {{ __('Amount') }}
           </th>
         </tr>
       </thead>
@@ -107,15 +107,15 @@
             <td>
               @if ($takeaway->saleInvoice->payment_status == 'pending')
                 <span class="badge badge-pill badge-danger">
-                  Pending
+                  {{ __('Pending') }}
                 </span>
               @elseif ($takeaway->saleInvoice->payment_status == 'partially_paid')
                 <span class="badge badge-pill badge-warning">
-                  Partial
+                  {{ __('Partial') }}
                 </span>
               @elseif ($takeaway->saleInvoice->payment_status == 'paid')
                 <span class="badge badge-pill badge-success">
-                  Paid
+                  {{ __('Paid') }}
                 </span>
               @else
                 {{ $takeaway->saleInvoice->payment_status }}
@@ -166,7 +166,7 @@
                 @if (\Carbon\Carbon::today()->toDateString() == $takeaway->created_at->toDateString())
                   <i class="fas fa-star mr-2 text-primary"></i>
                   <span class="text-primary">
-                    Today
+                    {{ __('Today') }}
                   </span>
 
                 @else
@@ -187,15 +187,15 @@
 
               @if ($takeaway->saleInvoice->payment_status == 'pending')
                 <span class="badge badge-pill badge-danger">
-                  Pending
+                  {{ __('Pending') }}
                 </span>
               @elseif ($takeaway->saleInvoice->payment_status == 'partially_paid')
                 <span class="badge badge-pill badge-warning">
-                  Partial
+                  {{ __('Partial') }}
                 </span>
               @elseif ($takeaway->saleInvoice->payment_status == 'paid')
                 <span class="badge badge-pill badge-success">
-                  Paid
+                  {{ __('Paid') }}
                 </span>
               @else
                 {{ $takeaway->saleInvoice->payment_status }}
@@ -209,11 +209,11 @@
                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                   <button class="dropdown-item" wire:click="$dispatch('displayTakeaway', {takeawayId: {{ $takeaway->takeaway_id }} })">
                     <i class="fas fa-file text-primary mr-2"></i>
-                    View
+                    {{ __('View') }}
                   </button>
                   <button class="dropdown-item" wire:click="confirmDeleteTakeaway({{ $takeaway }})">
                     <i class="fas fa-trash text-danger mr-2"></i>
-                    Delete
+                    {{ __('Delete') }}
                   </button>
                 </div>
               </div>

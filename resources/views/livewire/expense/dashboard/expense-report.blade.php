@@ -4,14 +4,14 @@
     <input type="date" wire:model="startDate" class="mr-3" />
     <input type="date" wire:model="endDate" class="mr-3" />
     <button class="btn btn-success" wire:click="enableChartAndGoOn">
-      Go
+      {{ __('Go') }}
     </button>
     @include ('partials.dashboard.spinner-button')
   </div>
 
   <div class="my-4 pl-2 font-weight-bold">
     <span>
-    Total:
+    {{ __('Total:') }}
     @php echo number_format( $total ); @endphp
     </span>
   </div>
@@ -22,8 +22,8 @@
       <div class="table-responsive border bg-white">
         <table class="table">
           <thead>
-            <th>Category</th>
-            <th>Total</th>
+            <th>{{ __('Category') }}</th>
+            <th>{{ __('Total') }}</th>
           </thead>
           <tbody>
             @foreach ($expenseByCategory as $key => $val)

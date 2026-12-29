@@ -1,78 +1,85 @@
-# Samarium - Business Management System
+# Samarium - 企业经营管理系统
+
+[English](README.en.md) | 简体中文
 
 <div align="center">
 
-[![Version: 0.9.6](https://img.shields.io/badge/Version-0.9.6-green.svg)](https://github.com/oitcode/samarium)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![版本: 0.9.6](https://img.shields.io/badge/Version-0.9.6-green.svg)](https://github.com/damaomao8fox/samarium)
+[![开源协议: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![PHP](https://img.shields.io/badge/PHP->=8.2-777BB4?logo=php&logoColor=white)](https://php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-Framework-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
 [![MySQL](https://img.shields.io/badge/MySQL->=8.0-4479A1?logo=mysql&logoColor=white)](https://mysql.com/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://docker.com/)
 
-**A simple ERP system for small businesses - still growing and improving**
+**面向小型企业的轻量级 ERP 系统，正在持续开发与完善。**
 
-[Quick Start](#quick-start) • [Features](#current-features) • [Installation](#installation) • [Contributing](#contributing)
+[快速开始](#快速开始) • [现有功能](#现有功能) • [安装](#安装) • [参与贡献](#参与贡献)
 
-![screenshot](screenshots/dashboard-screenshot-1.png)
+![原版仪表盘截图](screenshots/dashboard-screenshot-1.png)
 
 </div>
 
 ---
 
-## About Samarium
+## 关于 Samarium
 
-Samarium is a work-in-progress business management system that aims to help small businesses handle basic operations like invoicing, inventory, and customer management in one place. While it's still in active development with many features being refined and added, it might be useful for simple business needs.
+Samarium 是一套仍在开发中的企业经营管理系统，旨在帮助小型企业在同一个平台处理开票、库存和客户管理等基础经营事务。许多功能仍在完善，但对于简单的业务需求，已经具备一定实用性。
 
-The project started as a learning exercise but has grown into something that could potentially help others who need basic business management tools without the complexity or cost of enterprise solutions.
+项目最初是一个学习练习，后来逐渐发展为可帮助有基础经营管理需求、又不想承担企业级解决方案复杂度和成本的用户的工具。本仓库保留 [原项目](https://github.com/shyamsitaula/samarium) 的 MIT 协议和历史，并提供简体中文本地化。
 
-## Current Features
+## 现有功能
 
-**Please note**: Many features are still being developed and improved. What's available now:
+**注意：** 多项功能仍在开发和改进中。目前已提供：
 
-### Basic ERP Functions
-- Simple invoice generation
-- Basic financial tracking (income/expenses)
-- Customer database management
-- Basic inventory tracking
+### 基础 ERP 功能
 
-### Point of Sale
-- Simple checkout process
-- Basic receipt generation
-- Product management
+- 基础发票生成
+- 基本财务记录（收入与支出）
+- 客户资料管理
+- 基础库存跟踪
 
-### Website Management
-- Simple CMS functionality
-- Basic pages (About, Contact, etc.)
-- Basic content management
+### 销售点（POS）
 
-### Additional Tools
-- Task management (basic)
-- Calendar system
-- Notice board
-- Simple analytics dashboard
+- 简单结账流程
+- 基础收据生成
+- 商品管理
 
-### Customization Options
-- Modular architecture (enable/disable features)
-- Basic theme customization
-- Configuration options
+### 网站管理
 
-## Who Might Find This Useful
+- 基础内容管理系统（CMS）
+- 基本页面（关于、联系等）
+- 基础内容管理
 
-This might be helpful for:
-- Small businesses looking for a simple, free alternative to expensive software
-- Developers wanting to contribute to or learn from a Laravel-based business system
-- Anyone needing basic business management tools while understanding this is still evolving
+### 其他工具
 
-## Quick Start
+- 基础任务管理
+- 日历系统
+- 公告栏
+- 简单分析工作台
 
-### Using Docker (Easiest)
+### 自定义选项
+
+- 模块化架构（启用或禁用功能）
+- 基础主题自定义
+- 配置选项
+
+## 适用人群
+
+- 希望使用简单、免费的替代方案来降低软件成本的小型企业
+- 希望参与贡献或学习基于 Laravel 的经营管理系统的开发者
+- 需要基础经营管理工具、并理解该项目仍处于发展阶段的用户
+
+## 快速开始
+
+### 使用 Docker（推荐）
+
 ```bash
-git clone https://github.com/oitcode/samarium.git
+git clone https://github.com/damaomao8fox/samarium.git
 cd samarium
 cp .env.docker.example .env
 docker-compose up --build -d
 
-# First-time setup only
+# 仅首次安装时执行
 docker exec -it samarium_app npm run dev
 docker exec -it samarium_app composer dump-autoload
 docker exec -it samarium_app php artisan migrate
@@ -80,28 +87,30 @@ docker exec -it samarium_app php artisan key:generate
 docker exec -it samarium_app php artisan storage:link
 docker exec -it samarium_app php artisan db:seed
 
-# Visit: http://127.0.0.1:8000 (website)
-# Dashboard: http://127.0.0.1:8000/dashboard
+# 网站：http://127.0.0.1:8000
+# 工作台：http://127.0.0.1:8000/dashboard
 ```
 
-## Installation
+## 安装
 
 <details>
-<summary>Manual Installation (requires PHP, MySQL, etc.)</summary>
+<summary>手动安装（需要 PHP、MySQL 等）</summary>
 
-### Requirements
-- PHP >= 8.2
-- MySQL >= 8.0
+### 环境要求
+
+- PHP 8.2 或更高版本
+- MySQL 8.0 或更高版本
 - Composer
-- Node.js & npm
+- Node.js 和 npm
 
-### Steps
+### 安装步骤
+
 ```bash
-git clone https://github.com/oitcode/samarium.git
+git clone https://github.com/damaomao8fox/samarium.git
 cd samarium
 cp .env.example .env
 
-# Create database and update .env with your database credentials:
+# 创建数据库，并更新 .env 中的数据库连接配置：
 # DB_DATABASE=your_database_name
 # DB_USERNAME=your_username
 # DB_PASSWORD=your_password
@@ -118,13 +127,27 @@ php artisan db:seed
 php artisan serve
 ```
 
-Access at `http://127.0.0.1:8000`
+访问 `http://127.0.0.1:8000`。
 
 </details>
 
-## Configuration
+## 配置
 
-You can enable or disable modules in `config/app.php`:
+### 界面语言
+
+本地化版默认采用简体中文（`zh_CN`）。在项目的 `.env` 中设置：
+
+```dotenv
+APP_LOCALE=zh_CN
+```
+
+如需恢复英文界面，改为 `APP_LOCALE=en`。更改后运行 `php artisan config:clear` 和 `php artisan view:clear`，并刷新页面。
+
+中文语言资源位于 `lang/zh_CN.json` 和 `lang/zh_CN/`。本地化不变更业务数据、路由、权限、金额计算、币种、尼泊尔历或税务规则。用户录入的商品名称、公司名称和内容不会被自动翻译。
+
+### 功能模块
+
+在 `config/app.php` 中启用或禁用模块：
 
 ```php
 'modules' => [
@@ -132,52 +155,51 @@ You can enable or disable modules in `config/app.php`:
     'product' => true,
     'shop' => true,
     'calendar' => true,
-    'analytics' => false, // Disable unused features
+    'analytics' => false, // 禁用不用的功能
 ],
 ```
 
-Theme colors can be customized in the same file:
+同一个文件中可自定义主题颜色：
 
 ```php
 'app_menu_bg_color' => 'bg-dark',
 'app_top_menu_bg_color' => 'bg-light',
 ```
 
-## Current Limitations
+## 当前限制
 
-Being honest about where things stand:
-- Many features are still basic and need improvement
-- Documentation could be much better
-- Some modules are incomplete
-- UI/UX needs work in many areas
-- Testing coverage is limited
-- Performance optimizations are needed
+- 许多功能仍较基础，需要进一步完善。
+- 文档有待补充。
+- 部分模块尚未完成。
+- 部分页面的界面和交互体验需要改进。
+- 自动化测试覆盖有限。
+- 性能仍有优化空间。
 
-## Contributing
+## 参与贡献
 
-If you're interested in helping improve this project, contributions are very welcome:
+欢迎提交：
 
-- **Bug reports**: If something doesn't work as expected
-- **Feature suggestions**: Ideas for improvements
-- **Code contributions**: Help fix issues or add features
-- **Documentation**: Help make things clearer for others
-- **Testing**: Help identify problems
+- **缺陷报告**：功能表现不符合预期
+- **功能建议**：提出改进思路
+- **代码贡献**：修复缺陷或增加功能
+- **文档贡献**：完善说明
+- **测试贡献**：协助发现问题
 
-Feel free to open issues or pull requests. Even small improvements are appreciated.
+可以提交 Issue 或 Pull Request。任何细小的改进都值得感谢。
 
-## Technical Details
+## 技术栈
 
-- **Backend**: Laravel (PHP), Livewire
-- **Frontend**: Bootstrap, Livewire
-- **Database**: MySQL
-- **Containerization**: Docker support included
+- **后端**：Laravel（PHP）、Livewire
+- **前端**：Bootstrap、Livewire
+- **数据库**：MySQL
+- **容器化**：支持 Docker
 
-## License
+## 开源协议
 
-MIT License - feel free to use, modify, and distribute.
+本项目采用 [MIT License](LICENSE)，允许使用、修改和分发。保留原有作者署名及许可证。
 
-## A Note
+## 说明
 
-This project is still evolving. While it works for basic needs, please consider it as "early stage" software. If you try it and encounter issues or have suggestions, feedback would be genuinely helpful for making it better.
+项目仍在发展中。虽然已经能够满足部分基础需求，但请将其视作早期阶段的软件。如果使用过程中发现问题或有建议，欢迎反馈，帮助项目变得更完善。
 
-Thanks for taking a look at this project.
+感谢关注 Samarium。

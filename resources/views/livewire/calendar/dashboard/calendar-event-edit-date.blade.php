@@ -7,14 +7,14 @@
   <div class="my-4">
      <div>
        <strong>
-         Date:
+         {{ __('Date:') }}
        </strong>
      </div>
      <div>
        @if ($start_date)
          {{ $start_date }}
        @else
-         Not selected
+         {{ __('Not selected') }}
        @endif
      </div>
   </div>

@@ -14,10 +14,10 @@
   
     {{-- Table header --}}
     <x-slot name="listHeadingRow">
-      <th>ID</th>
-      <th>Category</th>
-      <th>Products</th>
-      <th class="text-right">Action</th>
+      <th>{{ __('ID') }}</th>
+      <th>{{ __('Category') }}</th>
+      <th>{{ __('Products') }}</th>
+      <th class="text-right">{{ __('Action') }}</th>
     </x-slot>
   
     <x-slot name="listBody">
@@ -36,10 +36,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingProductCategory->product_category_id == $productCategory->product_category_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteProductCategory">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteProductCategory">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -47,10 +47,10 @@
               @if ($deletingProductCategory->product_category_id == $productCategory->product_category_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Product category cannot be deleted
+                  {{ __('Product category cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteProductCategory">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

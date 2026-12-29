@@ -1,6 +1,6 @@
 <div>
 
-  <x-create-box-component title="Create vacancy">
+  <x-create-box-component title="{{ __('Create vacancy') }}">
     <div class="form-group">
       <label>Title *</label>
       <input type="text"

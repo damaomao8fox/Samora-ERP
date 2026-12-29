@@ -18,7 +18,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      User
+      {{ __('User') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $user->name }}
     </x-slot>
@@ -31,7 +31,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="closeThisComponent">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -54,7 +54,7 @@
   <div class="bg-white mb-2">
     <div class="d-flex justify-content-between p-2 border-bottom">
       <div class="d-flex flex-column justify-content-center o-heading">
-        Name
+        {{ __('Name') }}
       </div>
     </div>
     <div class="p-2 py-3">
@@ -71,7 +71,7 @@
   <div class="bg-white mb-2">
     <div class="d-flex justify-content-between p-2 border-bottom">
       <div class="d-flex flex-column justify-content-center o-heading">
-        Created at
+        {{ __('Created at') }}
       </div>
     </div>
     <div class="p-2 py-3">
@@ -88,17 +88,17 @@
   <div class="bg-white mb-2">
     <div class="d-flex justify-content-between p-2 border-bottom">
       <div class="d-flex flex-column justify-content-center o-heading">
-        Role
+        {{ __('Role') }}
       </div>
     </div>
     <div class="p-2 py-3">
       @if ($user->role == 'standard')
         <span class="badge badge-pill badge-success">
-          Standard
+          {{ __('Standard') }}
         </span>
       @elseif ($user->role == 'admin')
         <span class="badge badge-pill badge-danger">
-          Admin
+          {{ __('Admin') }}
         </span>
       @else
         {{ $user->role }}
@@ -115,7 +115,7 @@
   <div class="bg-white mb-2">
     <div class="d-flex justify-content-between p-2 border-bottom">
       <div class="d-flex flex-column justify-content-center o-heading">
-        Last login
+        {{ __('Last login') }}
       </div>
     </div>
     <div class="p-2 py-3">
@@ -132,11 +132,11 @@
   <div class="bg-white bg-2">
     <div class="d-flex justify-content-between p-2 border-bottom">
       <div class="d-flex flex-column justify-content-center o-heading">
-        Groups
+        {{ __('Groups') }}
       </div>
       <div>
         <button class="btn btn-light border" wire:click="enterMode('addUserToGroupMode')">
-          Add to a group 
+          {{ __('Add to a group') }}
         </button>
       </div>
     </div>
@@ -161,7 +161,7 @@
         @else
           <div class="py-4 px-2 bg-white border" style="color: #fe8d01;">
             <i class="fas fa-exclamation-circle mr-2"></i>
-            User not in any groups
+            {{ __('User not in any groups') }}
           </div>
         @endif
       @endif

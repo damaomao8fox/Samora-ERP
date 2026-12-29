@@ -30,7 +30,7 @@ Quick links to relevant webpages.
               <i class="fas fa-calendar fa-2x"></i>
             </div>
             <div class="h6 mb-0">
-              Calendar
+              {{ __('Calendar') }}
             </div>
           </div>
         </a>
@@ -62,7 +62,7 @@ Quick links to relevant webpages.
               <i class="fas fa-info-circle fa-2x"></i>
             </div>
             <div class="h6 mb-0">
-              Notice
+              {{ __('Notice') }}
             </div>
           </div>
         </a>
@@ -93,7 +93,7 @@ Quick links to relevant webpages.
               <i class="fas fa-images fa-2x"></i>
             </div>
             <div class="h6 mb-0">
-              Gallery
+              {{ __('Gallery') }}
             </div>
           </div>
         </a>
@@ -123,7 +123,7 @@ Quick links to relevant webpages.
               <i class="fas fa-comment fa-2x"></i>
             </div>
             <div class="h6 mb-0">
-              Contact us
+              {{ __('Contact us') }}
             </div>
           </div>
         </a>

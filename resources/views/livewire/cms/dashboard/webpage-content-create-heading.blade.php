@@ -1,7 +1,7 @@
 <div>
 
   <div class="form-group">
-    <label>Heading</label>
+    <label>{{ __('Heading') }}</label>
     <input type="text" class="form-control" wire:model.live="heading">
   </div>
 

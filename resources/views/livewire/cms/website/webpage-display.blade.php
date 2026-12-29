@@ -69,7 +69,7 @@
                      @endif
                      @if ($webpageContent->video_link)
                        <div>
-                          <iframe class="w-100" {{-- width="560" --}} height="315" src="https://www.youtube.com/embed/{{ $webpageContent->video_link}}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                          <iframe class="w-100" {{-- width="560" --}} height="315" src="https://www.youtube.com/embed/{{ $webpageContent->video_link}}" title="{{ __('YouTube video player') }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                        </div>
                      @endif
                    @endif
@@ -103,7 +103,7 @@
         <div class="container py-4 d-flex border shadow-sm bg-light">
           <h2 class="h5 o-heading mt-3">
             <i class="fas fa-exclamation-circle mr-2 text-danger"></i>
-            Content is coming soon.
+            {{ __('Content is coming soon.') }}
           </h2>
         </div>
       @endif
@@ -119,7 +119,7 @@
       <div class="container-fluid border pt-4" style="background-color: #eee;">
         <div class="container p-3">
           <h2 class="h4 o-heading">
-            Related posts
+            {{ __('Related posts') }}
           </h2>
           @livewire ('cms.website.related-posts', ['webpage' => $webpage, 'relation' => 'previous',])
         </div>

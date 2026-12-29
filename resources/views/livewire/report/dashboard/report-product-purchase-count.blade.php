@@ -1,7 +1,7 @@
 <div>
 
   <h2 class="h4 mt-3">
-    Product purchase count
+    {{ __('Product purchase count') }}
   </h2>
 
   {{-- Date bar --}}
@@ -9,7 +9,7 @@
     <input type="date" wire:model="startDate" class="mr-3" />
     <input type="date" wire:model="endDate" class="mr-3" />
     <button class="btn btn-success" wire:click="getPurchasesForDateRange">
-      Go
+      {{ __('Go') }}
     </button>
      @include ('partials.dashboard.spinner-button')
   </div>
@@ -20,10 +20,10 @@
         <thead>
           <tr>
             <th>
-              Item
+              {{ __('Item') }}
             </th>
             <th>
-              Quantity
+              {{ __('Quantity') }}
             </th>
           </tr>
         </thead>

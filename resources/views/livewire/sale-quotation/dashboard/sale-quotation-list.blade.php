@@ -4,32 +4,32 @@
     <x-slot name="listInfo">
       <div class="d-flex">
         <div class="mr-4 font-weight-bold">
-          Today : {{ $todaySaleQuotationCount }}
+          {{ __('Today :') }} {{ $todaySaleQuotationCount }}
         </div>
         <div class="mr-4 font-weight-bold">
-          Total : {{ $totalSaleQuotationCount }}
+          {{ __('Total :') }} {{ $totalSaleQuotationCount }}
         </div>
       </div>
     </x-slot>
 
     <x-slot name="listHeadingRow">
       <th class="d-none d-md-table-cell">
-        ID
+        {{ __('ID') }}
       </th>
       <th class="d-none d-md-table-cell">
-        Date
+        {{ __('Date') }}
       </th>
       <th class="d-none d-md-table-cell">
-        Time
+        {{ __('Time') }}
       </th>
       <th class="d-none d-md-table-cell">
-        Customer
+        {{ __('Customer') }}
       </th>
       <th class="d-none d-md-table-cell">
-        Amount
+        {{ __('Amount') }}
       </th>
       <th class="d-none d-md-table-cell text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -83,7 +83,7 @@
               @if (\Carbon\Carbon::today()->toDateString() == $saleQuotation->created_at->toDateString())
                 <i class="fas fa-star mr-2 text-primary"></i>
                 <span class="text-primary">
-                  Today
+                  {{ __('Today') }}
                 </span>
 
               @else
@@ -110,11 +110,11 @@
               <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                 <button class="dropdown-item" wire:click="$dispatch('displaySaleQuotation', { saleQuotationId: {{ $saleQuotation->sale_quotation_id }} })">
                   <i class="fas fa-file text-primary mr-2"></i>
-                  View
+                  {{ __('View') }}
                 </button>
                 <button class="dropdown-item" wire:click="confirmDeleteSaleQuotation({{ $saleQuotation }})">
                   <i class="fas fa-trash text-danger mr-2"></i>
-                  Delete
+                  {{ __('Delete') }}
                 </button>
               </div>
             </div>

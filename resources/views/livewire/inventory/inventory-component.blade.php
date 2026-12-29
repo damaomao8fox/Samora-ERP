@@ -1,6 +1,6 @@
 <div>
   
-  <x-base-component moduleName="Inventory">
+  <x-base-component moduleName="{{ __('Inventory') }}">
 
     {{--
     |
@@ -13,7 +13,7 @@
 
       <x-toolbar-dropdown-component toolbarButtonDropdownId="inventoryToolbarDropdown">
         <x-toolbar-dropdown-item-component clickMethod="enterMode('search')">
-          Search
+          {{ __('Search') }}
         </x-toolbar-dropdown-item-component>
       </x-toolbar-dropdown-button>
     </x-slot>
@@ -34,11 +34,11 @@
           <table class="table table-sm table-hover mb-0">
             <thead>
               <tr class="py-3">
-                <th colspan="2" class="o-heading py-3">Item</th>
-                <th class="o-heading py-3">Inventory Unit</th>
-                <th class="o-heading py-3">Inventory low</th>
-                <th class="o-heading py-3">Used today</th>
-                <th class="o-heading py-3">Stock</th>
+                <th colspan="2" class="o-heading py-3">{{ __('Item') }}</th>
+                <th class="o-heading py-3">{{ __('Inventory Unit') }}</th>
+                <th class="o-heading py-3">{{ __('Inventory low') }}</th>
+                <th class="o-heading py-3">{{ __('Used today') }}</th>
+                <th class="o-heading py-3">{{ __('Stock') }}</th>
               </tr>
             </thead>
 
@@ -85,7 +85,7 @@
                   <td colspan="6">
                     <p class="font-weight-bold h6 py-4 text-center text-secondary" style="color: #fe8d01;">
                       <i class="fas fa-exclamation-circle mr-2"></i>
-                      No product added to inventory tracking.
+                      {{ __('No product added to inventory tracking.') }}
                     <p>
                   </td>
                 </tr>

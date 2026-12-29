@@ -7,7 +7,7 @@
       </h1>
       @if (true)
       <h2 class="h5">
-        Your digital book
+        {{ __('Your digital book') }}
       </h2>
       @endif
 

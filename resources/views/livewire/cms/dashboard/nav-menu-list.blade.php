@@ -5,10 +5,10 @@
       <thead>
         <tr class="bg-white text-dark">
           <th>
-            Name
+            {{ __('Name') }}
           </th>
           <th>
-            Action
+            {{ __('Action') }}
           </th>
         </tr>
       </thead>
@@ -29,7 +29,7 @@
             <td colspan="2">
               <p class="font-weight-bold h4 py-4 text-center" style="color: #fe8d01;">
                 <i class="fas fa-exclamation-circle mr-2"></i>
-                No nav menu
+                {{ __('No nav menu') }}
               <p>
             </td>
           </tr>

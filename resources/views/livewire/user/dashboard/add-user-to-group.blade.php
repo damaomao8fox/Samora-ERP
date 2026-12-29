@@ -1,7 +1,7 @@
 <div class="border p-3 mb-3">
 
   <h2 class="h6 font-weight-bold mb-3">
-    Add user to group
+    {{ __('Add user to group') }}
   </h2>
 
   {{--
@@ -16,7 +16,7 @@
 
   <div class="form-group">
     <label>
-      Group
+      {{ __('Group') }}
     </label>
     <select class="form-control" wire:model="user_group_id">
       @foreach ($userGroups as $userGroup)

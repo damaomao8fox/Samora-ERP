@@ -3,7 +3,7 @@
   <div class="bg-white border p-3 mb-4">
     <div class="mb-4">
       <h1 class="h6 o-heading">
-        Sales invoice search
+        {{ __('Sales invoice search') }}
       </h1>
     </div>
     <div class="d-flex">
@@ -12,10 +12,10 @@
             class="mr-5 h-100-rm form-control"
             wire:model="search_sale_invoice_id"
             wire:keydown.enter="search"
-            placeholder="Search by Sale invoice ID"
+            placeholder="{{ __('Search by Sale invoice ID') }}"
             autofocus>
         <div class="mt-3">
-          @include ('partials.button-general', ['clickMethod' => "search", 'btnText' => 'Search',])
+          @include ('partials.button-general', ['clickMethod' => "search", 'btnText' => __('Search'),])
         </div>
       </div>
       <div class="my-1">
@@ -23,10 +23,10 @@
             class="mr-5 h-100-rm form-control"
             wire:model="search_customer_name"
             wire:keydown.enter="searchByCustomerName"
-            placeholder="Search by customer name"
+            placeholder="{{ __('Search by customer name') }}"
             autofocus>
         <div class="mt-3">
-          @include ('partials.button-general', ['btnBsClass' => 'btn-light border', 'clickMethod' => "searchByCustomerName", 'btnText' => 'Search',])
+          @include ('partials.button-general', ['btnBsClass' => 'btn-light border', 'clickMethod' => "searchByCustomerName", 'btnText' => __('Search'),])
         </div>
       </div>
     </div>
@@ -35,28 +35,28 @@
   <x-list-component>
     <x-slot name="listInfo">
       @if ($saleInvoice)
-        Total: Todo
+        {{ __('Total: Todo') }}
       @endif
     </x-slot>
 
     <x-slot name="listHeadingRow">
       <th>
-        Bill ID
+        {{ __('Bill ID') }}
       </th>
       <th>
-        Date
+        {{ __('Date') }}
       </th>
       <th>
-        Customer
+        {{ __('Customer') }}
       </th>
       <th>
-        Pendig
+        {{ __('Pendig') }}
       </th>
       <th>
-        Total
+        {{ __('Total') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -73,7 +73,7 @@
             @if ($saleInvoice->customer)
               {{ $saleInvoice->customer->name }}
             @else
-              None
+              {{ __('None') }}
             @endif
           </td>
           <td>
@@ -93,7 +93,7 @@
         </x-table-row-component>
       @else
         <td>
-          No results
+          {{ __('No results') }}
         </td>
       @endif
     </x-slot>

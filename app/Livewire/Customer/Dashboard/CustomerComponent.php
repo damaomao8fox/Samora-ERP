@@ -63,7 +63,7 @@ class CustomerComponent extends Component
 
     public function ackCustomerCreated(): void
     {
-        session()->flash('message', 'Customer created');
+        session()->flash('message', __('Customer created'));
 
         $this->exitMode('create');
     }

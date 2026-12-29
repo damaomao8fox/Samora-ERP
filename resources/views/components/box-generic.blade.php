@@ -6,9 +6,9 @@
 
     <div wire:loading.delay class="float-right text-info">
       <div class="spinner-border spinner-border-sm text-info mr-3" role="status">
-        <span class="sr-only">Loading...</span>
+        <span class="sr-only">{{ __('Loading...') }}</span>
       </div>
-      Loading ...
+      {{ __('Loading ...') }}
     </div>
 
   </div>

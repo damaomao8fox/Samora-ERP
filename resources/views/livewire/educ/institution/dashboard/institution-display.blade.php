@@ -8,7 +8,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Insitution
+      {{ __('Insitution') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $educInstitution->name }}
     </x-slot>
@@ -18,7 +18,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-danger" btnClickMethod="$dispatch('exitEducInstitutionDisplay')">
         <i class="fas fa-times"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -30,15 +30,15 @@
           <table class="table">
             <tbody>
               <tr>
-                <th>Name</th>
+                <th>{{ __('Name') }}</th>
                 <td>{{ $educInstitution->name }}</td>
               </tr>
               <tr>
-                <th>Country</th>
+                <th>{{ __('Country') }}</th>
                 <td>{{ $educInstitution->country }}</td>
               </tr>
               <tr>
-                <th>Insitution type</th>
+                <th>{{ __('Insitution type') }}</th>
                 <td>{{ $educInstitution->institution_type }}</td>
               </tr>
             </tbody>
@@ -49,11 +49,11 @@
       <div class="bg-white border p-3 mb-3">
         <div class="d-flex justify-content-between mb-3">
           <h2 class="h6 font-weight-bold text-secondary">
-            Programs
+            {{ __('Programs') }}
           </h2>
           <button class="btn btn-primary" wire:click="enterMode('createEducInstitutionProgramMode')">
             <i class="fas fa-plus-circle"></i>
-            Add a program
+            {{ __('Add a program') }}
           </button>
         </div>
         @if ($modes['createEducInstitutionProgramMode'])
@@ -89,11 +89,11 @@
     <div class="col-md-8">
       <div class="bg-white border">
         <h2 class="h5 font-weight-bold text-primary px-3 pt-3">
-          Applications
+          {{ __('Applications') }}
         </h2>
         <div class="px-3 mb-3">
           <button class="btn btn-outline-primary">
-            Applications
+            {{ __('Applications') }}
           </button>
         </div>
         <div class="table-responsive">
@@ -104,7 +104,7 @@
               </td>
               <td>
                 <span class="badge badge-success p-2">
-                  Approved
+                  {{ __('Approved') }}
                 </span>
               </td>
               <td>
@@ -119,7 +119,7 @@
               </td>
               <td>
                 <span class="badge badge-success p-2">
-                  Approved
+                  {{ __('Approved') }}
                 </span>
               </td>
               <td>
@@ -134,7 +134,7 @@
               </td>
               <td>
                 <span class="badge badge-success p-2">
-                  Approved
+                  {{ __('Approved') }}
                 </span>
               </td>
               <td>

@@ -5,13 +5,13 @@
       <thead>
         <tr>
           <th>
-            Invoice ID
+            {{ __('Invoice ID') }}
           </th>
           <th>
-            Customer
+            {{ __('Customer') }}
           </th>
           <th>
-            Amount
+            {{ __('Amount') }}
           </th>
         </tr>
       </thead>
@@ -26,7 +26,7 @@
               {{ $saleInvoice->customer->name }}
               @else
                 <span class="text-secondary">
-                  CASH
+                  {{ __('CASH') }}
                 </span>
               @endif
             </td>

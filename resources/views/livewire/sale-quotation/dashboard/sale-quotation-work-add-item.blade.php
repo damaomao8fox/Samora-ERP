@@ -6,7 +6,7 @@
       <div class="alert alert-danger alert-dismissible fade show" role="alert">
         <i class="fas fa-exclamation-circle mr-3"></i>
         {{ session('errorMessage') }}
-        <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close">
+        <button type="button" class="close text-white" data-dismiss="alert" aria-label="{{ __('Close') }}">
           <span class="text-danger" aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -19,12 +19,12 @@
       <table class="table table-sm table-bordered m-0">
         <thead>
           <tr class="bg-white">
-            <th class="py-2 pl-2" style="width: 200px;">Search Item</th>
-            <th class="py-2">Category</th>
-            <th class="py-2">Item</th>
-            <th class="py-2" style="width: 100px;">Price</th>
-            <th class="py-2" style="width: 50px;">Qty</th>
-            <th class="py-2" style="width: 100px;">Total</th>
+            <th class="py-2 pl-2" style="width: 200px;">{{ __('Search Item') }}</th>
+            <th class="py-2">{{ __('Category') }}</th>
+            <th class="py-2">{{ __('Item') }}</th>
+            <th class="py-2" style="width: 100px;">{{ __('Price') }}</th>
+            <th class="py-2" style="width: 50px;">{{ __('Qty') }}</th>
+            <th class="py-2" style="width: 100px;">{{ __('Total') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -82,10 +82,10 @@
         <div class="col-md-8 p-0">
           <button class="btn btn-lg btn-success mr-3" wire:click="addItemToSaleQuotation">
             <i class="fas fa-plus mr-2"></i>
-            Add
+            {{ __('Add') }}
           </button>
           <button class="btn btn-lg btn-danger" wire:click="resetInputFields">
-            Reset
+            {{ __('Reset') }}
           </button>
           @include ('partials.dashboard.spinner-button')
         </div>

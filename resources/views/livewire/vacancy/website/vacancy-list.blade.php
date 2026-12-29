@@ -2,8 +2,8 @@
 
   <div class="py-3 border-bootm">
     <div class="container">
-      Please see below the list of open vacancies. Please apply
-      for the position that you are interested in.
+      {{ __('Please see below the list of open vacancies. Please apply') }}
+      {{ __('for the position that you are interested in.') }}
     </div>
   </div>
 
@@ -15,7 +15,7 @@
             <div class="row">
               <div class="col-md-8">
                 <div class="text-secondary">
-                  Posted on
+                  {{ __('Posted on') }}
                   {{ $vacancy->created_at->toDateString() }}
                 </div>
                 <h2 class="h5 font-weight-bold">
@@ -40,9 +40,9 @@
                       $vacancy->vacancy_id, 
                       strtolower(str_replace(" ", "-", $vacancy->title)),
                   ]) }}" class="btn btn-primary mr-2" style="background-color: #55a;">
-                View
+                {{ __('View') }}
                 &
-                Apply
+                {{ __('Apply') }}
               </a>
             </div>
           </div>
@@ -51,7 +51,7 @@
     @else
       <div class="p-2 text-secondary">
         <i class="fas fa-exclamation-circle mr-1"></i>
-        No vacancies
+        {{ __('No vacancies') }}
       </div>
     @endif
   </div>

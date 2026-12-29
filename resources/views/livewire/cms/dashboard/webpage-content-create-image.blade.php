@@ -1,7 +1,7 @@
 <div>
 
   <div class="form-group">
-    <label for="">Image</label>
+    <label for="">{{ __('Image') }}</label>
     <input type="file" class="form-control" wire:model.live="image">
     @error('image') <span class="text-danger">{{ $message }}</span> @enderror
   </div>

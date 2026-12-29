@@ -1,15 +1,15 @@
 <div>
 
-  <x-create-box-component title="Create new gallery">
+  <x-create-box-component title="{{ __('Create new gallery') }}">
     <div class="form-group">
       <label>Name *</label>
-      <input type="text" class="form-control" wire:model="name" placeholder="Name">
+      <input type="text" class="form-control" wire:model="name" placeholder="{{ __('Name') }}">
       @error('name') <span class="text-danger">{{ $message }}</span>@enderror
     </div>
 
     <div class="form-group">
-      <label>Description</label>
-      <textarea rows="3" class="form-control" wire:model="description" placeholder="Description">
+      <label>{{ __('Description') }}</label>
+      <textarea rows="3" class="form-control" wire:model="description" placeholder="{{ __('Description') }}">
       </textarea>
       @error('description') <span class="text-danger">{{ $message }}</span>@enderror
     </div>
@@ -25,8 +25,8 @@
     </div>
 
     <div class="form-group">
-      <label>Comment</label>
-      <input type="text" class="form-control" wire:model="comment" placeholder="Comment">
+      <label>{{ __('Comment') }}</label>
+      <input type="text" class="form-control" wire:model="comment" placeholder="{{ __('Comment') }}">
       @error('comment') <span class="text-danger">{{ $message }}</span>@enderror
     </div>
 

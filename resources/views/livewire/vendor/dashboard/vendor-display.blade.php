@@ -18,7 +18,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Vendor
+      {{ __('Vendor') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $vendor->vendor_id }}
     </x-slot>
@@ -28,7 +28,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitVendorDisplayMode')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -38,7 +38,7 @@
       <table class="table mb-0">
         <tbody>
           <tr>
-            <th class="o-heading">Name</th>
+            <th class="o-heading">{{ __('Name') }}</th>
             <td>
               @if ($modes['updateNameMode'])
                 @livewire ('vendor.dashboard.vendor-edit-name', ['vendor' => $vendor,])
@@ -49,13 +49,13 @@
             <td class="text-right">
               @if (! $modes['updateNameMode'])
                 <span class="mx-3" wire:click="enterMode('updateNameMode')" role="button">
-                  Edit
+                  {{ __('Edit') }}
                 </span>
               @endif
             </td>
           </tr>
           <tr>
-            <th class="o-heading">Email</th>
+            <th class="o-heading">{{ __('Email') }}</th>
             <td>
               @if ($modes['updateEmailMode'])
                 @livewire ('vendor.dashboard.vendor-edit-email', ['vendor' => $vendor,])
@@ -65,7 +65,7 @@
                 @else
                   <i class="fas fa-exclamation-circle text-secondary mr-1"></i>
                   <span class="text-secondary">
-                    Email unknown
+                    {{ __('Email unknown') }}
                   </span>
                 @endif
               @endif
@@ -73,13 +73,13 @@
             <td class="text-right">
               @if (! $modes['updateEmailMode'])
                 <span class="mx-3" wire:click="enterMode('updateEmailMode')" role="button">
-                  Edit
+                  {{ __('Edit') }}
                 </span>
               @endif
             </td>
           </tr>
           <tr>
-            <th class="o-heading">Phone</th>
+            <th class="o-heading">{{ __('Phone') }}</th>
             <td>
               @if ($modes['updatePhoneMode'])
                 @livewire ('vendor.dashboard.vendor-edit-phone', ['vendor' => $vendor,])
@@ -89,7 +89,7 @@
                 @else
                   <i class="fas fa-exclamation-circle text-secondary mr-1"></i>
                   <span class="text-secondary">
-                    Phone unknown
+                    {{ __('Phone unknown') }}
                   </span>
                 @endif
               @endif
@@ -97,13 +97,13 @@
             <td class="text-right">
               @if (! $modes['updatePhoneMode'])
                 <span class="mx-3" wire:click="enterMode('updatePhoneMode')" role="button">
-                  Edit
+                  {{ __('Edit') }}
                 </span>
               @endif
             </td>
           </tr>
           <tr>
-            <th class="o-heading">PAN Num</th>
+            <th class="o-heading">{{ __('PAN Num') }}</th>
             <td>
               @if ($modes['updatePanMode'])
                 @livewire ('vendor.dashboard.vendor-edit-pan', ['vendor' => $vendor,])
@@ -113,7 +113,7 @@
                 @else
                   <i class="fas fa-exclamation-circle text-secondary mr-1"></i>
                   <span class="text-secondary">
-                  PAN number unknown
+                  {{ __('PAN number unknown') }}
                   </span>
                 @endif
               @endif
@@ -121,13 +121,13 @@
             <td class="text-right">
               @if (! $modes['updatePanMode'])
                 <span class="mx-3" wire:click="enterMode('updatePanMode')" role="button">
-                  Edit
+                  {{ __('Edit') }}
                 </span>
               @endif
             </td>
           </tr>
           <tr>
-            <th class="o-heading">Balance</th>
+            <th class="o-heading">{{ __('Balance') }}</th>
             <td>
               {{ config('app.transaction_currency_symbol') }}
               @php echo number_format( $vendor->getBalance() ); @endphp
@@ -150,7 +150,7 @@
           m-0 border shadow-sm badge-pill mr-3"
           wire:click="enterMode('purchaseList')">
         <i class="fas fa-shopping-cart mr-3"></i>
-        Purchases
+        {{ __('Purchases') }}
       </button>
       <button class="btn
           @if ($modes['settle'])
@@ -159,7 +159,7 @@
           m-0 border shadow-sm badge-pill mr-3"
           wire:click="enterMode('settle')">
         <i class="fas fa-key mr-3"></i>
-        Settle
+        {{ __('Settle') }}
       </button>
       @include ('partials.dashboard.spinner-button')
     </div>

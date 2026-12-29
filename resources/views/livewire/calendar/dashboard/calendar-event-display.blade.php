@@ -5,7 +5,7 @@
     <div class="my-3">
       <div class="mb-3">
         <strong>
-          Event name
+          {{ __('Event name') }}
         </strong>
       </div>
       <div>
@@ -15,7 +15,7 @@
           {{ $calendarEvent->title }}
           <div>
             <button class="btn text-primary p-0" wire:click="enterMode('editNameMode')">
-              Edit
+              {{ __('Edit') }}
             </button>
           </div>
         @endif
@@ -27,7 +27,7 @@
     <div class="my-3">
       <div class="mb-3">
         <strong>
-          Event date
+          {{ __('Event date') }}
         </strong>
       </div>
       <div>
@@ -37,7 +37,7 @@
           {{ $calendarEvent->start_date }}
           <div>
             <button class="btn text-primary p-0" wire:click="enterMode('editDateMode')">
-              Edit
+              {{ __('Edit') }}
             </button>
           </div>
         @endif
@@ -49,7 +49,7 @@
     <div class="my-3">
       <div class="mb-3">
         <strong>
-          Is holiday
+          {{ __('Is holiday') }}
         </strong>
       </div>
       <div>
@@ -59,7 +59,7 @@
           {{ $calendarEvent->is_holiday }}
           <div>
             <button class="btn text-primary p-0" wire:click="enterMode('editIsHolidayMode')">
-              Edit
+              {{ __('Edit') }}
             </button>
           </div>
         @endif
@@ -70,7 +70,7 @@
     {{-- Danger zone --}}
     <div class="mb-3">
       <strong>
-        Danger zone
+        {{ __('Danger zone') }}
       </strong>
     </div>
 
@@ -81,24 +81,24 @@
           <div>
             <div>
               <strong>
-                Delete this event
+                {{ __('Delete this event') }}
               </strong>
             </div>
             <div>
-              Once you delete, it cannot be undone. Please be sure.
+              {{ __('Once you delete, it cannot be undone. Please be sure.') }}
             </div>
           </div>
           <div>
             @if ($modes['deleteMode'])
               <button class="btn btn-danger" wire:click="deleteEvent">
-                Confirm delete
+                {{ __('Confirm delete') }}
               </button>
               <button class="btn btn-light" wire:click="exitMode('deleteMode')">
-                Cancel
+                {{ __('Cancel') }}
               </button>
             @else
               <button class="btn btn-outline-danger" wire:click="enterMode('deleteMode')">
-                Delete
+                {{ __('Delete') }}
               </button>
             @endif
           </div>

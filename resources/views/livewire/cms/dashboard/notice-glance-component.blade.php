@@ -3,7 +3,7 @@
       bsBgClass="bg-success"
       btnRoute="dashboard-cms-post"
       iconFaClass="fas fa-bell"
-      btnTextPrimary="Notice"
+      btnTextPrimary="{{ __('Notice') }}"
       btnTextSecondary="{{ $noticeCount }}"
       bgColor="#fff5f0"
   >

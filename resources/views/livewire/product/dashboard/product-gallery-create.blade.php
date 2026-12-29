@@ -2,7 +2,7 @@
 
   <div class="p-3">
     <h1 class="h5 font-weight-bold mb-4">
-      Create product gallery
+      {{ __('Create product gallery') }}
     </h1>
 
     <div class="form-group">

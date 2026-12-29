@@ -25,7 +25,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Product category
+      {{ __('Product category') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $productCategory->name }}
     </x-slot>
@@ -37,7 +37,7 @@
       @endif
       <x-toolbar-button-component btnBsClass="btn-danger" btnClickMethod="closeThisComponent">
         <i class="fas fa-times-circle mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -47,11 +47,11 @@
     <div>
       <div class="d-flex justify-content-between border-bottom">
         <div class="px-3 py-3 o-heading">
-            Product Category Name
+            {{ __('Product Category Name') }}
         </div>
         <div class="d-flex flex-column justify-content-center">
           <button class="btn btn-light text-primary font-weight-bold" wire:click="enterMode('updateProductCategoryNameMode')">
-            Edit
+            {{ __('Edit') }}
           </button>
         </div>
       </div>
@@ -78,11 +78,11 @@
   <div class="bg-white my-3 border">
     <div class="d-flex justify-content-between border-bottom">
       <div class="px-3 py-3 o-heading">
-          Product Category Image
+          {{ __('Product Category Image') }}
       </div>
       <div class="d-flex flex-column justify-content-center">
         <button class="btn btn-light text-primary font-weight-bold" wire:click="enterMode('updateProductCategoryImageMode')">
-          Edit
+          {{ __('Edit') }}
         </button>
       </div>
     </div>
@@ -111,7 +111,7 @@
     <div>
       <div class="d-flex justify-content-between border-bottom">
         <div class="px-3 py-3 o-heading">
-          Number of products
+          {{ __('Number of products') }}
         </div>
         <div class="d-flex flex-column justify-content-center px-3">
         </div>
@@ -133,7 +133,7 @@
   <div class="my-3 border bg-white">
     <div>
       <div class="border-bottom px-3 py-3 o-heading">
-        Products
+        {{ __('Products') }}
       </div>
       @if (count($productCategory->products) > 0)
         {{-- Product list --}}
@@ -152,7 +152,7 @@
         </div>
       @else
         <div class="p-3">
-          No products
+          {{ __('No products') }}
         </div>
       @endif
     </div>
@@ -162,24 +162,24 @@
   {{-- Settings --}}
   <div class="bg-white my-3">
     <div class="border-bottom px-3 py-3 o-heading">
-      Settings
+      {{ __('Settings') }}
     </div>
     {{-- Show in website setitng --}}
     <div class="px-3 py-2">
       <div class="font-weight-bold mb-3">
-        Show in website
+        {{ __('Show in website') }}
       </div>
       <div>
         @if ($productCategory->does_sell == 'yes')
           <i class="fas fa-check-circle text-success"></i>
-          Yes
+          {{ __('Yes') }}
         @else
           <i class="fas fa-times-circle text-danger"></i>
-          No
+          {{ __('No') }}
         @endif
         <div>
           <button class="btn text-primary pl-0" wire:click="toggleProductCategorySellability">
-            Toggle
+            {{ __('Toggle') }}
           </button>
         </div>
       </div>

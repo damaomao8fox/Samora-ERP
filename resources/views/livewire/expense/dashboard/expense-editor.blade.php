@@ -33,7 +33,7 @@
       <x-slot name="topToolbar">
         <x-toolbar-component>
           <x-slot name="toolbarInfo">
-            Expense
+            {{ __('Expense') }}
             <i class="fas fa-angle-right mx-2"></i>
             {{ $expense->expense_id }}
           </x-slot>
@@ -43,15 +43,15 @@
             </x-toolbar-button-component>
             <x-toolbar-button-component btnBsClass="btn-primary" btnClickMethod="">
               <i class="fas fa-envelope"></i>
-              Email
+              {{ __('Email') }}
             </x-toolbar-button-component>
             <x-toolbar-button-component btnBsClass="btn-success" btnClickMethod="">
               <i class="fas fa-print"></i>
-              Print
+              {{ __('Print') }}
             </x-toolbar-button-component>
             <x-toolbar-button-component btnBsClass="btn-danger" btnClickMethod="$dispatch('exitExpenseDisplayMode')">
               <i class="fas fa-times"></i>
-              Close
+              {{ __('Close') }}
             </x-toolbar-button-component>
           </x-slot>
         </x-toolbar-component>
@@ -60,13 +60,13 @@
       <x-slot name="transactionMainInfo">
         <x-transaction-main-info-component>
           <x-slot name="transactionIdName">
-            Expense ID
+            {{ __('Expense ID') }}
           </x-slot>
           <x-slot name="transactionIdValue">
             {{ $expense->expense_id }}
           </x-slot>
           <x-slot name="transactionDateName">
-            Expense Date
+            {{ __('Expense Date') }}
           </x-slot>
           <x-slot name="transactionDateValue">
             @if ($modes['backDate'])
@@ -90,7 +90,7 @@
             @endif
           </x-slot>
           <x-slot name="transactionPartyName">
-            Vendor
+            {{ __('Vendor') }}
           </x-slot>
           <x-slot name="transactionPartyValue">
             @if ($modes['vendorSelected'])
@@ -107,29 +107,29 @@
                   @endforeach
                 </select>
                 <button class="btn btn-sm btn-light ml-2" wire:click="linkVendorToExpense">
-                  Yes
+                  {{ __('Yes') }}
                 </button>
               </div>
               @else
-                None
+                {{ __('None') }}
               @endif
             @endif
           </x-slot>
           <x-slot name="transactionPaymentStatusName">
-            Payment Status
+            {{ __('Payment Status') }}
           </x-slot>
           <x-slot name="transactionPaymentStatusValue">
             @if ( $expense->payment_status == 'paid')
               <span class="badge badge-pill badge-success">
-                Paid
+                {{ __('Paid') }}
               </span>
             @elseif ( $expense->payment_status == 'partially_paid')
               <span class="badge badge-pill badge-warning">
-                Partial
+                {{ __('Partial') }}
               </span>
             @elseif ( $expense->payment_status == 'pending')
               <span class="badge badge-pill badge-danger">
-                Pending
+                {{ __('Pending') }}
               </span>
             @else
               <span class="badge badge-pill badge-secondary">
@@ -155,9 +155,9 @@
                   <tr class="">
                     <th class="o-heading">--</th>
                     <th class="o-heading">#</th>
-                    <th class="o-heading">Item</th>
-                    <th class="o-heading">Category</th>
-                    <th class="o-heading">Amount</th>
+                    <th class="o-heading">{{ __('Item') }}</th>
+                    <th class="o-heading">{{ __('Category') }}</th>
+                    <th class="o-heading">{{ __('Amount') }}</th>
                   </tr>
                 </thead>
         
@@ -190,7 +190,7 @@
                   <tr class="font-weight-bold">
                     <td colspan="5" class="text-center py-4">
                       <i class="fas fa-exclamation-circle mr-1"></i>
-                      No items added to the list
+                      {{ __('No items added to the list') }}
                     </td>
                   </tr>
                 @endif

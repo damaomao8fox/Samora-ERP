@@ -6,13 +6,13 @@
   |
   --}}
 
-  <x-toolbar-classic toolbarTitle="Settings">
+  <x-toolbar-classic toolbarTitle="{{ __('Settings') }}">
     @include ('partials.dashboard.spinner-button')
 
     @include ('partials.dashboard.tool-bar-button-pill', [
         'btnClickMethod' => "enterMode('createSeatTableMode')",
         'btnIconFaClass' => 'fas fa-plus-circle',
-        'btnText' => 'Create Table',
+        'btnText' => __('Create Table'),
         'btnCheckMode' => 'createSeatTableMode',
     ])
 
@@ -20,7 +20,7 @@
       @include ('partials.dashboard.tool-bar-button-pill', [
           'btnClickMethod' => "enterMode('displaySeatTableMode')",
           'btnIconFaClass' => 'fas fa-circle',
-          'btnText' => 'Seat table display',
+          'btnText' => __('Seat table display'),
           'btnCheckMode' => 'displaySeatTableMode',
       ])
     @endif

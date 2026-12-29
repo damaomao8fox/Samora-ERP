@@ -3,7 +3,7 @@
   <div>
     <div class="d-flex justify-content-between mb-3">
       <h2 class="h4 o-heading">
-        Latest Notice
+        {{ __('Latest Notice') }}
       </h2>
       <div>
         <i class="fas fa-bell fa-2x"></i>
@@ -45,10 +45,10 @@
                 <i class="fas fa-exclamation-circle fa-2x"></i>
               </div>
               <div class="h6 o-heading text-center">
-                No notice
+                {{ __('No notice') }}
               </div>
               <div class="text-center text-muted">
-                There are currently no notice.
+                {{ __('There are currently no notice.') }}
               </div>
             </div>
           </td>
@@ -60,12 +60,12 @@
   <div class="py-3 border-rm">
     @if (Route::has('website-webpage-/notice'))
       <a href="{{ route('website-webpage-/notice') }}">
-        See all notice
+        {{ __('See all notice') }}
         <i class="fas fa-link ml-2"></i>
       </a>
     @elseif (Route::has('website-webpage-/noticeboard'))
       <a href="{{ route('website-webpage-/noticeboard') }}" class="btn btn-success btn-block badge-pill o-heading text-white h5 py-3">
-        See all notice
+        {{ __('See all notice') }}
         <i class="fas fa-arrow-right ml-2"></i>
       </a>
     @endif

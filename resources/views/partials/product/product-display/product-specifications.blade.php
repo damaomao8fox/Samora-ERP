@@ -1,7 +1,7 @@
 <div class="my-3 bg-white border o-border-radius">
   <div class="d-flex justify-content-between p-3">
     <h2 class="h6 o-heading">
-      Product specification
+      {{ __('Product specification') }}
     </h2>
     <div class="d-flex">
       <x-spinner-component wireTarget="enterMode('updateProductAddProductSpecificationHeadingMode')">
@@ -10,14 +10,14 @@
       </x-spinner-component >
       <x-toolbar-dropdown-component toolbarButtonDropdownId="toolbar-prod-spec" toolbarIcon="fas fa-ellipsis-h">
         <x-toolbar-dropdown-item-component clickMethod="enterMode('updateProductAddProductSpecificationHeadingMode')">
-          Add specification heading
+          {{ __('Add specification heading') }}
         </x-toolbar-dropdown-item-component>
       </x-toolbar-dropdown-button>
       <button class="btn btn-light m-0 border o-linear-gradient text-white o-border-radius-sm"
           style="min-width: 200px;"
           wire:click="enterMode('updateProductAddProductSpecificationMode')">
         <i class="fas fa-plus-circle mr-1"></i>
-        Add specification
+        {{ __('Add specification') }}
       </button>
     </div>
   </div>
@@ -28,7 +28,7 @@
       <div class="alert alert-success alert-dismissible fade show" role="alert">
         <i class="fas fa-check-circle mr-3"></i>
         {{ session('addSpecMessage') }}
-        <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close">
+        <button type="button" class="close text-white" data-dismiss="alert" aria-label="{{ __('Close') }}">
           <span class="text-danger" aria-hidden="true">&times;</span> </button>
       </div>
     </div>
@@ -93,22 +93,22 @@
                   @if ($modes['deleteProductSpecificationMode'])
                     @if ($deletingProductSpecification->product_specification_id == $productSpecification->product_specification_id)
                       <button class="btn btn-danger" wire:click="confirmDeleteProductSpecification({{ $productSpecification }})">
-                        Confirm delete
+                        {{ __('Confirm delete') }}
                       </button>
                       <button class="btn btn-light" wire:click="cancelDeleteProductSpecification">
-                        Cancel
+                        {{ __('Cancel') }}
                       </button>
                     @endif
                   @endif
                   <x-toolbar-dropdown-component toolbarButtonDropdownId="{{ 'toolbar-spec-' . $productSpecification->product_specification_id }}" toolbarIcon="fas fa-ellipsis-h">
                     <x-toolbar-dropdown-item-component clickMethod="updateProductSpecificationKeyword({{ $productSpecification->product_specification_id }})">
-                      Edit keyword
+                      {{ __('Edit keyword') }}
                     </x-toolbar-dropdown-item-component>
                     <x-toolbar-dropdown-item-component clickMethod="updateProductSpecificationValue({{ $productSpecification->product_specification_id }})">
-                      Edit value
+                      {{ __('Edit value') }}
                     </x-toolbar-dropdown-item-component>
                     <x-toolbar-dropdown-item-component clickMethod="deleteProductSpecification({{ $productSpecification->product_specification_id }})">
-                      Delete
+                      {{ __('Delete') }}
                     </x-toolbar-dropdown-item-component>
                   </x-toolbar-dropdown-button>
                 </td>
@@ -126,7 +126,7 @@
         <table class="table table-bordered mb-0">
           <tr class="o-table-header">
             <th class="o-heading" colspan="3" style="width: 200px;">
-              General specifications
+              {{ __('General specifications') }}
             </th>
           </tr>
           @foreach ($product->productSpecifications as $productSpecification)
@@ -171,22 +171,22 @@
                   @if ($modes['deleteProductSpecificationMode'])
                     @if ($deletingProductSpecification->product_specification_id == $productSpecification->product_specification_id)
                       <button class="btn btn-danger" wire:click="confirmDeleteProductSpecification({{ $productSpecification }})">
-                        Confirm delete
+                        {{ __('Confirm delete') }}
                       </button>
                       <button class="btn btn-light" wire:click="cancelDeleteProductSpecification">
-                        Cancel
+                        {{ __('Cancel') }}
                       </button>
                     @endif
                   @endif
                   <x-toolbar-dropdown-component toolbarButtonDropdownId="{{ 'toolbar-spec-' . $productSpecification->product_specification_id }}" toolbarIcon="fas fa-ellipsis-h">
                     <x-toolbar-dropdown-item-component clickMethod="updateProductSpecificationKeyword({{ $productSpecification->product_specification_id }})">
-                      Edit keyword
+                      {{ __('Edit keyword') }}
                     </x-toolbar-dropdown-item-component>
                     <x-toolbar-dropdown-item-component clickMethod="updateProductSpecificationValue({{ $productSpecification->product_specification_id }})">
-                      Edit value
+                      {{ __('Edit value') }}
                     </x-toolbar-dropdown-item-component>
                     <x-toolbar-dropdown-item-component clickMethod="deleteProductSpecification({{ $productSpecification->product_specification_id }})">
-                      Delete
+                      {{ __('Delete') }}
                     </x-toolbar-dropdown-item-component>
                   </x-toolbar-dropdown-button>
                 </td>

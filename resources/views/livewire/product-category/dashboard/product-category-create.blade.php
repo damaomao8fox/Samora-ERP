@@ -1,6 +1,6 @@
 <div>
 
-  <x-create-box-component title="Create product category">
+  <x-create-box-component title="{{ __('Create product category') }}">
     <div class="form-group mb-4">
       <label class="h5">Name *</label>
       <input type="text"
@@ -11,7 +11,7 @@
 
     <div class="form-group">
       <label class="h5">
-        Image
+        {{ __('Image') }}
         <span class="text-muted ml-1">
         (Optional)
         </span>

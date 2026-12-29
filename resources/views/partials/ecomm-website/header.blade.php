@@ -7,7 +7,7 @@
           <div class="d-flex justify-content-between">
             {{-- Left side --}}
             <div>
-              Customer support
+              {{ __('Customer support') }}
               <i class="fas fa-phone mx-1"></i>
               <strong>
                 {{ $company->phone }}
@@ -21,12 +21,12 @@
                   @guest
                     <a href="{{ route('login') }} " class="text-reset text-decoration-none">
                       <i class="fas fa-user mr-1"></i>
-                      Sign in
+                      {{ __('Sign in') }}
                     </a>
                   @else
                     <a href="{{ route('website-user-profile') }}" class="text-reset text-decoration-none mr-4">
                       <i class="fas fa-user mr-1"></i>
-                      Profile
+                      {{ __('Profile') }}
                     </a>
 
                     <a class="text-reset text-decoration-none" href="{{ route('logout') }}"
@@ -34,7 +34,7 @@
                             document.getElementById('logout-form').submit();"
                     >
                       <i class="fas fa-power-off mr-2"></i>
-                      Logout
+                      {{ __('Logout') }}
                     </a>
 
                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
@@ -46,7 +46,7 @@
                   @guest
                     <a href="{{ route('register') }} " class="text-reset text-decoration-none">
                       <i class="fas fa-lock mr-1"></i>
-                      Sign up
+                      {{ __('Sign up') }}
                     </a>
                   @endguest
                 </div>
@@ -106,7 +106,7 @@
               </div>
               <div class="w-100">
                 <div class="input-group mr-sm-2">
-                    <input type="text" class="form-control" id="" placeholder="Search for a product or category">
+                    <input type="text" class="form-control" id="" placeholder="{{ __('Search for a product or category') }}">
                     <div class="input-group-append">
                       <div class="input-group-text bg-transparent" role="button">
                         <i class="fas fa-search px-2 text-white"></i>
@@ -137,7 +137,7 @@
   {{-- Show in smaller screens --}}
   <nav class="navbar navbar-expand-lg navbar-danger bg-danger m-0 p-0 d-md-none" style="">
   
-    <button class="navbar-toggler m-2" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler m-2" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
       <i class="fas fa-bars fa-2x" style="
           color:
               @if ($cmsTheme)
@@ -158,7 +158,7 @@
         <a class="text-reset text-decoration-none" href="{{ route('login') }}">
           <i class="fas fa-user fa-2x mr-3"></i>
           <span class="font-weight-bold">
-          Login
+          {{ __('Login') }}
           </span>
         </a>
       </div>
@@ -175,7 +175,7 @@
             <a class="nav-link text-dark" href="{{ route('login') }}">
               <i class="fas fa-user mr-3"></i>
               <span class="font-weight-bold">
-              Sign in 
+              {{ __('Sign in') }}
               </span>
             </a>
           </li>
@@ -183,7 +183,7 @@
             <a class="nav-link text-dark" href="{{ route('register') }}">
               <i class="fas fa-lock mr-3"></i>
               <span class="font-weight-bold">
-              Sign up
+              {{ __('Sign up') }}
               </span>
             </a>
           </li>
@@ -192,7 +192,7 @@
             <a class="nav-link text-dark" href="{{ route('website-user-profile') }}">
               <i class="fas fa-user mr-3"></i>
               <span class="font-weight-bold">
-              My profile
+              {{ __('My profile') }}
               </span>
             </a>
           </li>
@@ -203,7 +203,7 @@
             >
               <i class="fas fa-power-off mr-2 text-danger font-weight-bold"></i>
               <span class="text-danger font-weight-bold">
-              Logout
+              {{ __('Logout') }}
             </a>
           </li>
         @endguest
@@ -214,7 +214,7 @@
   <div class="container-fluid p-0 d-md-none">
     <div class="p-2" style="background-image: linear-gradient(to bottom right, #eee, #ddd);">
       <div class="input-group mr-sm-2">
-          <input type="text" class="form-control py-4" id="" placeholder="Search for a product or category">
+          <input type="text" class="form-control py-4" id="" placeholder="{{ __('Search for a product or category') }}">
           <div class="input-group-append">
             <div class="input-group-text bg-white" role="button">
               <i class="fas fa-search px-2 text-secondary"></i>

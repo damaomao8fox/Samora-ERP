@@ -6,7 +6,7 @@
           <strong>Samarium ERP</strong>
         </h1>
         <p class="text-muted">
-          The open source ERP
+          {{ __('The open source ERP') }}
         </p>
       </div>
     </div>
@@ -15,14 +15,14 @@
         <div class="p-0">
           <div class="bg-danger text-white p-3">
             <i class="fas fa-exclamation-circle mr-1"></i>
-            Company not set
+            {{ __('Company not set') }}
           </div>
           <p class="text-secondary p-3">
-            Please start by creating your company in dashboard.
+            {{ __('Please start by creating your company in dashboard.') }}
           </p>
           <div class="pb-3 font-weight-bold">
             <a href="./dashboard" class="btn btn-success">
-              Visit dashboard
+              {{ __('Visit dashboard') }}
             </a>
           </div>
         </div>

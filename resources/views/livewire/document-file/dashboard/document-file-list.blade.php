@@ -2,27 +2,27 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total : {{ $totalDocumentFileCount }}
+      {{ __('Total :') }} {{ $totalDocumentFileCount }}
     </x-slot>
 
     <x-slot name="listHeadingRow">
       <th>
-        ID
+        {{ __('ID') }}
       </th>
       <th>
-        Name
+        {{ __('Name') }}
       </th>
       <th>
-        File path
+        {{ __('File path') }}
       </th>
       <th>
-        Description
+        {{ __('Description') }}
       </th>
       <th>
-        Groups
+        {{ __('Groups') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -54,10 +54,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingDocumentFile->document_file_id == $documentFile->document_file_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteDocumentFile">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteDocumentFile">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -65,15 +65,15 @@
               @if ($deletingDocumentFile->document_file_id == $documentFile->document_file_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Document file cannot be deleted
+                  {{ __('Document file cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteDocumentFile">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
             <a href=" {{ route('dashboard-document-file-pdf-display', $documentFile->document_file_id) }}" target="_blank" class="btn btn-light badge-pill">
-              View file
+              {{ __('View file') }}
             </a>
             <x-list-edit-button-component clickMethod="$dispatch('displayDocumentFile', { documentFileId: {{ $documentFile->document_file_id }} })">
             </x-list-edit-button-component>

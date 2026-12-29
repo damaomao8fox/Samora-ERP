@@ -1,7 +1,7 @@
 <div class="my-3 bg-white border o-border-radius">
   <div class="d-flex justify-content-between p-3">
     <h2 class="h6 o-heading">
-      Product options
+      {{ __('Product options') }}
     </h2>
     <div class="d-flex">
       <x-spinner-component wireTarget="enterMode('updateProductAddProductOptionHeadingMode')">
@@ -10,14 +10,14 @@
       </x-spinner-component >
       <x-toolbar-dropdown-component toolbarButtonDropdownId="toolbar-prod-options" toolbarIcon="fas fa-ellipsis-h">
         <x-toolbar-dropdown-item-component clickMethod="enterMode('updateProductAddProductOptionHeadingMode')">
-          Add option heading
+          {{ __('Add option heading') }}
         </x-toolbar-dropdown-item-component>
       </x-toolbar-dropdown-button>
       <button class="btn btn-light m-0 border o-linear-gradient text-white o-border-radius-sm"
           style="min-width: 200px;"
           wire:click="enterMode('updateProductAddProductOptionMode')">
         <i class="fas fa-plus-circle mr-1"></i>
-        Add option
+        {{ __('Add option') }}
       </button>
     </div>
   </div>
@@ -28,7 +28,7 @@
       <div class="alert alert-success alert-dismissible fade show" role="alert">
         <i class="fas fa-check-circle mr-3"></i>
         {{ session('addProductOptionMessage') }}
-        <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close">
+        <button type="button" class="close text-white" data-dismiss="alert" aria-label="{{ __('Close') }}">
           <span class="text-danger" aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -71,10 +71,10 @@
                   @if ($modes['deleteProductOptionMode'])
                     @if ($deletingProductOption->product_option_id == $productOption->product_option_id)
                       <button class="btn btn-danger" wire:click="confirmDeleteProductOption({{ $productOption }})">
-                        Confirm delete
+                        {{ __('Confirm delete') }}
                       </button>
                       <button class="btn btn-light" wire:click="cancelDeleteProductOption">
-                        Cancel
+                        {{ __('Cancel') }}
                       </button>
                     @else
                       <button class="btn btn-light" wire:click="deleteProductOption({{ $productOption }})">
@@ -84,10 +84,10 @@
                   @endif
                   <x-toolbar-dropdown-component toolbarButtonDropdownId="{{ 'toolbar-option-' . $productOption->product_option_id }}" toolbarIcon="fas fa-ellipsis-h">
                     <x-toolbar-dropdown-item-component clickMethod="updateProductOption({{ $productOption->product_option_id }})">
-                      Edit
+                      {{ __('Edit') }}
                     </x-toolbar-dropdown-item-component>
                     <x-toolbar-dropdown-item-component clickMethod="deleteProductOption({{ $productOption->product_option_id }})">
-                      Delete
+                      {{ __('Delete') }}
                     </x-toolbar-dropdown-item-component>
                   </x-toolbar-dropdown-button>
                 </td>

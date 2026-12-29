@@ -1,7 +1,7 @@
 <div class="my-3 bg-white border o-border-radius">
   <div class="d-flex justify-content-between p-3">
     <h2 class="h6 o-heading">
-      Product video
+      {{ __('Product video') }}
     </h2>
     <div>
       @include ('partials.dashboard.spinner-button', ['wireTarget' => "enterMode('updateProductVideoMode')"])
@@ -10,14 +10,14 @@
           style="min-width: 200px;"
           wire:click="enterMode('updateProductVideoMode')">
         <i class="fas fa-plus-circle mr-1"></i>
-        Add video
+        {{ __('Add video') }}
       </button>
     </div>
   </div>
 
   @if ($product->video_link)
     <div class="p-3">
-      Video set
+      {{ __('Video set') }}
     </div>
   @else
     @if ($modes['updateProductVideoMode'])

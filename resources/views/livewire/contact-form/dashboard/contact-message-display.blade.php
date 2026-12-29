@@ -18,7 +18,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Contact message
+      {{ __('Contact message') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $contactMessage->contact_message_id }}
     </x-slot>
@@ -28,7 +28,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitContactMessageDisplay')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -38,7 +38,7 @@
       <tbody>
         <tr class="border-0">
           <th class="border-0 o-heading">
-            Sender Name
+            {{ __('Sender Name') }}
           </th>
           <td class="border-0">
             {{ $contactMessage->sender_name }}
@@ -46,7 +46,7 @@
         </tr>
         <tr>
           <th class="o-heading">
-            Sender Phone
+            {{ __('Sender Phone') }}
           </th>
           <td>
             {{ $contactMessage->sender_phone }}
@@ -54,7 +54,7 @@
         </tr>
         <tr>
           <th class="o-heading">
-            Sender Email
+            {{ __('Sender Email') }}
           </th>
           <td>
             {{ $contactMessage->sender_email }}
@@ -62,7 +62,7 @@
         </tr>
         <tr>
           <th class="o-heading">
-            Message
+            {{ __('Message') }}
           </th>
           <td>
             {{ $contactMessage->message }}
@@ -70,37 +70,37 @@
         </tr>
         <tr wire:key="{{ rand() }}">
           <th class="o-heading">
-            Status
+            {{ __('Status') }}
           </th>
           <td>
             <div>
               @if ($modes['updateStatus'])
                 <select class="custom-control w-75" wire:model="contact_message_status">
-                  <option value="new">New</option>
-                  <option value="progress">Progress</option>
-                  <option value="done">Done</option>
+                  <option value="new">{{ __('New') }}</option>
+                  <option value="progress">{{ __('Progress') }}</option>
+                  <option value="done">{{ __('Done') }}</option>
                 </select>
                 <div class="my-3">
                   <button class="btn btn-sm btn-success ml-2" wire:click="changeStatus">
-                    Save
+                    {{ __('Save') }}
                   </button>
                   <button class="btn btn-sm btn-danger ml-2" wire:click="exitMode('updateStatus')">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 </div>
               @else
                 <div role="button" wire:click="enterMode('updateStatus')">
                   @if ($contactMessage->status == 'new')
                     <span class="badge badge-danger badge-pill">
-                      New
+                      {{ __('New') }}
                     </span>
                   @elseif ($contactMessage->status == 'progress')
                     <span class="badge badge-warning badge-pill">
-                      Progress
+                      {{ __('Progress') }}
                     </span>
                   @elseif ($contactMessage->status == 'done')
                     <span class="badge badge-success badge-pill">
-                      Done
+                      {{ __('Done') }}
                     </span>
                   @else
                     {{ $contactMessage->status }}
@@ -118,10 +118,10 @@
   {{-- Delete contact message --}}
   <div class="bg-white border p-3-rm mb-2">
     <div class="o-heading">
-      Delete this contact message
+      {{ __('Delete this contact message') }}
     </div>
     <div>
-      Once you delete, it cannot be undone. Please be sure.
+      {{ __('Once you delete, it cannot be undone. Please be sure.') }}
     </div>
   </div>
   @endif

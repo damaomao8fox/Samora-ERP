@@ -40,7 +40,7 @@ class NavMenuComponent extends Component
 
     public function cmsNavMenuAdded(): void
     {
-        session()->flash('message', 'Nav menu created');
+        session()->flash('message', __('Nav menu created'));
         $this->exitMode('create');
     }
 

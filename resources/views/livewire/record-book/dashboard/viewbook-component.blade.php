@@ -6,20 +6,20 @@
       <button class="btn btn-success dropdown-toggle"
           type="button" id="bookDropdown"
           data-toggle="dropdown" aria-expanded="false">
-        Book
+        {{ __('Book') }}
       </button>
       <div class="dropdown-menu" aria-labelledby="bookDropdown">
         <button class="dropdown-item" wire:click="enterDaybookMode">
-          Daybook
+          {{ __('Daybook') }}
         </button>
         <button class="dropdown-item" wire:click="enterWeekbookMode">
-          Weekbook
+          {{ __('Weekbook') }}
         </button>
         <button class="dropdown-item" wire:click="enterMonthbookMode">
-          Monthbook
+          {{ __('Monthbook') }}
         </button>
         <button class="dropdown-item" wire:click="enterYearbookMode">
-          Yearbook
+          {{ __('Yearbook') }}
         </button>
       </div>
     </div>
@@ -47,7 +47,7 @@
           @endif
           >
         <i class="fas fa-arrow-left mr-3"></i>
-        Previous
+        {{ __('Previous') }}
       </button>
       <button class="btn btn-success"
           @if ($modes['daybook'])
@@ -62,7 +62,7 @@
           @endif
           >
         <i class="fas fa-arrow-right mr-3"></i>
-        Next
+        {{ __('Next') }}
       </button>
     </div>
 
@@ -71,7 +71,7 @@
       @if ($modes['daybook'])
         <div style="color: orange">
           <h2>
-            Date
+            {{ __('Date') }}
           </h2>
         </div>
         {{ $startDate->toDateString() }}
@@ -80,7 +80,7 @@
         <div class="mb-2">
           <div style="color: orange">
             <h2>
-              Start Date
+              {{ __('Start Date') }}
             </h2>
           </div>
           {{ $startDate->toDateString() }} {{ $startDate->format('l') }}
@@ -88,7 +88,7 @@
         <div>
           <div style="color: orange">
             <h2>
-              End Date
+              {{ __('End Date') }}
             </h2>
           </div>
           {{ $endDate->toDateString() }} {{ $endDate->format('l') }}
@@ -110,11 +110,11 @@
             </th>
             @if ($modes['weekbook'] || $modes['monthbook'])
               <th>
-                Day
+                {{ __('Day') }}
               </th>
             @endif
             <th>
-              Amount
+              {{ __('Amount') }}
             </th>
           <tr>
         </thead>
@@ -152,7 +152,7 @@
         <tfoot>
           <tr>
             <th class="font-weight-bold" @if ($modes['weekbook'] || $modes['monthbook']) colspan="2" @endif>
-              TOTAL
+              {{ __('TOTAL') }}
             </th>
             <td class="font-weight-bold">
               @php echo number_format($totalAmount); @endphp

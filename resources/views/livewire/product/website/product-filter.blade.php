@@ -16,7 +16,7 @@
   <div class="o-darker">
   <div class="container py-5">
     <div class="text-white h2 o-heading text-center mb-4">
-      Find you dream <u id="someElement"></u> property
+      {{ __('Find you dream') }} <u id="someElement"></u> {{ __('property') }}
     </div>
     <div class="bg-light py-5">
     <form action="{{ route('website-product-search') }}" method="GET">
@@ -24,7 +24,7 @@
           <div class="col-md-4">
             <div class="form-group">
               <div class="mb-2">
-                Property type
+                {{ __('Property type') }}
               </div>
               <div>
                 <select class="form-control" name="product_category_id">
@@ -39,7 +39,7 @@
           <div class="col-md-4">
             <div class="form-group">
               <div class="mb-2">
-                City
+                {{ __('City') }}
               </div>
               <div>
                 <select class="form-control" name="city_product_specification_value">
@@ -56,7 +56,7 @@
           <div class="col-md-4">
             <div class="form-group">
               <div class="mb-2">
-                Sell type
+                {{ __('Sell type') }}
               </div>
               <div>
                 <select class="form-control" name="buy_type_product_specification_value">
@@ -75,13 +75,13 @@
           <div class="col-md-4">
             <div class="form-group">
               <div class="mb-2">
-                Featured product
+                {{ __('Featured product') }}
               </div>
               <div>
                 <select class="form-control" name="featured_product">
                   <option value="---">---</option>
-                  <option value="yes">Yes</option>
-                  <option value="no">No</option>
+                  <option value="yes">{{ __('Yes') }}</option>
+                  <option value="no">{{ __('No') }}</option>
                 </select>
               </div>
             </div>
@@ -89,10 +89,10 @@
         </div>
         <div class="d-flex justify-content-center mt-4">
           <button class="btn btn-lg btn-success mr-4" type="submit">
-            Search
+            {{ __('Search') }}
           </button>
           <button class="btn btn-lg btn-dark">
-            Clear
+            {{ __('Clear') }}
           </button>
         </div>
       </form>

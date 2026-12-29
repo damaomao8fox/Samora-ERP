@@ -2,7 +2,7 @@
 
   <div class="card-body p-3">
     <h1 class="h5 font-weight-bold mb-4">
-      Create institution program
+      {{ __('Create institution program') }}
     </h1>
 
     <div class="form-group">

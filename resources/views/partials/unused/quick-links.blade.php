@@ -17,7 +17,7 @@ Check if this file can be safely deleted.
           <i class="fas fa-shopping-cart fa-2x"></i>
         </div>
         <div class="h5">
-          Purchase
+          {{ __('Purchase') }}
         </div>
       </div>
     </div>
@@ -27,7 +27,7 @@ Check if this file can be safely deleted.
           <i class="fas fa-tools fa-2x"></i>
         </div>
         <div class="h5">
-          Expense
+          {{ __('Expense') }}
         </div>
       </div>
     </div>
@@ -37,7 +37,7 @@ Check if this file can be safely deleted.
           <i class="fas fa-users fa-2x"></i>
         </div>
         <div class="h5">
-          Vendor
+          {{ __('Vendor') }}
         </div>
       </div>
     </div>
@@ -47,7 +47,7 @@ Check if this file can be safely deleted.
           <i class="fas fa-chart-line fa-2x"></i>
         </div>
         <div class="h5">
-          Report
+          {{ __('Report') }}
         </div>
       </div>
     </div>
@@ -57,7 +57,7 @@ Check if this file can be safely deleted.
           <i class="fas fa-dolly fa-2x"></i>
         </div>
         <div class="h5">
-          Inventory
+          {{ __('Inventory') }}
         </div>
       </div>
     </div>

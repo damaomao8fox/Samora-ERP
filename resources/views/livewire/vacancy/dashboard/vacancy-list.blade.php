@@ -2,21 +2,21 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total : {{ $totalVacancyCount }}
+      {{ __('Total :') }} {{ $totalVacancyCount }}
     </x-slot>
 
     <x-slot name="listHeadingRow">
       <th>
-        ID
+        {{ __('ID') }}
       </th>
       <th>
-        Date
+        {{ __('Date') }}
       </th>
       <th>
-        Vacancy
+        {{ __('Vacancy') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -38,10 +38,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingVacancy->vacancy_id == $vacancy->vacancy_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteVacancy">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteVacancy">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -49,10 +49,10 @@
               @if ($deletingVacancy->vacancy_id == $vacancy->vacancy_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Vacancy cannot be deleted
+                  {{ __('Vacancy cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteVacancy">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

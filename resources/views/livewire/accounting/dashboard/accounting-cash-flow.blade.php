@@ -3,10 +3,10 @@
   {{-- Top info / Banner --}}
   <div class="border-bottom mb-4">
     <h1 class="h4 text-primary mb-3">
-      Cash flow statement
+      {{ __('Cash flow statement') }}
     </h1>
     <p>
-      For the Year Ending: 
+      {{ __('For the Year Ending:') }}
       0000-00
     </p>
   </div>
@@ -16,7 +16,7 @@
     <div class="row border-bottom">
       <div class="col-md-6">
         <h2 class="h5 bg-primary-rm text-primary">
-          Cash at the beginning of year
+          {{ __('Cash at the beginning of year') }}
         </h2>
       </div>
       <div class="col-md-6">
@@ -31,7 +31,7 @@
     <div class="row">
       <div class="col-md-6">
         <h2 class="h5 p-2 bg-primary-rm text-primary">
-          Cash flow from operations
+          {{ __('Cash flow from operations') }}
         </h2>
       </div>
       <div class="col-md-6">
@@ -41,39 +41,39 @@
     </div>
 
     <h3 class="h6 text-primary">
-      Additions to cash
+      {{ __('Additions to cash') }}
     </h3>
 
     <h3 class="h6 text-primary">
-      Subtractions from cash
+      {{ __('Subtractions from cash') }}
     </h3>
   </div>
 
   {{-- Investing --}}
   <div class="mb-3 border-bottom">
     <h2 class="h5 p-2 bg-primary-rm text-primary">
-      Cash flow from investing
+      {{ __('Cash flow from investing') }}
     </h2>
   </div>
 
   {{-- Financing --}}
   <div class="mb-3 border-bottom">
     <h2 class="h5 p-2 bg-primary-rm text-primary">
-      Cash flow from financing
+      {{ __('Cash flow from financing') }}
     </h2>
   </div>
 
   {{-- Net increase in cash --}}
   <div class="mb-3">
     <h2 class="h4 text-primary">
-      Net increase in cash
+      {{ __('Net increase in cash') }}
     </h2>
   </div>
 
   {{-- Cash at End Of Year --}}
   <div class="mb-3">
     <h2 class="h5 text-muted">
-      Cash at End Of Year
+      {{ __('Cash at End Of Year') }}
     </h2>
   </div>
 

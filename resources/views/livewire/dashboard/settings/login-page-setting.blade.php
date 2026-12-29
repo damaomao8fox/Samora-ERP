@@ -1,7 +1,7 @@
 <div>
 
   <h2>
-    Login page
+    {{ __('Login page') }}
   </h2>
   <select>
     @foreach ($availableFiles as $af)

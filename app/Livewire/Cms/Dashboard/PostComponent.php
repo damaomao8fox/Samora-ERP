@@ -56,7 +56,7 @@ class PostComponent extends Component
     public function createPostCategoryCompleted(): void
     {
         $this->exitMode('createPostCategoryMode');
-        session()->flash('message', 'Post category created');
+        session()->flash('message', __('Post category created'));
     }
 
     public function exitWebpageDisplayMode(): void

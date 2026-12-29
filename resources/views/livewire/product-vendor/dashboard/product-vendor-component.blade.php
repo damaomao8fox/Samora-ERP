@@ -1,6 +1,6 @@
 <div>
   
-  <x-base-component moduleName="Product vendor">
+  <x-base-component moduleName="{{ __('Product vendor') }}">
 
     {{--
     |
@@ -15,7 +15,7 @@
         @include ('partials.dashboard.tool-bar-button-pill', [
             'btnClickMethod' => "enterMode('create')",
             'btnIconFaClass' => 'fas fa-plus-circle',
-            'btnText' => 'New',
+            'btnText' => __('New'),
             'btnCheckMode' => 'create',
         ])
       @endif
@@ -23,7 +23,7 @@
       @if ($modes['list'] || !array_search(true, $modes))
         <x-toolbar-dropdown-component toolbarButtonDropdownId="productVendorToolbarDropdown">
           <x-toolbar-dropdown-item-component clickMethod="enterMode('search')">
-            Search
+            {{ __('Search') }}
           </x-toolbar-dropdown-item-component>
         </x-toolbar-dropdown-button>
       @endif

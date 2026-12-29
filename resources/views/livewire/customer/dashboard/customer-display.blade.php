@@ -18,7 +18,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Customer
+      {{ __('Customer') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $customer->name }}
     </x-slot>
@@ -28,7 +28,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitCustomerDisplayMode')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -44,7 +44,7 @@
       <table class="table mb-0">
         <tbody>
           <tr>
-            <th class="o-heading">Name</th>
+            <th class="o-heading">{{ __('Name') }}</th>
             <td>
               @if ($modes['updateNameMode'])
                 @livewire ('customer.dashboard.customer-edit-name', ['customer' => $customer,])
@@ -55,13 +55,13 @@
             <td class="text-right">
               @if (! $modes['updateNameMode'])
                 <span class="mx-3" wire:click="enterMode('updateNameMode')" role="button">
-                  Edit
+                  {{ __('Edit') }}
                 </span>
               @endif
             </td>
           </tr>
           <tr>
-            <th class="o-heading">Email</th>
+            <th class="o-heading">{{ __('Email') }}</th>
             <td>
               @if ($modes['updateEmailMode'])
                 @livewire ('customer.dashboard.customer-edit-email', ['customer' => $customer,])
@@ -71,7 +71,7 @@
                 @else
                   <i class="fas fa-exclamation-circle text-secondary mr-1"></i>
                   <span class="text-secondary">
-                    Email unknown
+                    {{ __('Email unknown') }}
                   </span>
                 @endif
               @endif
@@ -79,13 +79,13 @@
             <td class="text-right">
               @if (! $modes['updateEmailMode'])
                 <span class="mx-3" wire:click="enterMode('updateEmailMode')" role="button">
-                  Edit
+                  {{ __('Edit') }}
                 </span>
               @endif
             </td>
           </tr>
           <tr>
-            <th class="o-heading">Phone</th>
+            <th class="o-heading">{{ __('Phone') }}</th>
             <td>
               @if ($modes['updatePhoneMode'])
                 @livewire ('customer.dashboard.customer-edit-phone', ['customer' => $customer,])
@@ -95,7 +95,7 @@
                 @else
                   <i class="fas fa-exclamation-circle text-secondary mr-1"></i>
                   <span class="text-secondary">
-                    Phone unknown
+                    {{ __('Phone unknown') }}
                   </span>
                 @endif
               @endif
@@ -103,13 +103,13 @@
             <td class="text-right">
               @if (! $modes['updatePhoneMode'])
                 <span class="mx-3" wire:click="enterMode('updatePhoneMode')" role="button">
-                  Edit
+                  {{ __('Edit') }}
                 </span>
               @endif
             </td>
           </tr>
           <tr>
-            <th class="o-heading">PAN Num</th>
+            <th class="o-heading">{{ __('PAN Num') }}</th>
             <td>
               @if ($modes['updatePanMode'])
                 @livewire ('customer.dashboard.customer-edit-pan', ['customer' => $customer,])
@@ -119,7 +119,7 @@
                 @else
                   <i class="fas fa-exclamation-circle text-secondary mr-1"></i>
                   <span class="text-secondary">
-                  PAN number unknown
+                  {{ __('PAN number unknown') }}
                   </span>
                 @endif
               @endif
@@ -127,13 +127,13 @@
             <td class="text-right">
               @if (! $modes['updatePanMode'])
                 <span class="mx-3" wire:click="enterMode('updatePanMode')" role="button">
-                  Edit
+                  {{ __('Edit') }}
                 </span>
               @endif
             </td>
           </tr>
           <tr>
-            <th class="o-heading">Balance</th>
+            <th class="o-heading">{{ __('Balance') }}</th>
             <td>
               {{ config('app.transaction_currency_symbol') }}
               @php echo number_format( $customer->getBalance() ); @endphp
@@ -155,7 +155,7 @@
   <div class="mb-2 bg-white border p-2">
     <div class="d-flex justify-content-between">
       <h2 class="h6 o-heading">
-        Sales
+        {{ __('Sales') }}
       </h2>
       <div>
         @include ('partials.dashboard.spinner-button')
@@ -166,7 +166,7 @@
             wire:click="enterMode('salesHistory')"
             style="min-width: 200px;">
           <i class="fas fa-book mr-1"></i>
-          Sales history
+          {{ __('Sales history') }}
         </button>
       </div>
     </div>
@@ -193,7 +193,7 @@
   <div class="mb-2 bg-white border p-2">
     <div class="d-flex justify-content-between">
       <h2 class="h6 font-weight-bold" style="font-weight: 900; font-family: arial; color: #123;">
-        Settlement
+        {{ __('Settlement') }}
       </h2>
       <div>
         @include ('partials.dashboard.spinner-button')
@@ -204,7 +204,7 @@
             style="min-width: 200px;"
             wire:click="enterMode('customerPaymentCreate')">
           <i class="fas fa-plus-circle mr-1"></i>
-          Add settlement
+          {{ __('Add settlement') }}
         </button>
       </div>
     </div>
@@ -225,7 +225,7 @@
   <div class="bg-white border p-2">
     <div class="d-flex justify-content-between">
       <h2 class="h6 font-weight-bold" style="font-weight: 900; font-family: arial; color: #123;">
-        Notes
+        {{ __('Notes') }}
       </h2>
       <div>
         @include ('partials.dashboard.spinner-button')
@@ -236,7 +236,7 @@
             style="min-width: 200px;"
             wire:click="enterMode('customerCommentCreateMode')">
           <i class="fas fa-plus-circle"></i>
-          Add a note
+          {{ __('Add a note') }}
         </button>
       </div>
     </div>
@@ -264,7 +264,7 @@
           @endforeach
         @else
           <div class="my-3">
-            No notes
+            {{ __('No notes') }}
           </div>
         @endif
       @endif

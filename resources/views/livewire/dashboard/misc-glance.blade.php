@@ -4,7 +4,7 @@
     <div class="pt-3 pl-3">
       <h2 class="h6 font-weight-bold">
         <i class="fas fa-book mr-1"></i>
-        Misc
+        {{ __('Misc') }}
       </h2>
     </div>
     <div>
@@ -19,7 +19,7 @@
           'bsBgClass' => 'bg-dark',
           'btnRoute' => 'dashboard-cms-post',
           'iconFaClass' => 'fas fa-sms',
-          'btnTextPrimary' => 'Messages',
+          'btnTextPrimary' => __('Messages'),
           'btnTextSecondary' => 10,
       ])
     </div>
@@ -29,7 +29,7 @@
           'bsBgClass' => 'bg-dark',
           'btnRoute' => 'dashboard-cms-webpage',
           'iconFaClass' => 'fas fa-bell',
-          'btnTextPrimary' => 'Orders',
+          'btnTextPrimary' => __('Orders'),
           'btnTextSecondary' => 20,
       ])
     </div>
@@ -39,7 +39,7 @@
           'bsBgClass' => 'bg-dark',
           'btnRoute' => 'dashboard-cms-gallery',
           'iconFaClass' => 'fas fa-chart-line',
-          'btnTextPrimary' => 'Report',
+          'btnTextPrimary' => __('Report'),
           'btnTextSecondary' => '',
       ])
     </div>

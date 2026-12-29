@@ -33,7 +33,7 @@ class CalendarGroupComponent extends Component
 
     public function calendarGroupCreateCompleted(): void
     {
-        session()->flash('message', 'Calendar group created.');
+        session()->flash('message', __('Calendar group created.'));
         $this->exitMode('createCalendarGroupMode');
     }
 

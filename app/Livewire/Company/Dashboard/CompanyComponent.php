@@ -152,7 +152,7 @@ class CompanyComponent extends Component
 
         $this->clearModes();
 
-        session()->flash('message', 'Updated');
+        session()->flash('message', __('Updated'));
         $this->render();
     }
 
@@ -192,7 +192,7 @@ class CompanyComponent extends Component
 
     public function briefDescriptionCreateCompleted(): void
     {
-        session()->flash('message', 'Brief desription added.');
+        session()->flash('message', __('Brief desription added.'));
         $this->exitMode('briefDescriptionCreateMode');
     }
 
@@ -203,7 +203,7 @@ class CompanyComponent extends Component
 
     public function briefDescriptionEditCompleted(): void
     {
-        session()->flash('message', 'Brief desription updated.');
+        session()->flash('message', __('Brief desription updated.'));
         $this->exitMode('briefDescriptionUpdateMode');
     }
 
@@ -214,7 +214,7 @@ class CompanyComponent extends Component
 
     public function googleMapShareLinkCreateCompleted(): void
     {
-        session()->flash('message', 'Google map share link added.');
+        session()->flash('message', __('Google map share link added.'));
         $this->exitMode('googleMapShareLinkCreateMode');
     }
 
@@ -225,7 +225,7 @@ class CompanyComponent extends Component
 
     public function googleMapShareLinkEditCompleted(): void
     {
-        session()->flash('message', 'Google map share link updated.');
+        session()->flash('message', __('Google map share link updated.'));
         $this->exitMode('googleMapShareLinkUpdateMode');
     }
 
@@ -253,7 +253,7 @@ class CompanyComponent extends Component
 
         $this->clearModes();
 
-        session()->flash('message', 'Updated');
+        session()->flash('message', __('Updated'));
         $this->render();
     }
 }

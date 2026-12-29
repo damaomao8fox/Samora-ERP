@@ -2,15 +2,15 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total customers: {{ $totalCustomerCount }}
+      {{ __('Total customers:') }} {{ $totalCustomerCount }}
     </x-slot>
 
     <x-slot name="listHeadingRow">
-      <th class="">ID</th>
-      <th class="">Name</th>
-      <th class="">Phone</th>
-      <th class="">Balance</th>
-      <th class="">Action</th>
+      <th class="">{{ __('ID') }}</th>
+      <th class="">{{ __('Name') }}</th>
+      <th class="">{{ __('Phone') }}</th>
+      <th class="">{{ __('Balance') }}</th>
+      <th class="">{{ __('Action') }}</th>
     </x-slot>
 
     <x-slot name="listBody">
@@ -48,10 +48,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingCustomer->customer_id == $customer->customer_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteCustomer">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteCustomer">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -59,10 +59,10 @@
               @if ($deletingCustomer->customer_id == $customer->customer_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Customer cannot be deleted
+                  {{ __('Customer cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteCustomer">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

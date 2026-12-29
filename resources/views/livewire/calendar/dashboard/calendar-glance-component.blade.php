@@ -16,22 +16,22 @@
           <div class="d-none d-md-block ml-3">
             <input type="date" wire:model="calendarDate">
             <button class="btn btn-light" wire:click="setCalendarDate">
-              Go
+              {{ __('Go') }}
             </button>
           </div>
 
           <span class=" mr-3 px-2 font-weight-bold rounded-lg ml-5 pt-2" style="min-width: 300px;">
             @if (\Carbon\Carbon::today() == \Carbon\Carbon::create($calendarDate))
               <span>
-                TODAY
+                {{ __('TODAY') }}
               </span>
             @elseif (\Carbon\Carbon::yesterday() == \Carbon\Carbon::create($calendarDate))
               <span>
-                YESTERDAY
+                {{ __('YESTERDAY') }}
               </span>
             @elseif (\Carbon\Carbon::tomorrow() == \Carbon\Carbon::create($calendarDate))
               <span>
-                TOMORROW
+                {{ __('TOMORROW') }}
               </span>
             @else
               <span>
@@ -54,7 +54,7 @@
       <div class="col-md-6 p-0">
         {{-- Show calendar events for the selected date --}}
         <h2 class="h5 font-weight-bold mb-3">
-          Events
+          {{ __('Events') }}
         </h2>
         @if (count($today['events']) > 0)
           @foreach ($today['events'] as $event)
@@ -67,7 +67,7 @@
               @endforeach
               @if ($event->is_holiday == 'yes')
                 <span class="badge badge-danger badge-pill mr-3 px-3">
-                  Holiday
+                  {{ __('Holiday') }}
                 </span>
               @endif
               <span class="h6 font-weight-bold">
@@ -77,7 +77,7 @@
           @endforeach
         @else
           <div class="my-2">
-            No events
+            {{ __('No events') }}
           </div>
         @endif
       </div>

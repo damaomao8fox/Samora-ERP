@@ -1,6 +1,6 @@
 <div>
   
-  <x-base-component moduleName="Nav menu">
+  <x-base-component moduleName="{{ __('Nav menu') }}">
 
     {{--
     |
@@ -15,7 +15,7 @@
         @include ('partials.dashboard.tool-bar-button-pill', [
             'btnClickMethod' => "enterMode('create')",
             'btnIconFaClass' => 'fas fa-plus-circle',
-            'btnText' => 'Create',
+            'btnText' => __('Create'),
             'btnCheckMode' => 'create',
         ])
     </x-slot>

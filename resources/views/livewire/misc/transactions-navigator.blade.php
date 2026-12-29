@@ -6,15 +6,15 @@
         <h2 class="h6 font-weight-bold mb-3">
           @if (\Carbon\Carbon::today() == \Carbon\Carbon::create($daybookDate))
             <span class="badge badge-success mr-2">
-              TODAY
+              {{ __('TODAY') }}
             </span>
           @elseif (\Carbon\Carbon::yesterday() == \Carbon\Carbon::create($daybookDate))
             <span class="badge badge-warning mr-2">
-              YESTERDAY
+              {{ __('YESTERDAY') }}
             </span>
           @elseif (\Carbon\Carbon::tomorrow() == \Carbon\Carbon::create($daybookDate))
             <span class="badge badge-danger mr-2">
-              TOMORROW
+              {{ __('TOMORROW') }}
             </span>
           @endif
           <span>
@@ -37,7 +37,7 @@
           <div class="d-none d-md-block ml-5">
             <input type="date" wire:model="daybookDate" class="ml-5">
             <button class="btn btn-light" wire:click="setTransactionsDate">
-              Go
+              {{ __('Go') }}
             </button>
           </div>
           @include ('partials.dashboard.spinner-button')
