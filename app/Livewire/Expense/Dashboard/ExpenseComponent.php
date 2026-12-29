@@ -45,14 +45,14 @@ class ExpenseComponent extends Component
 
     public function expenseCreated(): void
     {
-        session()->flash('message', 'Expense added');
+        session()->flash('message', __('Expense added'));
 
         $this->exitMode('create');
     }
 
     public function expenseCategoryCreated(): void
     {
-        session()->flash('message', 'Expense category added');
+        session()->flash('message', __('Expense category added'));
 
         $this->exitMode('createCategory');
     }

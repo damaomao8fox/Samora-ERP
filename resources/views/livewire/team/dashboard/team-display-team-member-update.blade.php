@@ -14,7 +14,7 @@
                 <div class="d-flex justify-content-between p-2 m-0">
                   <div class="px-3 flex-grow-1">
                     <div class="mb-4 h6">
-                      Name
+                      {{ __('Name') }}
                     </div>
                     <div class="h5">
                       <span class="font-weight-bold h5">
@@ -26,7 +26,7 @@
                     <div class="h3">
                       <button class="btn mx-3" wire:click="enterMode('editNameMode')">
                         <span class="text-white">
-                          Edit
+                          {{ __('Edit') }}
                         </span>
                       </button>
                     </div>
@@ -46,7 +46,7 @@
                   <div class="px-3 flex-grow-1">
               
                     <div class="mb-4 h6">
-                      Phone
+                      {{ __('Phone') }}
                     </div>
                     <div class="h5">
                       <span class="font-weight-bold h5">
@@ -58,7 +58,7 @@
                     <div class="h3">
                       <button class="btn mx-3" wire:click="enterMode('editPhoneMode')">
                         <span class="text-muted">
-                          Edit
+                          {{ __('Edit') }}
                         </span>
                       </button>
                     </div>
@@ -78,7 +78,7 @@
                   <div class="px-3 flex-grow-1">
               
                     <div class="mb-4 h6">
-                      Email
+                      {{ __('Email') }}
                     </div>
                     <div class="h6">
                       <span class="font-weight-bold h5">
@@ -90,7 +90,7 @@
                     <div class="h3">
                       <button class="btn mx-3" wire:click="enterMode('editEmailMode')">
                         <span class="text-muted">
-                          Edit
+                          {{ __('Edit') }}
                         </span>
                       </button>
                     </div>
@@ -114,7 +114,7 @@
               <div class="px-3 flex-grow-1">
           
                 <div class="mb-4 h6">
-                  Picture
+                  {{ __('Picture') }}
                 </div>
                 <div class="h6">
                   @if ($teamMember->image_path)
@@ -129,7 +129,7 @@
                 <div class="h3">
                   <button class="btn mx-3" wire:click="enterMode('editPictureMode')">
                     <span class="text-muted">
-                      Edit
+                      {{ __('Edit') }}
                     </span>
                   </button>
                 </div>
@@ -150,7 +150,7 @@
   <div class="my-5">
     <div class="border-top">
       <h2 class="h3 font-weight-bold mt-2 p-3">
-        Appointment
+        {{ __('Appointment') }}
       </h2>
     </div>
     <div class="row">

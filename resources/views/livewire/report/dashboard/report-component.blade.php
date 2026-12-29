@@ -1,7 +1,7 @@
 <div class="p-md-none">
 
   {{-- Top toolbar --}}
-  <x-toolbar-classic toolbarTitle="Reports">
+  <x-toolbar-classic toolbarTitle="{{ __('Reports') }}">
     @include ('partials.dashboard.spinner-button')
   </x-toolbar-classic>
 

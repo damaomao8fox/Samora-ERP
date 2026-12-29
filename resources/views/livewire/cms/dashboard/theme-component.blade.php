@@ -1,6 +1,6 @@
 <div>
   
-  <x-base-component moduleName="Appearance">
+  <x-base-component moduleName="{{ __('Appearance') }}">
 
     {{--
     |
@@ -17,7 +17,7 @@
       @if ($cmsTheme)
       @else
         <div class="form-group">
-          <label>Theme name</label>
+          <label>{{ __('Theme name') }}</label>
           <div class="col-md-4">
             <input type="text"
                 class="form-control"
@@ -32,13 +32,13 @@
       <div>
         <div class="bg-white border p-2">
           <h2 class="h6 my-2 o-heading">
-            Header
+            {{ __('Header') }}
           </h2>
 
           {{-- Top header bg color --}}
           <div class="form-row mb-3">
             <div class="col-md-4">
-              <label class="font-weight-bold">Top header background color</label>
+              <label class="font-weight-bold">{{ __('Top header background color') }}</label>
             </div>
             <div class="col-md-8">
               <input type="text"
@@ -53,7 +53,7 @@
           {{-- Top header text color --}}
           <div class="form-row mb-3">
             <div class="col-md-4">
-              <label class="font-weight-bold">Top header text color</label>
+              <label class="font-weight-bold">{{ __('Top header text color') }}</label>
             </div>
             <div class="col-md-8">
               <input type="text"
@@ -68,12 +68,12 @@
 
         <div class="bg-white border p-2">
           <h2 class="h6 my-2 o-heading">
-            Navigation menu
+            {{ __('Navigation menu') }}
           </h2>
           {{-- Nav menu bg color --}}
           <div class="form-row mb-3">
             <div class="col-md-4">
-              <label class="font-weight-bold">Nav menu background color</label>
+              <label class="font-weight-bold">{{ __('Nav menu background color') }}</label>
             </div>
             <div class="col-md-8">
               <input type="text"
@@ -88,7 +88,7 @@
           {{-- Nav menu text color --}}
           <div class="form-row mb-3">
             <div class="col-md-4">
-              <label class="font-weight-bold">Nav menu text color</label>
+              <label class="font-weight-bold">{{ __('Nav menu text color') }}</label>
             </div>
             <div class="col-md-8">
               <input type="text"
@@ -103,12 +103,12 @@
 
         <div class="bg-white border p-2">
           <h2 class="h6 my-2 o-heading">
-            Ascent
+            {{ __('Ascent') }}
           </h2>
           {{-- Ascent bg color --}}
           <div class="form-row mb-3">
             <div class="col-md-4">
-              <label class="font-weight-bold">Ascent background color</label>
+              <label class="font-weight-bold">{{ __('Ascent background color') }}</label>
             </div>
             <div class="col-md-8">
               <input type="text"
@@ -123,7 +123,7 @@
           {{-- Ascent text color --}}
           <div class="form-row mb-3">
             <div class="col-md-4">
-              <label class="font-weight-bold">Ascent text color</label>
+              <label class="font-weight-bold">{{ __('Ascent text color') }}</label>
             </div>
             <div class="col-md-8">
               <input type="text"
@@ -138,13 +138,13 @@
 
         <div class="bg-white border p-2">
           <h2 class="h6 my-2 o-heading">
-            Footer
+            {{ __('Footer') }}
           </h2>
 
           {{-- Footer background color --}}
           <div class="form-row mb-3">
             <div class="col-md-4">
-              <label class="font-weight-bold">Footer background color</label>
+              <label class="font-weight-bold">{{ __('Footer background color') }}</label>
             </div>
             <div class="col-md-8">
               <input type="text"
@@ -159,7 +159,7 @@
           {{-- Footer text color --}}
           <div class="form-row mb-3">
             <div class="col-md-4">
-              <label class="font-weight-bold">Footer text color</label>
+              <label class="font-weight-bold">{{ __('Footer text color') }}</label>
             </div>
             <div class="col-md-8">
               <input type="text"
@@ -174,12 +174,12 @@
 
         <div class="bg-white border p-2">
           <h2 class="h6 my-2 o-heading">
-            Heading
+            {{ __('Heading') }}
           </h2>
           {{-- Heading color --}}
           <div class="form-row">
             <div class="col-md-4">
-              <label class="font-weight-bold">Heading color</label>
+              <label class="font-weight-bold">{{ __('Heading color') }}</label>
             </div>
             <div class="col-md-8">
               <input type="text"
@@ -195,7 +195,7 @@
         <div class="bg-white border p-2">
           {{-- Hero image --}}
           <h2 class="h6 my-2 o-heading">
-            Featured image
+            {{ __('Featured image') }}
           </h2>
           <div class="form-group mt-4 mb-3">
             @if ($cmsTheme && $cmsTheme->hero_image_path)
@@ -205,13 +205,13 @@
               <div>
                 <button class="btn btn-light" wire:click="enterMode('updateFeaturedImageMode')">
                   <i class="fas fa-pencil-alt mr-1"></i>
-                  Change
+                  {{ __('Change') }}
                 </button>
               </div>
             @else
               <button class="btn btn-light" wire:click="enterMode('updateFeaturedImageMode')">
                 <i class="fas fa-pencil-alt mr-1"></i>
-                Set
+                {{ __('Set') }}
               </button>
             @endif
           </div>
@@ -221,17 +221,17 @@
               <div class="d-flex">
                 <div class="mr-3">
                   <button class="btn btn-primary" wire:click="enterMode('updateFeaturedImageFromNewUploadMode')">
-                    Upload
+                    {{ __('Upload') }}
                   </button>
                 </div>
                 <div class="mr-3">
                   <button class="btn btn-success" wire:click="enterMode('updateFeaturedImageFromLibraryMode')">
-                    Media library
+                    {{ __('Media library') }}
                   </button>
                 </div>
                 <div class="mr-3">
                   <button class="btn btn-danger" wire:click="exitMode('updateFeaturedImageMode')">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 </div>
               </div>
@@ -240,14 +240,14 @@
 
           @if ($modes['updateFeaturedImageFromNewUploadMode'])
             <div class="my-4 p-3 bg-white border">
-              Upload new image
+              {{ __('Upload new image') }}
               <div>
                 <input type="file" class="form-control" wire:model.live="hero_image">
                 @error('hero_image') <span class="text-danger">{{ $message }}</span> @enderror
               </div>
               <div>
                 <button class="btn btn-danger" wire:click="exitMode('updateFeaturedImageFromNewUploadMode')">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
                 <button wire:loading class="btn">
                   <span class="spinner-border text-info mr-3" role="status">

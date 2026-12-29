@@ -27,7 +27,7 @@
       @else
         <div class="p-3 border bg-white text-muted h4 o-heading">
           <i class="fas fa-ban mr-1 text-danger"></i>
-          Sorry, No results found.
+          {{ __('Sorry, No results found.') }}
         </div>
       @endif
     </div>

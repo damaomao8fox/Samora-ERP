@@ -1,27 +1,27 @@
 <div>
 
-  <x-create-box-component title="Make purchase payment">
+  <x-create-box-component title="{{ __('Make purchase payment') }}">
     <div class="row">
       <div class="col-md-3">
         <div class="table-responsive">
           <table class="table table-sm">
             <tr class="border-0">
-              <td class="border-0">Purchase ID</td>
+              <td class="border-0">{{ __('Purchase ID') }}</td>
               <td class="border-0">{{ $purchase->purchase_id }}</td>
             </tr>
             <tr class="border-0">
-              <td class="border-0">Date</td>
+              <td class="border-0">{{ __('Date') }}</td>
               <td class="border-0">{{ $purchase->purchase_date }}</td>
             </tr>
             <tr class="border-0">
-              <td class="border-0">Total</td>
+              <td class="border-0">{{ __('Total') }}</td>
               <td class="border-0">
                 {{ config('app.transaction_currency_symbol') }}
                 @php echo number_format( $purchase->getTotalAmount() ); @endphp
               </td>
             </tr>
             <tr class="border-0">
-              <td class="border-0">Pending</td>
+              <td class="border-0">{{ __('Pending') }}</td>
               <td class="border-0 text-danger">
                 {{ config('app.transaction_currency_symbol') }}
                 @php echo number_format( $purchase->getPendingAmount() ); @endphp
@@ -44,7 +44,7 @@
           @else
             <i class="fas fa-exclamation-circle text-danger mr-3"></i>
             <span class="text-secondary">
-            Phone unknown
+            {{ __('Phone unknown') }}
             </span>
           @endif
         </div>
@@ -55,7 +55,7 @@
           @else
             <i class="fas fa-exclamation-circle text-danger mr-3"></i>
             <span class="text-secondary">
-            Email unknown
+            {{ __('Email unknown') }}
             </span>
           @endif
         </div>
@@ -66,7 +66,7 @@
           @else
             <i class="fas fa-exclamation-circle text-danger mr-3"></i>
             <span class="text-secondary">
-            Address unknown
+            {{ __('Address unknown') }}
             </span>
           @endif
         </div>
@@ -77,7 +77,7 @@
           @else
             <i class="fas fa-exclamation-circle text-danger mr-3"></i>
             <span class="text-secondary">
-            PAN number unknown
+            {{ __('PAN number unknown') }}
             </span>
           @endif
         </div>
@@ -86,7 +86,7 @@
   
     <div class="bg-light p-2">
       <div class="mt-2 font-weight-bold">
-        Payment date
+        {{ __('Payment date') }}
       </div>
       <div class="mb-3">
         {{ $payment_date }}
@@ -100,7 +100,7 @@
     <div class="bg-light border p-2">
       <div class="form-group">
         <label>
-          Amount
+          {{ __('Amount') }}
           (
           {{ config('app.transaction_currency_symbol') }}
           )
@@ -111,13 +111,13 @@
       </div>
   
       <div class="form-group">
-        <label>Deposited by</label>
+        <label>{{ __('Deposited by') }}</label>
         <input type="text" class="form-control" wire:model="deposited_by">
         @error('deposited_by') <span class="text-danger">{{ $message }}</span> @enderror
       </div>
   
       <div class="form-group">
-        <label>Payment type</label>
+        <label>{{ __('Payment type') }}</label>
         <select class="w-100 h-100 custom-control"
             wire:model="purchase_payment_type_id">
           <option>---</option>

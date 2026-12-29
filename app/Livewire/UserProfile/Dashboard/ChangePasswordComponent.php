@@ -39,7 +39,7 @@ class ChangePasswordComponent extends Component
         $user->save();
 
         $this->resetInput();
-        session()->flash('passwordChangeMessage', 'Password Changed');
+        session()->flash('passwordChangeMessage', __('Password Changed'));
     }
 
     public function resetInput(): void

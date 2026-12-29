@@ -5,7 +5,7 @@
     <div class="mr-4">
       <i class="fas fa-cloud-download-alt text-white mr-2"></i>
       <span class="text-white" style="font-family: Mono;">
-        Shop online
+        {{ __('Shop online') }}
       </span>
     </div>
 

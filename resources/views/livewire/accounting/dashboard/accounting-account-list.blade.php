@@ -4,10 +4,10 @@
       <thead>
         <tr class="bg-success text-white">
           <th></th>
-          <th>Acc ID</th>
-          <th>Account</th>
-          <th>Account type</th>
-          <th>Balance</th>
+          <th>{{ __('Acc ID') }}</th>
+          <th>{{ __('Account') }}</th>
+          <th>{{ __('Account type') }}</th>
+          <th>{{ __('Balance') }}</th>
         </tr>
       </thead>
 
@@ -22,7 +22,7 @@
                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                   <button class="dropdown-item" wire:click="$dispatch('displayAbAccountLedger', {abAccountId: {{ $abAccount->ab_account_id }} })">
                     <i class="fas fa-folder text-primary mr-2"></i>
-                    Ledger
+                    {{ __('Ledger') }}
                   </button>
                 </div>
               </div>
@@ -39,7 +39,7 @@
               @else
                 <div class="text-muted">
                   <i class="fas fa-exclamation-circle mr-2"></i>
-                  Not set
+                  {{ __('Not set') }}
                 </div>
               @endif
             </td>

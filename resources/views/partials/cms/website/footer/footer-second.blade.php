@@ -38,13 +38,13 @@
                     </div>
                     <div class="card-body p-0">
                         <div class="mb-3">
-                            <strong>Address:</strong> {{ $company->address }}
+                            <strong>{{ __('Address:') }}</strong> {{ $company->address }}
                         </div>
                         <div class="mb-3">
-                            <strong>Phone:</strong> {{ $company->phone }}
+                            <strong>{{ __('Phone:') }}</strong> {{ $company->phone }}
                         </div>
                         <div>
-                            <strong>Email:</strong> {{ $company->email }}
+                            <strong>{{ __('Email:') }}</strong> {{ $company->email }}
                         </div>
                     </div>
                 </div>
@@ -52,20 +52,20 @@
             <div class="col-lg-4 col-md-6 mb-5 px-3 px-lg-4">
                 <div class="row">
                     <div class="col-6 px-2">
-                        <h3 class="h5 font-weight-bold mb-4 text-white">About Us</h3>
+                        <h3 class="h5 font-weight-bold mb-4 text-white">{{ __('About Us') }}</h3>
                         <p class="text-white">{{ $company->brief_description }}</p>
                     </div>
                     <div class="col-6 px-2">
-                        <h3 class="h5 font-weight-bold mb-4 text-white">Quick Links</h3>
+                        <h3 class="h5 font-weight-bold mb-4 text-white">{{ __('Quick Links') }}</h3>
                         <ul class="list-unstyled">
                             <li class="mb-3">
-                                <a href="/contact-us" class="text-white text-decoration-none">Contact Us</a>
+                                <a href="/contact-us" class="text-white text-decoration-none">{{ __('Contact Us') }}</a>
                             </li>
                             <li class="mb-3">
-                                <a href="/post" class="text-white text-decoration-none">Blogs</a>
+                                <a href="/post" class="text-white text-decoration-none">{{ __('Blogs') }}</a>
                             </li>
                             <li class="mb-3">
-                                <a href="/write-testimonial" class="text-white text-decoration-none">Feedback</a>
+                                <a href="/write-testimonial" class="text-white text-decoration-none">{{ __('Feedback') }}</a>
                             </li>
                     </div>
                 </div>
@@ -73,7 +73,7 @@
             <div class="col-lg-4 col-md-12 mb-5 px-3 px-lg-4">
                 <div class="card bg-transparent border-0">
                     <div class="card-body p-0">
-                        <h3 class="h5 font-weight-bold mb-4 text-center text-md-left text-white">Follow Us</h3>
+                        <h3 class="h5 font-weight-bold mb-4 text-center text-md-left text-white">{{ __('Follow Us') }}</h3>
                         <div class="d-flex justify-content-center justify-content-md-start mb-4">
                             @if ($company->fb_link)
                                 <a href="{{ $company->fb_link }}" class="text-white mx-2" target="_blank">
@@ -101,7 +101,7 @@
                                 </a>
                             @endif
                         </div>
-                        <h3 class="h5 font-weight-bold mb-4 text-center text-md-left text-white">Subscribe</h3>
+                        <h3 class="h5 font-weight-bold mb-4 text-center text-md-left text-white">{{ __('Subscribe') }}</h3>
                         @livewire('ecomm-website.subscribe-us', ['introMessage' => 'Please enter your email address to get latest updates on our activities.'])
                     </div>
                 </div>
@@ -118,7 +118,7 @@
             © {{ date('Y') }} | {{ $company->name }} | All rights reserved
         </div>
         <div class="text-white">
-            Powered by
+            {{ __('Powered by') }}
             <a href="https://github.com/oitcode/samarium" class="text-white text-decoration-none" target="_blank"><u>Samarium</u></a>
             <i class="fas fa-check-circle ml-2"></i>
         </div>

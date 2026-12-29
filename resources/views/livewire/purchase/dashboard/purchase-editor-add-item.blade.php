@@ -17,18 +17,18 @@
       <table class="table table-bordered m-0">
         <thead>
           <tr>
-            <th class="o-heading">Search Item</th>
-            <th class="o-heading">Category</th>
-            <th class="o-heading">Item</th>
-            <th class="o-heading" style="width: 50px;">Qty</th>
-            <th class="o-heading">Unit</th>
+            <th class="o-heading">{{ __('Search Item') }}</th>
+            <th class="o-heading">{{ __('Category') }}</th>
+            <th class="o-heading">{{ __('Item') }}</th>
+            <th class="o-heading" style="width: 50px;">{{ __('Qty') }}</th>
+            <th class="o-heading">{{ __('Unit') }}</th>
             <th class="o-heading" style="width: 110px;">
-            PPU
+            {{ __('PPU') }}
             (
             {{ config('app.transaction_currency_symbol') }}
             )
             </th>
-            <th class="o-heading" style="width: 100px;">Total</th>
+            <th class="o-heading" style="width: 100px;">{{ __('Total') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -62,8 +62,8 @@
             <td class="p-0">
               <select class="w-100 h-100 custom-control border-0 p-0 bg-white" wire:model="unit" wire:change="">
                 <option>---</option>
-                <option value="pcs">PCS</option>
-                <option value="kg">KG</option>
+                <option value="pcs">{{ __('PCS') }}</option>
+                <option value="kg">{{ __('KG') }}</option>
                 <option value="l">L</option>
               </select>
             </td>
@@ -91,10 +91,10 @@
         <div class="col-md-8">
           <button class="btn btn-lg btn-success mr-3" wire:click="addItemToPurchase">
             <i class="fas fa-plus mr-2"></i>
-            Add
+            {{ __('Add') }}
           </button>
           <button class="btn btn-lg btn-danger" wire:click="resetInputFields">
-            Reset
+            {{ __('Reset') }}
           </button>
           <button wire:loading class="btn">
             <span class="spinner-border text-info mr-3" role="status">
@@ -118,11 +118,11 @@
   <div class="d-md-none mb-3">
     @if (! $modes['showMobForm'])
     <button class="btn btn-success ml-3" wire:click="showAddItemFormMob">
-      Add item
+      {{ __('Add item') }}
     </button>
     @else
     <button class="btn btn-danger ml-3" wire:click="hideAddItemFormMob">
-      Cancel
+      {{ __('Cancel') }}
     </button>
     @endif
     <button wire:loading class="btn">

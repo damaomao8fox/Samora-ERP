@@ -1,20 +1,20 @@
 <div>
 
   <h2 class="h4 mb-3">
-    Media and text
+    {{ __('Media and text') }}
   </h2>
 
   <div class="form-group">
-    <label>Image</label>
+    <label>{{ __('Image') }}</label>
     <input type="file" class="form-control" wire:model="image">
     @error('image') <span class="text-danger">{{ $message }}</span> @enderror
   </div>
 
   <div class="form-group">
-    <label>Image alignment</label>
+    <label>{{ __('Image alignment') }}</label>
     <select class="form-control" wire:model="image_position">
-      <option value="left">Left</option>
-      <option value="right">Right</option>
+      <option value="left">{{ __('Left') }}</option>
+      <option value="right">{{ __('Right') }}</option>
     </select>
     @error('image_position') <span class="text-danger">{{ $message }}</span> @enderror
   </div>

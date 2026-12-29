@@ -5,6 +5,6 @@
     --}}
  >
   <strong>
-    Submit
+    {{ __('Submit') }}
   </strong>
 </button>

@@ -90,7 +90,7 @@
       @else
         <div class="h5 font-weight-bold" style="color: orange;">
           <i class="fas fa-exclamation-circle mr-1"></i>
-          No gallery to show.
+          {{ __('No gallery to show.') }}
         </div>
       @endif
     </div>
@@ -163,11 +163,11 @@
   <div class="container my-4 mt-4 pt-3">
     <div class="p-3 o-border-radius border py-5 bg-white-rm mb-5 table-danger">
       <h2 class="h4 o-heading mb-3">
-        Latest updates & notices
+        {{ __('Latest updates & notices') }}
       </h2>
       <div class="h5">
-        Welcome to our noticeboard! This page displays most recent notices and updates. Please
-        check regularly to stay informed and updated.
+        {{ __('Welcome to our noticeboard! This page displays most recent notices and updates. Please') }}
+        {{ __('check regularly to stay informed and updated.') }}
       </div>
     </div>
     @livewire ('cms.website.post-list', ['category' => 'notice',])
@@ -265,14 +265,14 @@
     <div class="container-fluid mb-5-rm px-3 py-2 border-top" style="background-color: #eee;">
       <div class="container my-5">
         <h2 class="h4 font-weight-bold mb-3">
-          Find us in google map
+          {{ __('Find us in google map') }}
         </h2>
 
         <p class="mb-3">
-          You can view our location in google map.
+          {{ __('You can view our location in google map.') }}
         </p>
 
-        <a href="{{ \App\Models\Company\Company::first()->google_map_share_link }}" target="_blank">View in google map</a>
+        <a href="{{ \App\Models\Company\Company::first()->google_map_share_link }}" target="_blank">{{ __('View in google map') }}</a>
       </div>
     </div>
   @endif

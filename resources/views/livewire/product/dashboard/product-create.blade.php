@@ -1,6 +1,6 @@
 <div>
 
-  <x-create-box-component title="Create product">
+  <x-create-box-component title="{{ __('Create product') }}">
     <div class="row border pb-0 border-0" style="margin:auto;">
       {{-- Left side of the product create page --}}
       <div class="col-md-6 pl-0">
@@ -27,7 +27,7 @@
             </div>
             <div class="form-group">
               <label class="h5">
-                Selling price
+                {{ __('Selling price') }}
                 (
                 {{ config('app.transaction_currency_symbol') }}
                 )
@@ -43,7 +43,7 @@
                 Description *
               </h2>
               <h3 class="h6 text-muted">
-                Enter product description here
+                {{ __('Enter product description here') }}
               </h3>
               <div class="form-group mb-0">
                 <textarea type="text"
@@ -62,13 +62,13 @@
       <div class="col-md-6 pl-0">
         <div class="bg-white pl-0 p-2 mb-3">
           <h2 class="h5">
-            Image
+            {{ __('Image') }}
             <span class="text-muted ml-1">
               (Optional)
             </span>
           </h2>
           <h3 class="h6 text-muted">
-            Enter product image here
+            {{ __('Enter product image here') }}
           </h3>
           <div class="form-group">
             <input type="file" class="form-control" wire:model.live="image">
@@ -81,7 +81,7 @@
     {{-- Save/Cancel buttons div --}}
     <div class="py-4 m-0">
       <x-general-ui.button.button-general btnClickMethod="store">
-        Submit
+        {{ __('Submit') }}
       </x-general-ui.button.button-general>
       @include ('partials.button-cancel', ['clickEmitEventName' => 'exitCreateProductMode',])
       @include ('partials.dashboard.spinner-button')

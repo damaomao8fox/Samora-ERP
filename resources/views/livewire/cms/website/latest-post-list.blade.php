@@ -4,7 +4,7 @@
     <table class="table">
       <tr>
         <th class="bg-light text-dark font-weight-bold">
-          Latest posts
+          {{ __('Latest posts') }}
         </th>
       </tr>
       @foreach ($webpages as $webpage) 

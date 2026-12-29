@@ -3,20 +3,20 @@
   <div class="d-flex justify-content-between">
     <div>
       <h2 class="h5 o-heading">
-        Tasks
+        {{ __('Tasks') }}
       </h2>
     </div>
     <div class="px-3">
       <a href="{{ route('dashboard-todo') }}" class="btn btn-primary px-3" style="border-radius: 10px;">
         <span class="font-weight-bold">
-          Open Tasks
+          {{ __('Open Tasks') }}
         </span>
       </a>
     </div>
   </div>
 
   <div class="text-secondary">
-    Showing {{ count($todos) }} out of {{ $totalTodo }} tasks.
+    {{ __('Showing :shown out of :total tasks.', ['shown' => count($todos), 'total' => $totalTodo]) }}
   </div>
 
   @foreach ($todos as $todo)
@@ -30,15 +30,15 @@
         <div class="px-3-rm">
           <div class="d-flex text-muted">
             <div class="mr-2">
-              ID
+              {{ __('ID') }}
               {{ $todo->todo_id }}
             </div>
             <div class="px-3">
               <span class="text-muted">
-                Due Date
+                {{ __('Due Date') }}
               </span>
               <span class="text-muted font-weight-bold mx-2">
-                Not set
+                {{ __('Not set') }}
               </span>
             </div>
           </div>
@@ -47,17 +47,17 @@
           @if ($todo->status == 'pending')
             <i class="fas fa-flag text-danger mx-3"></i>
             <span class="badge badge-pill badge-danger">
-              Pending
+              {{ __('Pending') }}
             </span>
           @elseif ($todo->status == 'progress')
             <i class="fas fa-edit text-muted mx-3"></i>
             <span class="badge badge-pill badge-warning">
-              Progress
+              {{ __('Progress') }}
             </span>
           @elseif ($todo->status == 'done')
             <i class="fas fa-check-circle text-success mx-3"></i>
             <span class="badge badge-pill badge-success">
-              Done
+              {{ __('Done') }}
             </span>
           @else
             {{ $todo->status }}

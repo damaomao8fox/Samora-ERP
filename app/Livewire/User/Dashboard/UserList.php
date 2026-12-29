@@ -126,7 +126,7 @@ class UserList extends Component
             $this->deletingUser = null;
             $this->exitMode('confirmDelete');
         } catch (\Exception $e) {
-            session()->flash('error', 'ERROR! Something went wrong, please try again later.');
+            session()->flash('error', __('ERROR! Something went wrong, please try again later.'));
         }
     }
 }

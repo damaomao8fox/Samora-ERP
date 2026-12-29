@@ -22,7 +22,7 @@
           <i class="fas fa-heading"></i>
         </div>
         <div class="d-flex justify-content-center">
-          Heading
+          {{ __('Heading') }}
         </div>
       </div>
 
@@ -31,7 +31,7 @@
           <i class="fas fa-paragraph"></i>
         </div>
         <div class="d-flex justify-content-center">
-          Paragraph
+          {{ __('Paragraph') }}
         </div>
       </div>
 
@@ -40,7 +40,7 @@
           <i class="fas fa-image"></i>
         </div>
         <div class="d-flex justify-content-center">
-          Image
+          {{ __('Image') }}
         </div>
       </div>
 
@@ -49,7 +49,7 @@
           <i class="fas fa-object-group"></i>
         </div>
         <div class="d-flex justify-content-center">
-          Media & Text 
+          {{ __('Media & Text') }}
         </div>
       </div>
 
@@ -58,7 +58,7 @@
           <i class="fas fa-images"></i>
         </div>
         <div class="d-flex justify-content-center">
-          Gallery
+          {{ __('Gallery') }}
         </div>
       </div>
     </div>
@@ -69,14 +69,14 @@
           <i class="fab fa-youtube"></i>
         </div>
         <div class="d-flex justify-content-center">
-          Youtube video
+          {{ __('Youtube video') }}
         </div>
       </div>
 
       <div class="col-md-2 border p-0" wire:click="$dispatch('exitCreateWebpageContent')" role="button">
         <div class="d-flex justify-content-center h-100">
           <button class="btn btn-danger h-100 w-100">
-            Cancel
+            {{ __('Cancel') }}
           </button>
         </div>
       </div>

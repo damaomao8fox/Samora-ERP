@@ -56,7 +56,7 @@ class AppointmentCreate extends Component
         $appointment->save();
 
         $this->resetInputFields();
-        session()->flash('message', 'Appointment booked');
+        session()->flash('message', __('Appointment booked'));
     }
 
     public function resetInputFields(): void

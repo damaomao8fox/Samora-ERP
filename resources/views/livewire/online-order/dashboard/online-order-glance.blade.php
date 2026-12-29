@@ -4,7 +4,7 @@
       bsBgClass="bg-danger"
       btnRoute="online-order"
       iconFaClass="fas fa-edit"
-      btnTextPrimary="Online order"
+      btnTextPrimary="{{ __('Online order') }}"
       btnTextSecondary="{{ $onlineOrderCount }}"
       bgColor="#f0f0ff"
   >

@@ -2,11 +2,11 @@
   <div class="row" style="margin: auto;">
     <div class="col-md-9 bg-white o-border-radius">
       <div class="h4 o-heading text-dark my-4">
-        Product information
+        {{ __('Product information') }}
       </div>
       <div class="row bg-white my-3 rounded" style="margin: auto;">
         <div class="col-md-3 o-heading p-0">
-          Name
+          {{ __('Name') }}
         </div>
         <div class="col-md-6">
           @if ($modes['updateProductNameMode'])
@@ -27,7 +27,7 @@
       </div>
       <div class="row bg-white my-3 rounded" style="margin: auto;">
         <div class="col-md-3 o-heading p-0">
-          Category
+          {{ __('Category') }}
         </div>
         <div class="col-md-6">
           @if ($modes['updateProductCategoryMode'])
@@ -49,7 +49,7 @@
 
       <div class="row bg-white my-3 rounded" style="margin: auto;">
         <div class="col-md-3 o-heading p-0">
-          Description
+          {{ __('Description') }}
         </div>
         <div class="col-md-6">
           @if ($modes['updateProductDescriptionMode'])
@@ -69,7 +69,7 @@
 
       <div class="row bg-white my-3 rounded" style="margin: auto;">
         <div class="col-md-3 o-heading p-0">
-          Price
+          {{ __('Price') }}
         </div>
         <div class="col-md-6">
           @if ($modes['updateProductPriceMode'])
@@ -90,7 +90,7 @@
 
       <div class="row bg-white my-3 rounded" style="margin: auto;">
         <div class="col-md-3 o-heading p-0">
-          Price unit
+          {{ __('Price unit') }}
         </div>
         <div class="col-md-6">
           @if ($modes['updateProductPriceUnitMode'])
@@ -114,7 +114,7 @@
         @if ($product->baseProduct)
           <div class="mb-3">
             <h2 class="h6 o-heading">
-              Base product
+              {{ __('Base product') }}
             </h2>
             <div>
             {{ $product->baseProduct->name }}
@@ -122,7 +122,7 @@
           </div>
           <div class="mb-3">
             <h2 class="h6 font-weight-bold">
-              Inventory unit consumption
+              {{ __('Inventory unit consumption') }}
             </h2>
             <div>
             {{ $product->inventory_unit_consumption }}
@@ -136,7 +136,7 @@
       <div class="mb-2 bg-white p-3 h-100 o-border-radius">
         <div class="d-flex justify-content-between">
           <div class="h4 o-heading text-dark">
-            Image
+            {{ __('Image') }}
           </div>
           <div>
             <button class="btn btn-light " wire:click="enterMode('updateProductImageMode')">
@@ -152,7 +152,7 @@
               <img class="img-fluid" src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name }}" style="max-height: 500px;">
             @else
               <div class="o-ola">
-                Product image
+                {{ __('Product image') }}
               </div>
             @endif
           </div>

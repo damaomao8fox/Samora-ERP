@@ -6,7 +6,7 @@
           'bsBgClass' => 'bg-white',
           'btnRoute' => 'dashboard-cms-post',
           'iconFaClass' => 'fas fa-edit',
-          'btnTextPrimary' => 'Posts',
+          'btnTextPrimary' => __('Posts'),
           'btnTextSecondary' => $postCount,
       ])
     </div>
@@ -16,7 +16,7 @@
           'bsBgClass' => 'bg-white',
           'btnRoute' => 'dashboard-cms-webpage',
           'iconFaClass' => 'fas fa-clone',
-          'btnTextPrimary' => 'Pages',
+          'btnTextPrimary' => __('Pages'),
           'btnTextSecondary' => $webpageCount,
       ])
     </div>

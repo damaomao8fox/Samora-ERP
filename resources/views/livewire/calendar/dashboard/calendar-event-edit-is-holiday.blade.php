@@ -2,8 +2,8 @@
 
   <div class="form-group">
     <select class="form-control-rm" wire:model="is_holiday">
-      <option value="yes">Yes</option>
-      <option value="no">No</option>
+      <option value="yes">{{ __('Yes') }}</option>
+      <option value="no">{{ __('No') }}</option>
     </select>
   </div>
 

@@ -3,31 +3,31 @@
   <div class="mb-3">
     <div>
       {{-- Toolbar --}}
-      <x-toolbar-classic toolbarTitle="Sales">
+      <x-toolbar-classic toolbarTitle="{{ __('Sales') }}">
         @include ('partials.dashboard.spinner-button')
         @include ('partials.dashboard.tool-bar-button-pill', [
             'btnClickMethod' => "enterMode('create')",
             'btnIconFaClass' => 'fas fa-plus-circle',
-            'btnText' => 'New',
+            'btnText' => __('New'),
             'btnCheckMode' => 'create',
         ])
         @include ('partials.dashboard.tool-bar-button-pill', [
             'btnClickMethod' => "enterMode('list')",
             'btnIconFaClass' => 'fas fa-list',
-            'btnText' => 'List',
+            'btnText' => __('List'),
             'btnCheckMode' => 'list',
         ])
         @include ('partials.dashboard.tool-bar-button-pill', [
             'btnClickMethod' => "enterMode('search')",
             'btnIconFaClass' => 'fas fa-search',
-            'btnText' => 'Search',
+            'btnText' => __('Search'),
             'btnCheckMode' => 'search',
         ])
         @if ($modes['display'])
           @include ('partials.dashboard.tool-bar-button-pill', [
               'btnClickMethod' => "enterMode('display')",
               'btnIconFaClass' => 'fas fa-circle',
-              'btnText' => 'Takeaway display',
+              'btnText' => __('Takeaway display'),
               'btnCheckMode' => 'display',
           ])
         @endif

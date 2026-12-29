@@ -51,7 +51,7 @@ class GalleryComponent extends Component
 
     public function galleryAdded(): void
     {
-        session()->flash('message', 'Gallery created');
+        session()->flash('message', __('Gallery created'));
         $this->modes['createMode'] = false;
     }
 

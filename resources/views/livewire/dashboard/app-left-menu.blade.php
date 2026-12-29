@@ -7,7 +7,7 @@
           [
               'btnRoute' => 'dashboard',
               'iconFaClass' => 'fas fa-tv',
-              'btnText' => 'Dashboard',
+              'btnText' => __('Dashboard'),
               'bordered' => 'yes',
           ])
       @endif
@@ -38,7 +38,7 @@
             style="
             ">
               <strong>
-              Dashboard
+              {{ __('Dashboard') }}
               </strong>
             </div>
           </div>
@@ -52,14 +52,14 @@
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "exitMode('product')",
             'btnIconFaClass' => 'fas fa-dice-d6',
-            'btnText' => 'Product',
+            'btnText' => __('Product'),
             'btnCheckMode' => 'product',
         ])
       @else
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "enterModeSilent('product')",
             'btnIconFaClass' => 'fas fa-dice-d6',
-            'btnText' => 'Product',
+            'btnText' => __('Product'),
             'btnCheckMode' => 'product',
         ])
       @endif
@@ -80,31 +80,31 @@
                 [
                     'btnRoute' => 'product',
                     'iconFaClass' => 'fas fa-dice-d6',
-                    'btnText' => 'Products',
+                    'btnText' => __('Products'),
                 ])
   
             @include ('partials.dashboard.app-left-menu-button',
                 [
                     'btnRoute' => 'product-category',
                     'iconFaClass' => 'fas fa-folder-open',
-                    'btnText' => 'Product category',
+                    'btnText' => __('Product category'),
                 ])
             @include ('partials.dashboard.app-left-menu-button',
                 [
                     'btnRoute' => 'product-vendor',
                     'iconFaClass' => 'fas fa-users',
-                    'btnText' => 'Product vendor',
+                    'btnText' => __('Product vendor'),
                 ])
             @include ('partials.dashboard.app-left-menu-button',
                 [
                     'btnRoute' => 'product-question',
                     'iconFaClass' => 'fas fa-question',
-                    'btnText' => 'Product question',
+                    'btnText' => __('Product question'),
                 ])
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-inventory',
               'iconFaClass' => 'fas fa-dolly',
-              'btnText' => 'Inventory',
+              'btnText' => __('Inventory'),
             ])
           </div>
         </div>
@@ -117,14 +117,14 @@
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "exitMode('shop')",
             'btnIconFaClass' => 'fas fa-shopping-cart',
-            'btnText' => 'Shop',
+            'btnText' => __('Shop'),
             'btnCheckMode' => 'shop',
         ])
       @else
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "enterModeSilent('shop')",
             'btnIconFaClass' => 'fas fa-shopping-cart',
-            'btnText' => 'Shop',
+            'btnText' => __('Shop'),
             'btnCheckMode' => 'shop',
         ])
       @endif
@@ -144,43 +144,43 @@
                 [
                     'btnRoute' => 'sale',
                     'iconFaClass' => 'fas fa-dice-d6',
-                    'btnText' => 'Sales',
+                    'btnText' => __('Sales'),
                 ])
             @include ('partials.dashboard.app-left-menu-button',
                 [
                     'btnRoute' => 'dashboard-purchase',
                     'iconFaClass' => 'fas fa-shopping-cart',
-                    'btnText' => 'Purchase',
+                    'btnText' => __('Purchase'),
                 ])
             @include ('partials.dashboard.app-left-menu-button',
                 [
                     'btnRoute' => 'dashboard-expense',
                     'iconFaClass' => 'fas fa-tools',
-                    'btnText' => 'Expense',
+                    'btnText' => __('Expense'),
                 ])
             @include ('partials.dashboard.app-left-menu-button',
                 [
                     'btnRoute' => 'online-order',
                     'iconFaClass' => 'fas fa-cloud-download-alt',
-                    'btnText' => 'Online order',
+                    'btnText' => __('Online order'),
                 ])
             @if (config('app.has_vat') == true)
               @include ('partials.dashboard.app-left-menu-button', [
                 'btnRoute' => 'dashboard-vat',
                 'iconFaClass' => 'fas fa-solar-panel',
-                'btnText' => 'VAT',
+                'btnText' => __('VAT'),
               ])
             @endif
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-sale-quotation',
               'iconFaClass' => 'fas fa-edit',
-              'btnText' => 'Quotation',
+              'btnText' => __('Quotation'),
             ])
             @if (config('app.cmp_type') === 'cafe')
               @include ('partials.dashboard.app-left-menu-button',
                   [
                       'btnRoute' => 'cafesale',
-                      'iconFaClass' => 'fas fa-table', 'btnText' => 'Tables', ])
+                      'iconFaClass' => 'fas fa-table', 'btnText' => __('Tables'), ])
             @endif
           </div>
         </div>
@@ -192,14 +192,14 @@
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "exitMode('cms')",
             'btnIconFaClass' => 'fas fa-book',
-            'btnText' => 'CMS',
+            'btnText' => __('CMS'),
             'btnCheckMode' => 'cms',
         ])
       @else
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "enterModeSilent('cms')",
             'btnIconFaClass' => 'fas fa-book',
-            'btnText' => 'CMS',
+            'btnText' => __('CMS'),
             'btnCheckMode' => 'cms',
         ])
       @endif
@@ -218,27 +218,27 @@
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-cms-webpage',
               'iconFaClass' => 'fas fa-clone',
-              'btnText' => 'Pages',
+              'btnText' => __('Pages'),
             ])
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-cms-post',
               'iconFaClass' => 'fas fa-edit',
-              'btnText' => 'Posts',
+              'btnText' => __('Posts'),
             ])
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-cms-gallery',
               'iconFaClass' => 'fas fa-image',
-              'btnText' => 'Gallery',
+              'btnText' => __('Gallery'),
             ])
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-cms-nav-menu',
               'iconFaClass' => 'fas fa-link',
-              'btnText' => 'Nav menu',
+              'btnText' => __('Nav menu'),
             ])
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-cms-theme',
               'iconFaClass' => 'fas fa-sliders',
-              'btnText' => 'Appearence',
+              'btnText' => __('Appearence'),
             ])
           </div>
         </div>
@@ -250,14 +250,14 @@
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "exitMode('crm')",
             'btnIconFaClass' => 'fas fa-users',
-            'btnText' => 'CRM',
+            'btnText' => __('CRM'),
             'btnCheckMode' => 'crm',
         ])
       @else
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "enterModeSilent('crm')",
             'btnIconFaClass' => 'fas fa-users',
-            'btnText' => 'CRM',
+            'btnText' => __('CRM'),
             'btnCheckMode' => 'crm',
         ])
       @endif
@@ -277,33 +277,33 @@
                 [
                     'btnRoute' => 'customer',
                     'iconFaClass' => 'fas fa-users',
-                    'btnText' => 'Customer',
+                    'btnText' => __('Customer'),
                 ])
             @include ('partials.dashboard.app-left-menu-button',
             [
               'btnRoute' => 'dashboard-vendor',
               'iconFaClass' => 'fas fa-users',
-              'btnText' => 'Vendors',
+              'btnText' => __('Vendors'),
             ])
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-contact-form',
               'iconFaClass' => 'fas fa-sms',
-              'btnText' => 'Contact message',
+              'btnText' => __('Contact message'),
             ])
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-appointment',
               'iconFaClass' => 'fas fa-paste',
-              'btnText' => 'Appointment',
+              'btnText' => __('Appointment'),
             ])
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-newsletter-subscription',
               'iconFaClass' => 'fas fa-envelope',
-              'btnText' => 'Newsletter subscription',
+              'btnText' => __('Newsletter subscription'),
             ])
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-testimonial',
               'iconFaClass' => 'fas fa-sms',
-              'btnText' => 'Testimonial',
+              'btnText' => __('Testimonial'),
             ])
           </div>
         </div>
@@ -315,14 +315,14 @@
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "exitMode('calendar')",
             'btnIconFaClass' => 'fas fa-calendar',
-            'btnText' => 'Calendar',
+            'btnText' => __('Calendar'),
             'btnCheckMode' => 'calendar',
         ])
       @else
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "enterModeSilent('calendar')",
             'btnIconFaClass' => 'fas fa-calendar',
-            'btnText' => 'Calendar',
+            'btnText' => __('Calendar'),
             'btnCheckMode' => 'calendar',
         ])
       @endif
@@ -342,12 +342,12 @@
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-calendar',
               'iconFaClass' => 'fas fa-calendar',
-              'btnText' => 'Calendar',
+              'btnText' => __('Calendar'),
             ])
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-calendar-group',
               'iconFaClass' => 'fas fa-users',
-              'btnText' => 'Calendar group',
+              'btnText' => __('Calendar group'),
             ])
   
           </div>
@@ -360,14 +360,14 @@
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "exitMode('team')",
             'btnIconFaClass' => 'fas fa-users',
-            'btnText' => 'Team',
+            'btnText' => __('Team'),
             'btnCheckMode' => 'team',
         ])
       @else
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "enterModeSilent('team')",
             'btnIconFaClass' => 'fas fa-users',
-            'btnText' => 'Team',
+            'btnText' => __('Team'),
             'btnCheckMode' => 'team',
         ])
       @endif
@@ -386,12 +386,12 @@
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-team',
               'iconFaClass' => 'fas fa-users',
-              'btnText' => 'Team',
+              'btnText' => __('Team'),
             ])
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-quick-contacts',
               'iconFaClass' => 'fas fa-users',
-              'btnText' => 'Quick contacts',
+              'btnText' => __('Quick contacts'),
             ])
           </div>
         </div>
@@ -404,14 +404,14 @@
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "exitMode('hr')",
             'btnIconFaClass' => 'fas fa-users',
-            'btnText' => 'HR',
+            'btnText' => __('HR'),
             'btnCheckMode' => 'hr',
         ])
       @else
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "enterModeSilent('hr')",
             'btnIconFaClass' => 'fas fa-users',
-            'btnText' => 'HR',
+            'btnText' => __('HR'),
             'btnCheckMode' => 'hr',
         ])
       @endif
@@ -430,7 +430,7 @@
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-vacancy',
               'iconFaClass' => 'fas fa-edit',
-              'btnText' => 'Vacancy',
+              'btnText' => __('Vacancy'),
             ])
           </div>
         </div>
@@ -442,14 +442,14 @@
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "exitMode('project')",
             'btnIconFaClass' => 'fas fa-th',
-            'btnText' => 'Project',
+            'btnText' => __('Project'),
             'btnCheckMode' => 'project',
         ])
       @else
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "enterModeSilent('project')",
             'btnIconFaClass' => 'fas fa-th',
-            'btnText' => 'Project',
+            'btnText' => __('Project'),
             'btnCheckMode' => 'project',
         ])
       @endif
@@ -468,7 +468,7 @@
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-todo',
               'iconFaClass' => 'fas fa-tasks',
-              'btnText' => 'Tasks',
+              'btnText' => __('Tasks'),
             ])
           </div>
         </div>
@@ -480,14 +480,14 @@
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "exitMode('document')",
             'btnIconFaClass' => 'fas fa-folder-open',
-            'btnText' => 'Document',
+            'btnText' => __('Document'),
             'btnCheckMode' => 'document',
         ])
       @else
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "enterModeSilent('document')",
             'btnIconFaClass' => 'fas fa-folder-open',
-            'btnText' => 'Document',
+            'btnText' => __('Document'),
             'btnCheckMode' => 'document',
         ])
       @endif
@@ -506,12 +506,12 @@
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-document-url-link',
               'iconFaClass' => 'fas fa-link',
-              'btnText' => 'Link',
+              'btnText' => __('Link'),
             ])
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-document-file',
               'iconFaClass' => 'fas fa-file',
-              'btnText' => 'File',
+              'btnText' => __('File'),
             ])
           </div>
         </div>
@@ -530,12 +530,12 @@
       @include ('partials.dashboard.app-left-menu-button', [
         'btnRoute' => 'dashboard-organizing-committee',
         'iconFaClass' => 'fas fa-users',
-        'btnText' => 'Organizing committee',
+        'btnText' => __('Organizing committee'),
       ])
       @include ('partials.dashboard.app-left-menu-button', [
         'btnRoute' => 'dashboard-sponsors',
         'iconFaClass' => 'fas fa-users',
-        'btnText' => 'Sponsors',
+        'btnText' => __('Sponsors'),
       ])
     @endif
   
@@ -544,14 +544,14 @@
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "exitMode('report')",
             'btnIconFaClass' => 'fas fa-chart-line',
-            'btnText' => 'Report',
+            'btnText' => __('Report'),
             'btnCheckMode' => 'report',
         ])
       @else
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "enterModeSilent('report')",
             'btnIconFaClass' => 'fas fa-chart-line',
-            'btnText' => 'Report',
+            'btnText' => __('Report'),
             'btnCheckMode' => 'report',
         ])
       @endif
@@ -572,20 +572,20 @@
                 [
                     'btnRoute' => 'daybook',
                     'iconFaClass' => 'fas fa-book',
-                    'btnText' => 'Daybook',
+                    'btnText' => __('Daybook'),
                 ])
   
             @include ('partials.dashboard.app-left-menu-button',
                 [
                     'btnRoute' => 'weekbook',
                     'iconFaClass' => 'fas fa-book',
-                    'btnText' => 'Weekbook',
+                    'btnText' => __('Weekbook'),
                 ])
   
             @include ('partials.dashboard.app-left-menu-button', [
               'btnRoute' => 'dashboard-report',
               'iconFaClass' => 'fas fa-chart-line',
-              'btnText' => 'Report',
+              'btnText' => __('Report'),
             ])
           </div>
         </div>
@@ -598,14 +598,14 @@
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "exitMode('educ')",
             'btnIconFaClass' => 'fas fa-book',
-            'btnText' => 'Education Consultancy',
+            'btnText' => __('Education Consultancy'),
             'btnCheckMode' => 'educ',
         ])
       @else
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "enterModeSilent('educ')",
             'btnIconFaClass' => 'fas fa-book',
-            'btnText' => 'Education Consultancy',
+            'btnText' => __('Education Consultancy'),
             'btnCheckMode' => 'educ',
         ])
       @endif
@@ -626,14 +626,14 @@
                 [
                     'btnRoute' => 'dashboard-educ-institution',
                     'iconFaClass' => 'fas fa-building',
-                    'btnText' => 'Institution',
+                    'btnText' => __('Institution'),
                 ])
   
             @include ('partials.dashboard.app-left-menu-button',
                 [
                     'btnRoute' => 'weekbook',
                     'iconFaClass' => 'fas fa-book',
-                    'btnText' => 'Program',
+                    'btnText' => __('Program'),
                 ])
           </div>
         </div>
@@ -645,14 +645,14 @@
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "exitMode('accounting')",
             'btnIconFaClass' => 'fas fa-book',
-            'btnText' => 'Accounting',
+            'btnText' => __('Accounting'),
             'btnCheckMode' => 'accounting',
         ])
       @else
         @include ('partials.dashboard.app-left-menu-button-lw', [
             'btnClickMethod' => "enterModeSilent('accounting')",
             'btnIconFaClass' => 'fas fa-book',
-            'btnText' => 'Accounting',
+            'btnText' => __('Accounting'),
             'btnCheckMode' => 'accounting',
         ])
       @endif
@@ -673,7 +673,7 @@
                 [
                     'btnRoute' => 'dashboard-accounting',
                     'iconFaClass' => 'fas fa-book',
-                    'btnText' => 'Accounting',
+                    'btnText' => __('Accounting'),
                 ])
           </div>
         </div>
@@ -684,14 +684,14 @@
       @include ('partials.dashboard.app-left-menu-button-lw', [
           'btnClickMethod' => "exitMode('more')",
           'btnIconFaClass' => 'fas fa-th-large',
-          'btnText' => 'More',
+          'btnText' => __('More'),
           'btnCheckMode' => 'more',
       ])
     @else
       @include ('partials.dashboard.app-left-menu-button-lw', [
           'btnClickMethod' => "enterModeSilent('more')",
           'btnIconFaClass' => 'fas fa-th-large',
-          'btnText' => 'More',
+          'btnText' => __('More'),
           'btnCheckMode' => 'more',
       ])
     @endif
@@ -712,21 +712,21 @@
               [
                   'btnRoute' => 'company',
                   'iconFaClass' => 'fas fa-th',
-                  'btnText' => 'Company',
+                  'btnText' => __('Company'),
               ])
 
           @include ('partials.dashboard.app-left-menu-button',
               [
                   'btnRoute' => 'dashboard-users',
                   'iconFaClass' => 'fas fa-users',
-                  'btnText' => 'Users',
+                  'btnText' => __('Users'),
               ])
 
           @include ('partials.dashboard.app-left-menu-button',
               [
                   'btnRoute' => 'dashboard-settings',
                   'iconFaClass' => 'fas fa-cogs',
-                  'btnText' => 'Settings',
+                  'btnText' => __('Settings'),
               ])
         </div>
       </div>

@@ -15,7 +15,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Gallery
+      {{ __('Gallery') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $gallery->name }}
     </x-slot>
@@ -25,7 +25,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitGalleryDisplayMode')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -54,17 +54,17 @@
     <div>
       <small>
         <span class="text-secondary mr-1">
-          Gallery ID:
+          {{ __('Gallery ID:') }}
         </span>
         {{ $gallery->gallery_id }}
         &nbsp;&nbsp;&nbsp;&nbsp;
         <span class="text-secondary mr-1">
-          Published:
+          {{ __('Published:') }}
         </span>
         {{ $gallery->created_at->toDateString() }}
         &nbsp;&nbsp;&nbsp;&nbsp;
         <span class="text-secondary mr-1">
-          Last Updated:
+          {{ __('Last Updated:') }}
         </span>
         {{ $gallery->updated_at->toDateString() }}
         <i class="fas fa-refresh mx-5" wire:click="$refresh" role="button"></i>
@@ -73,12 +73,12 @@
   </div>
 
   <div class="bg-white">
-    <h4 class="h5 p-3">Images</h4>
+    <h4 class="h5 p-3">{{ __('Images') }}</h4>
 
     <div class="mb-3 px-2">
       <button class="btn btn-light" wire:click="enterMode('addGalleryImagesMode')">
         <i class="fas fa-plus-circle mr-1"></i>
-        Add images
+        {{ __('Add images') }}
       </button>
     </div>
 
@@ -108,24 +108,24 @@
 
   {{-- Settings --}}
   <div class="bg-white my-3 p-3">
-    <h4 class="h5 mb-4">Settings</h4>
+    <h4 class="h5 mb-4">{{ __('Settings') }}</h4>
 
     {{-- Show in gallery page setitng --}}
     <div>
       <div class="font-weight-bold mb-3">
-        Show in gallery page
+        {{ __('Show in gallery page') }}
       </div>
       <div>
         @if ($gallery->show_in_gallery_page == 'yes')
           <i class="fas fa-check-circle text-success"></i>
-          Yes
+          {{ __('Yes') }}
         @else
           <i class="fas fa-times-circle text-danger"></i>
-          No
+          {{ __('No') }}
         @endif
         <div>
           <button class="btn text-primary pl-0" wire:click="toggleGalleryPageVisibility">
-            Toggle visibility
+            {{ __('Toggle visibility') }}
           </button>
         </div>
       </div>

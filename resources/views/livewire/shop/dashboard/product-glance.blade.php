@@ -7,7 +7,7 @@
           'bsBgClass' => 'bg-white',
           'btnRoute' => 'menu',
           'iconFaClass' => 'fas fa-dice-d6',
-          'btnTextPrimary' => 'Products',
+          'btnTextPrimary' => __('Products'),
           'btnTextSecondary' => $productCount,
       ])
     </div>
@@ -16,7 +16,7 @@
           'bsBgClass' => 'bg-white',
           'btnRoute' => 'menu',
           'iconFaClass' => 'fas fa-list',
-          'btnTextPrimary' => 'Categories',
+          'btnTextPrimary' => __('Categories'),
           'btnTextSecondary' => $productCategoryCount,
       ])
     </div>

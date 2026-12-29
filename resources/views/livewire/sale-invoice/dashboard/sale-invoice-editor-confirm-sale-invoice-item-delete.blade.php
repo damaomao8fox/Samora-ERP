@@ -6,7 +6,7 @@
         <div class="modal-header">
           <h5 class="modal-title">
             <i class="fas fa-exclamation-triangle text-danger mr-2"></i>
-              Remove item?
+              {{ __('Remove item?') }}
           </h5>
         </div>
   
@@ -46,12 +46,12 @@
             <button wire:click="$dispatch('removeItemFromSaleInvoice', {{ $deletingSaleInvoiceItem->sale_invoice_item_id }})"
                 class="btn btn-sm btn-danger mr-3 p-2"
                 data-dismiss="modal">
-              Remove
+              {{ __('Remove') }}
             </button>
             <button wire:click="$dispatch('exitDeleteSaleInvoiceItem')"
                 class="btn btn-sm btn-secondary mr-3 p-2"
                 data-dismiss="modal">
-              Cancel
+              {{ __('Cancel') }}
             </button>
           </div>
         </div>

@@ -7,19 +7,19 @@
   
     <x-slot name="listHeadingRow">
       <th>
-        ID
+        {{ __('ID') }}
       </th>
       <th>
-        Product
+        {{ __('Product') }}
       </th>
       <th>
-        Question
+        {{ __('Question') }}
       </th>
       <th>
-        Status
+        {{ __('Status') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
   
@@ -38,17 +38,17 @@
             </td>
             <td>
               <span class="badge badge-pill badge-danger p-2">
-                New
+                {{ __('New') }}
               </span>
             </td>
             <td class="text-right">
               @if ($modes['confirmDelete'])
                 @if ($deletingProductQuestion->product_question_id == $productQuestion->product_question_id)
                   <button class="btn btn-danger mr-1" wire:click="deleteProductQuestion">
-                    Confirm delete
+                    {{ __('Confirm delete') }}
                   </button>
                   <button class="btn btn-light mr-1" wire:click="cancelDeleteProductQuestion">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 @endif
               @endif
@@ -56,10 +56,10 @@
                 @if ($deletingProductQuestion->product_question_id == $productQuestion->product_question_id)
                   <span class="text-danger mr-3">
                     <i class="fas fa-exclamation-circle mr-1"></i>
-                    Product question cannot be deleted
+                    {{ __('Product question cannot be deleted') }}
                   </span>
                   <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteProductQuestion">
-                    Cancel
+                    {{ __('Cancel') }}
                   </button>
                 @endif
               @endif
@@ -77,7 +77,7 @@
           <td colspan="4">
             <p class="font-weight-bold h4 py-4 text-center" style="color: #fe8d01;">
               <i class="fas fa-exclamation-circle mr-2"></i>
-              No product questions yet.
+              {{ __('No product questions yet.') }}
             <p>
           </td>
         </x-table-row-component>

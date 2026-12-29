@@ -45,7 +45,7 @@ class GalleryDisplay extends Component
 
     public function updateGalleryNameCompleted(): void
     {
-        session()->flash('message', 'Gallery name updated');
+        session()->flash('message', __('Gallery name updated'));
         $this->exitMode('updateGalleryNameMode');
     }
 

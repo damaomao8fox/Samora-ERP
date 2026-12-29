@@ -34,7 +34,7 @@
                 <div class="text-danger mt-3">
                   <span class="btn btn-light p-1 px-3" wire:click.prevent="addItemToCart({{ $product->product_id }})">
                     <i class="fas fa-plus-circle mr-1"></i>
-                    Cart
+                    {{ __('Cart') }}
                   </span>
                   @include ('partials.dashboard.spinner-button')
                 </div>

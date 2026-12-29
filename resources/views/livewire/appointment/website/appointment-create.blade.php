@@ -28,7 +28,7 @@
       "
       >
         <h1 class="h4 text-center">
-          BOOK APPOINTMENT
+          {{ __('BOOK APPOINTMENT') }}
         </h1>
       </div>
 
@@ -47,7 +47,7 @@
 
           <div class="py-4 px-2 border-top border-bottom bg-white">
             <h2 class="h6 mb-3">
-              Doctor Details:
+              {{ __('Doctor Details:') }}
             </h2>
             <div class="d-flex">
               <div class="mr-4">
@@ -74,7 +74,7 @@
           <div class="py-3 px-2 bg-white">
             <h2 class="h6">
               <i class="fas fa-calendar text-primary"></i>
-              Date
+              {{ __('Date') }}
             </h2>
             <div>
               <input type="date" class="form-control" wire:model.live="appointment_date" />
@@ -85,7 +85,7 @@
           <div class="py-3 px-2 border-bottom bg-white">
             <h2 class="h6">
               <i class="fas fa-clock text-primary"></i>
-              Time
+              {{ __('Time') }}
             </h2>
             <div>
               @if ($availableTimes)
@@ -100,7 +100,7 @@
                 @if ($appointment_date)
                   <div class="text-muted">
                     <i class="fas fa-exclamation-circle mr-1"></i>
-                    Appointment not available on this day
+                    {{ __('Appointment not available on this day') }}
                   </div>
                 @endif
               @endif
@@ -109,27 +109,27 @@
 
           <div class="py-3 pt-4 px-2 bg-white">
             <h2 class="h5">
-              Patient Details
+              {{ __('Patient Details') }}
             </h2>
 
             <div class="form-group">
-              <input type="text" class="form-control" wire:model="applicant_name" placeholder="Name">
+              <input type="text" class="form-control" wire:model="applicant_name" placeholder="{{ __('Name') }}">
               @error('applicant_name') <span class="text-danger">{{ $message }}</span>@enderror
             </div>
 
             <div class="form-group">
-              <input type="text" class="form-control" wire:model="applicant_phone" placeholder="Phone">
+              <input type="text" class="form-control" wire:model="applicant_phone" placeholder="{{ __('Phone') }}">
               @error('applicant_phone') <span class="text-danger">{{ $message }}</span>@enderror
             </div>
     
             <div class="form-group">
-              <textarea rows="3" class="form-control" wire:model="applicant_description" placeholder="Description"></textarea>
+              <textarea rows="3" class="form-control" wire:model="applicant_description" placeholder="{{ __('Description') }}"></textarea>
               @error('applicant_description') <span class="text-danger">{{ $message }}</span>@enderror
             </div>
           </div>
 
           <div class="px-2 mb-4">
-            <button class="btn btn-lg btn-block btn btn-primary mr-3 py-4" wire:click="store">Book appointment</button>
+            <button class="btn btn-lg btn-block btn btn-primary mr-3 py-4" wire:click="store">{{ __('Book appointment') }}</button>
           </div>
         </div>
         <div class="col-md-6" style="background-color: #eef;">

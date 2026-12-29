@@ -1,11 +1,11 @@
 <div>
 
   <h2 class="h4 mb-3">
-    Gallery
+    {{ __('Gallery') }}
   </h2>
 
   <div class="form-group">
-    <label>Select Gallery</label>
+    <label>{{ __('Select Gallery') }}</label>
     <select class="form-control" wire:model="gallery_id">
       @foreach ($galleries as $gallery)
         <option value="{{ $gallery->gallery_id }}">{{ $gallery->name }}</option>
@@ -16,10 +16,10 @@
 
   <div>
     <button class="btn btn-success" wire:click="store">
-      Save
+      {{ __('Save') }}
     </button>
     <button class="btn btn-danger" wire:click="$dispatch('webpageContentCreateGalleryCancelled')">
-      Cancel
+      {{ __('Cancel') }}
     </button>
   </div>
 

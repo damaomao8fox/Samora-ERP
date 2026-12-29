@@ -8,15 +8,15 @@
               <i class="fas fa-users fa-2x text-primary"></i>
             </div>
             <div class="py-3 text-secondary">
-              Example.com was the right choice for me. Loved the services provided
-              by all the staffs.
+              {{ __('Example.com was the right choice for me. Loved the services provided') }}
+              {{ __('by all the staffs.') }}
             </div>
             <div class="bg-primary-rm text-primary p-2">
-              Example Person
+              {{ __('Example Person') }}
               <br />
-              MBA <span class="text-secondary-rm ml-2">June 2020</span>
+              MBA <span class="text-secondary-rm ml-2">{{ __('June 2020') }}</span>
               <br />
-              University of Example
+              {{ __('University of Example') }}
             </div>
           </div>
         </div>

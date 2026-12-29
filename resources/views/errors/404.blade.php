@@ -59,8 +59,8 @@
 
         {{-- Error message brief description. --}}
         <div class="text-muted p-3 text-center">
-          Content you are looking for could not be found.
-          Please go to <a href="/">home</a> page.
+          {{ __('Content you are looking for could not be found.') }}
+          {{ __('Please go to') }} <a href="/">{{ __('home') }}</a> {{ __('page.') }}
         </div>
     </div>
   </div>

@@ -1,10 +1,10 @@
 <div class="card">
 
   <div class="card-body">
-    <h3 class="h5 text-secondary">Create new nav menu</h3>
+    <h3 class="h5 text-secondary">{{ __('Create new nav menu') }}</h3>
   
     <div class="form-group">
-      <label for="">Name</label>
+      <label for="">{{ __('Name') }}</label>
       <input type="text"
           class="form-control"
           wire:model="name">

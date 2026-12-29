@@ -5,13 +5,13 @@
     @include ('partials.dashboard.tool-bar-button-pill', [
         'btnClickMethod' => "enterMode('create')",
         'btnIconFaClass' => 'fas fa-plus-circle',
-        'btnText' => 'New',
+        'btnText' => __('New'),
         'btnCheckMode' => 'create',
     ])
     @include ('partials.dashboard.tool-bar-button-pill', [
         'btnClickMethod' => "enterMode('list')",
         'btnIconFaClass' => 'fas fa-list',
-        'btnText' => 'List',
+        'btnText' => __('List'),
         'btnCheckMode' => 'list',
     ])
     @include ('partials.dashboard.spinner-button')

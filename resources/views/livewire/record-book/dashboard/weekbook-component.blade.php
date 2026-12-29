@@ -1,7 +1,7 @@
 <div class="mb-4">
 
   {{-- Top toolbar --}}
-  <x-toolbar-classic toolbarTitle="Weekbook">
+  <x-toolbar-classic toolbarTitle="{{ __('Weekbook') }}">
     @include ('partials.dashboard.spinner-button')
   </x-toolbar-classic>
 
@@ -25,7 +25,7 @@
       <div class="d-flex justify-content-center justify-content-md-start">
         <input type="date" wire:model="weekStartDate" class="px-3 badge-pill mr-3 border o-border-darker-gray">
         <button class="btn btn-primary px-4 badge-pill o-heading text-white py-1" wire:click="setStartOfWeek">
-          Go
+          {{ __('Go') }}
         </button>
       </div>
       <div class="d-flex justify-content-center justify-content-md-start mx-0 mx-md-3">
@@ -39,7 +39,7 @@
       <div class="col-md-4 p-3">
         <div class="border o-border-radius p-3">
           <div class="mb-2">
-            TOTAL SALES
+            {{ __('TOTAL SALES') }}
           </div>
           <div class="h4 o-heading">
             {{ config('app.transaction_currency_symbol') }}
@@ -50,7 +50,7 @@
       <div class="col-md-4 p-3">
         <div class="border o-border-radius p-3">
           <div class="mb-2">
-            TOTAL PURCHASE
+            {{ __('TOTAL PURCHASE') }}
           </div>
           <div class="h4 o-heading">
             {{ config('app.transaction_currency_symbol') }}
@@ -61,7 +61,7 @@
       <div class="col-md-4 p-3">
         <div class="border o-border-radius p-3">
           <div class="mb-2">
-            TOTAL EXPENSE
+            {{ __('TOTAL EXPENSE') }}
           </div>
           <div class="h4 o-heading">
             {{ config('app.transaction_currency_symbol') }}
@@ -79,19 +79,19 @@
         <thead>
           <tr class="bg-white">
             <th class="o-heading">
-              DATE
+              {{ __('DATE') }}
             </th>
             <th class="o-heading">
-              DAY
+              {{ __('DAY') }}
             </th>
             <th class="o-heading">
-              SALES
+              {{ __('SALES') }}
             </th>
             <th class="o-heading">
-              PURCHASE
+              {{ __('PURCHASE') }}
             </th>
             <th class="o-heading">
-              EXPENSE
+              {{ __('EXPENSE') }}
             </th>
           </tr>
         </thead>
@@ -101,7 +101,7 @@
                 <td>
                   @if (\Carbon\Carbon::today() == $weekBook[$i]['day'])
                     <span class="badge-pill badge-success h6 o-heading text-white py-1">
-                      TODAY
+                      {{ __('TODAY') }}
                     </span>
 
                   @else
@@ -116,10 +116,10 @@
                 <td>
                   <span class="badge-pill mr-3 text-primary px-3 py-1" style="background-color: #e3f2fd;">
                   {{ $weekBook[$i]['totalBills'] }}
-                  bills
+                  {{ __('bills') }}
                   </span>
                   <span class="o-heading">
-                    Total:
+                    {{ __('Total:') }}
                     {{ config('app.transaction_currency_symbol') }}
                     @php echo number_format( $weekBook[$i]['totalAmount'] ); @endphp
                   </span>
@@ -127,10 +127,10 @@
                 <td>
                   <span class="badge-pill mr-3 text-primary px-3 py-1" style="background-color: #e3f2fd;">
                     {{ $weekBookPurchase[$i]['totalBills'] }}
-                    bills
+                    {{ __('bills') }}
                   </span>
                   <span class="o-heading">
-                    Total:
+                    {{ __('Total:') }}
                     {{ config('app.transaction_currency_symbol') }}
                     @php echo number_format( $weekBookPurchase[$i]['totalAmount'] ); @endphp
                   </span>
@@ -138,10 +138,10 @@
                 <td>
                   <span class="badge-pill mr-3 text-primary px-3 py-1" style="background-color: #e3f2fd;">
                     {{ $weekBookExpense[$i]['totalBills'] }}
-                    bills
+                    {{ __('bills') }}
                   </span>
                   <span class="o-heading">
-                    Total:
+                    {{ __('Total:') }}
                     {{ config('app.transaction_currency_symbol') }}
                     @php echo number_format( $weekBookExpense[$i]['totalAmount'] ); @endphp
                   </span>
@@ -152,7 +152,7 @@
         <tfoot class="bg-white">
           <tr>
             <td colspan="2" class="mr-3 o-heading">
-              Total
+              {{ __('Total') }}
             </td>
             <td class="o-heading">
               {{ config('app.transaction_currency_symbol') }}

@@ -6,7 +6,7 @@
         <div class="pt-2">
           <div class="d-flex">
             <div class="mr-4 font-weight-bold">
-              Total : {{ count($websiteOrders) }}
+              {{ __('Total :') }} {{ count($websiteOrders) }}
             </div>
           </div>
         </div>
@@ -14,7 +14,7 @@
           <div class="d-flex">
             <div class="d-flex flex-column justify-content-center mr-3 o-heading o-linear-gradient-text-color">
               <i class="fas fa-funnel mr-1"></i>
-              Filter
+              {{ __('Filter') }}
             </div>
             <div class="dropdown">
               <button class="btn
@@ -32,34 +32,34 @@
                   dropdown-toggle"
                   type="button" id="dropdownMenuButtonToolbar" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 @if ($modes['showOnlyNewMode'])
-                  New
+                  {{ __('New') }}
                 @elseif ($modes['showOnlyOpenMode'])
-                  Open
+                  {{ __('Open') }}
                 @elseif ($modes['showOnlyRejectedMode'])
-                  Rejected
+                  {{ __('Rejected') }}
                 @elseif ($modes['showOnlyDeliveredMode'])
-                  Delivered
+                  {{ __('Delivered') }}
                 @elseif ($modes['showAllMode'])
-                  All
+                  {{ __('All') }}
                 @else
-                  Whoops
+                  {{ __('Whoops') }}
                 @endif
               </button>
               <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButtonToolbar">
                 <button class="dropdown-item" wire:click="enterMode('showOnlyNewMode')">
-                  New
+                  {{ __('New') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showOnlyOpenMode')">
-                  Open
+                  {{ __('Open') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showOnlyDeliveredMode')">
-                  Delivered
+                  {{ __('Delivered') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showOnlyRejectedMode')">
-                  Rejected
+                  {{ __('Rejected') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showAllMode')">
-                  All
+                  {{ __('All') }}
                 </button>
               </div>
             </div>
@@ -70,28 +70,28 @@
 
     <x-slot name="listHeadingRow">
       <th class="d-none d-md-table-cell" style="width: 120px;">
-        Order ID
+        {{ __('Order ID') }}
       </th>
       <th class="d-none d-md-table-cell" style="width: 200px;">
-        Date
+        {{ __('Date') }}
       </th>
       <th class="d-none d-md-table-cell" style="width: 200px;">
-        Time
+        {{ __('Time') }}
       </th>
       <th class="d-none d-md-table-cell" style="width: 200px;">
-        Phone
+        {{ __('Phone') }}
       </th>
       <th class="d-none d-md-table-cell" style="width: 200px;">
-        Address
+        {{ __('Address') }}
       </th>
       <th class="d-none d-md-table-cell" style="width: 200px;">
-        Total
+        {{ __('Total') }}
       </th>
       <th class="d-none d-md-table-cell">
-        Status
+        {{ __('Status') }}
       </th>
       <th class="d-none d-md-table-cell text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -105,7 +105,7 @@
           <x-table-cell>
             @if ($order->created_at->isToday())
               <span class="text-success" style="font-weight: bold;">
-                Today
+                {{ __('Today') }}
               </span>
             @else
               {{ $order->created_at->toDateString() }}
@@ -162,7 +162,7 @@
               @if ($order->created_at->isToday())
                 <i class="fas fa-star mr-3 text-primary"></i>
                 <span class="text-primary" style="font-weight: bold;">
-                  Today
+                  {{ __('Today') }}
                 </span>
               @else
                 {{ $order->created_at->toDateString() }}

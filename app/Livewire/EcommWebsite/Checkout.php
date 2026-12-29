@@ -74,12 +74,12 @@ class Checkout extends Component
                 session()->forget('cartItems');
                 session()->forget('cart');
 
-                session()->flash('message', 'Order received. We will call you!');
+                session()->flash('message', __('Order received. We will call you!'));
                 $this->resetInputFields();
             }
         } catch (\Exception $e) {
             DB::rollback();
-            session()->flash('errorDbTransaction', 'Some error in DB transaction.');
+            session()->flash('errorDbTransaction', __('Some error in DB transaction.'));
         }
     }
 

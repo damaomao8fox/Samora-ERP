@@ -3,6 +3,6 @@
   @if (false)
     <i class="fas fa-pencil-alt"></i>
   @else
-    Edit
+    {{ __('Edit') }}
   @endif
 </button>

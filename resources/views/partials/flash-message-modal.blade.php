@@ -10,7 +10,7 @@
             {{ $message }}
           </h5>
           <div class="border-0 text-center">
-            <button type="button" class="btn btn-light border p-3" data-dismiss="modal">OK</button>
+            <button type="button" class="btn btn-light border p-3" data-dismiss="modal">{{ __('OK') }}</button>
           </div>
         </div>
         @endif

@@ -3,7 +3,7 @@
   <div class="card-body p-0">
     <div class="m-3">
       <h2 class="h4">
-        Net Calculation
+        {{ __('Net Calculation') }}
       </h2>
     </div>
 
@@ -18,7 +18,7 @@
       </div>
       <div class="my-2">
         <button class="btn btn-success" wire:click="render">
-          Go
+          {{ __('Go') }}
         </button>
       </div>
       @include ('partials.dashboard.spinner-button')
@@ -28,28 +28,28 @@
       <table class="table mb-0">
         <tbody>
           <tr>
-            <th class="text-secondary">Sales</th>
+            <th class="text-secondary">{{ __('Sales') }}</th>
             <td>
               {{ config('app.transaction_currency_symbol') }}
               @php echo number_format( $saleInvoiceTotal ); @endphp
             </td>
           </tr>
           <tr>
-            <th class="text-secondary">Purchases</th>
+            <th class="text-secondary">{{ __('Purchases') }}</th>
             <td>
               {{ config('app.transaction_currency_symbol') }}
               @php echo number_format( $purchaseTotal ); @endphp
             </td>
           </tr>
           <tr>
-            <th class="text-secondary">Expense</th>
+            <th class="text-secondary">{{ __('Expense') }}</th>
             <td>
               {{ config('app.transaction_currency_symbol') }}
               @php echo number_format( $expenseTotal ); @endphp
             </td>
           </tr>
           <tr class="@if ($netTotal >= 0) bg-success text-white @else bg-danger text-white @endif">
-            <th>Net</th>
+            <th>{{ __('Net') }}</th>
             <td>
               {{ config('app.transaction_currency_symbol') }}
               @php echo number_format( $netTotal ); @endphp

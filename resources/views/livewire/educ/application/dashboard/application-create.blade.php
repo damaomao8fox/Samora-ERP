@@ -2,7 +2,7 @@
 
   <div class="card-body p-3">
     <h1 class="h5 font-weight-bold mb-4">
-      Create application
+      {{ __('Create application') }}
     </h1>
 
     <select class="w-100 h-100 custom-control border-0 bg-white" wire:model="educ_institution_id" wire:change="selectEducInstitution">

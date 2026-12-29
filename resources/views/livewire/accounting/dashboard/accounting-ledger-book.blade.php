@@ -2,13 +2,13 @@
 
   <div class="p-3">
     <h1 class="h4 text-primary">
-      Ledger
+      {{ __('Ledger') }}
     </h1>
   </div>
 
   <div class="p-3">
     <div class="form-group">
-      <label>Account</label>
+      <label>{{ __('Account') }}</label>
       <select class="custom-select" wire:model="selected_account_id">
         <option>---</option>
         @foreach ($abAccounts as $abAccount)
@@ -22,7 +22,7 @@
 
     <div class="py-3">
       <button type="submit" class="btn btn-success" wire:click="selectAbAccount">
-        Go
+        {{ __('Go') }}
       </button>
     </div>
   </div>
@@ -38,14 +38,14 @@
         <table class="table table-bordered table-striped mb-0">
           <thead>
             <tr class="bg-success text-white">
-              <th>Date</th>
-              <th>Particulars</th>
-              <th>Journal Entry ID</th>
-              <th>Amount</th>
-              <th>Date</th>
-              <th>Particulars</th>
-              <th>Journal Entry ID</th>
-              <th>Amount</th>
+              <th>{{ __('Date') }}</th>
+              <th>{{ __('Particulars') }}</th>
+              <th>{{ __('Journal Entry ID') }}</th>
+              <th>{{ __('Amount') }}</th>
+              <th>{{ __('Date') }}</th>
+              <th>{{ __('Particulars') }}</th>
+              <th>{{ __('Journal Entry ID') }}</th>
+              <th>{{ __('Amount') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -94,14 +94,14 @@
                     {{ $ledgerEntry->amount }}
                   </td>
                 @else
-                  WHOOPS
+                  {{ __('WHOOPS') }}
                 @endif
               </tr>
             @endforeach
           </tbody>
           <tfoot>
             <tr class="border">
-              <th colspan="3">Total</th>
+              <th colspan="3">{{ __('Total') }}</th>
               <td class="font-weight-bold">
                 {{ $debitTotal }}
               </td>
@@ -112,7 +112,7 @@
               </td>
             </tr>
             <tr class="border">
-              <th colspan="3">Opening balance</th>
+              <th colspan="3">{{ __('Opening balance') }}</th>
               <td class="font-weight-bold">
                 0
               </td>
@@ -122,7 +122,7 @@
               </td>
             </tr>
             <tr class="border">
-              <th colspan="3">Closing balance</th>
+              <th colspan="3">{{ __('Closing balance') }}</th>
               <td class="font-weight-bold">
                 @if ($closingBalance >= 0)
                   {{ $closingBalance }}
@@ -142,7 +142,7 @@
     </div>
   @else
     <div class="p-3 text-muted">
-      Select an account
+      {{ __('Select an account') }}
     </div>
   @endif
 

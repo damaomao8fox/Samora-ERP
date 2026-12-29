@@ -2,15 +2,15 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total: {{ count($expenses) }}
+      {{ __('Total:') }} {{ count($expenses) }}
     </x-slot>
 
     <x-slot name="listHeadingRow">
-      <th class="d-none d-md-table-cell">ID</th>
-      <th class="d-none d-md-table-cell">Date</th>
-      <th class="d-none d-md-table-cell">Expense</th>
-      <th class="d-none d-md-table-cell">Amount</th>
-      <th class="d-none d-md-table-cell text-right">Action</th>
+      <th class="d-none d-md-table-cell">{{ __('ID') }}</th>
+      <th class="d-none d-md-table-cell">{{ __('Date') }}</th>
+      <th class="d-none d-md-table-cell">{{ __('Expense') }}</th>
+      <th class="d-none d-md-table-cell">{{ __('Amount') }}</th>
+      <th class="d-none d-md-table-cell text-right">{{ __('Action') }}</th>
     </x-slot>
 
     <x-slot name="listBody">
@@ -40,10 +40,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingExpense->expense_id == $expense->expense_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteExpense">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteExpense">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -51,10 +51,10 @@
               @if ($deletingExpense->expense_id == $expense->expense_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Expense cannot be deleted
+                  {{ __('Expense cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteExpense">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

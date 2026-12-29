@@ -9,7 +9,7 @@
           <div class="d-flex flex-column h-100" >
             <div class="bg-white py-3 flex-grow-1 border rounded">
               <div class="h5 mb-3 pl-3 o-heading">
-                Product categories
+                {{ __('Product categories') }}
               </div>
               @php
                 $ii = 0;
@@ -37,7 +37,7 @@
               <div class="p-3 border-top text-center">
                 <a href="#o-all-categories" class="text-dark">
                 <button class="btn btn-danger w-100">
-                  See all categories
+                  {{ __('See all categories') }}
                 </button>
                 </a>
               </div>
@@ -50,7 +50,7 @@
           <div class="d-flex flex-column h-100">
             <div>
               <h2 class="h5 text-dark o-heading mb-4">
-                Featured products
+                {{ __('Featured products') }}
               </h2>
             </div>
             <div class="flex-grow-1">
@@ -108,10 +108,10 @@
       --}}
       <div class="container py-5">
         <h2 class="h5 o-heading mt-2 mb-1">
-          Most viewed
+          {{ __('Most viewed') }}
         </h2>
         <p class="text-secondary">
-          Our most viewed products
+          {{ __('Our most viewed products') }}
         </p>
         <div class="row">
           @foreach (\App\Models\Product\Product::orderBy('website_views', 'desc')->limit('3')->get() as $product)
@@ -160,10 +160,10 @@
 
       <div class="container py-5" id="o-all-categories">
         <h2 class="h4 o-heading mt-2 mb-1">
-          Categories
+          {{ __('Categories') }}
         </h2>
         <p class="text-secondary">
-          Browse our products by category
+          {{ __('Browse our products by category') }}
         </p>
         <div class="row">
           @foreach ($productCategories as $productCategory)
@@ -190,7 +190,7 @@
                             </h2>
                           </div>
                           <div class="py-1 px-2 pb-3 text-muted text-center">
-                            Products:
+                            {{ __('Products:') }}
                             {{ count($productCategory->products) }}
                           </div>
                         </div>
@@ -217,7 +217,7 @@
     <div class="container-fluid py-5 border bg-light">
       <div class="container">
         <h2 class="h5 o-heading mb-4">
-          What our customers say
+          {{ __('What our customers say') }}
         </h2>
         @livewire ('testimonial.website.testimonial-list')
       </div>

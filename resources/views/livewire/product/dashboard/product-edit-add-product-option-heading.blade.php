@@ -2,12 +2,12 @@
 
   <div class="mb-3">
     <div class="font-weight-bold">
-      Add product option heading
+      {{ __('Add product option heading') }}
     </div>
   </div>
 
   <div class="form-group">
-    <label>Option Heading</label>
+    <label>{{ __('Option Heading') }}</label>
     <input type="text" class="form-control" wire:model="product_option_heading_name">
     @error ('product_option_heading_name')
       <div class="text-danger">

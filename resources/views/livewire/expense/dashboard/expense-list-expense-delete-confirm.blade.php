@@ -6,7 +6,7 @@
         <div class="modal-header">
           <h5 class="modal-title">
             <i class="fas fa-exclamation-circle text-danger mr-2"></i>
-              Delete expense?
+              {{ __('Delete expense?') }}
           </h5>
         </div>
   
@@ -17,7 +17,7 @@
                 <div class="d-flex justify-content-center h-100 text-secondary">
                   <div class="d-flex justify-content-center align-self-center">
                     <h3 class="h5 font-weight-bold p-3">
-                      Expense ID: {{ $expense->expense_id }}
+                      {{ __('Expense ID:') }} {{ $expense->expense_id }}
                     </h3>
                   </div>
                 </div>
@@ -35,12 +35,12 @@
             <button wire:click="deleteExpense({{ $expense }})"
                 class="btn btn-sm btn-danger mr-3 p-2"
                 data-dismiss="modal">
-              Remove
+              {{ __('Remove') }}
             </button>
             <button wire:click="$dispatch('exitConfirmExpenseDelete')"
                 class="btn btn-sm btn-secondary mr-3 p-2"
                 data-dismiss="modal">
-              Cancel
+              {{ __('Cancel') }}
             </button>
           </div>
         </div>

@@ -19,9 +19,9 @@
       <div class="py-3 text-center">
         <div class="h4 text-muted">
           @if (false)
-            CUSTOMER DISPLAY
+            {{ __('CUSTOMER DISPLAY') }}
           @else
-            TOTAL AMOUNT
+            {{ __('TOTAL AMOUNT') }}
           @endif
 
         </div>
@@ -31,7 +31,7 @@
         </div>
         @if ($modes['paid'])
           <div class="h4 text-muted">
-            RETURN
+            {{ __('RETURN') }}
           </div>
           <div class="h1 o-heading mb-0">
             {{ config('app.transaction_currency_symbol') }}
@@ -42,7 +42,7 @@
       </div>
       <div class="bg-success text-white py-3 text-center">
         <div class="h5 o-heading text-white mb-0">
-          TRANSACTION SUMMARY
+          {{ __('TRANSACTION SUMMARY') }}
         </div>
       </div>
       <div class="table-responsive mb-0 bg-white">
@@ -51,7 +51,7 @@
             <tr class="p-0">
               <td class="w-50 p-0 h-100 o-heading border-0 py-2">
                 <span class="ml-4">
-                  Subtotal
+                  {{ __('Subtotal') }}
                 </span>
               </td>
               <td class="p-0 h-100 o-heading pl-3 border-0 py-2">
@@ -83,7 +83,7 @@
                           <option value="20">20 %</option>
                           <option value="25">25 %</option>
                           <option value="50">50 %</option>
-                          <option value="manual">Manual</option>
+                          <option value="manual">{{ __('Manual') }}</option>
                         </select>
                         @else
                           {{ $discount_percentage }} %
@@ -147,7 +147,7 @@
             <tr class="border-bottom-m">
               <td class="w-50 p-0 h-100 o-heading border-0 pt-2">
                 <span class="ml-4">
-                  Taxable amount
+                  {{ __('Taxable amount') }}
                 </span>
               </td>
               <td class="p-0 h-100 o-heading pl-3 pt-2 border-0">
@@ -186,7 +186,7 @@
             <tr>
               <td class="w-50 p-0 o-heading border-0">
                 <span class="ml-4 d-inline-block">
-                  Total
+                  {{ __('Total') }}
                 </span>
               </td>
               <td class="p-0 h-100 o-heading pl-3 border-0">
@@ -202,13 +202,13 @@
 
   <div>
     <h2 class="h4 text-dark o-heading pl-4 py-4">
-      Payment
+      {{ __('Payment') }}
     </h2>
     @if (false)
     <div class="d-flex justify-content-between bg-primary text-white">
       <div class="d-flex flex-column justify-content-center">
         <h2 class="h4 bg-primary text-white o-heading pl-2">
-          Payment
+          {{ __('Payment') }}
         </h2>
       </div>
       <div>
@@ -217,7 +217,7 @@
       <div class="px-3 mb-2">
         @if ($modes['multiplePayments'])
           <button class="btn btn-sm mr-3 border-secondary" wire:click="exitMultiplePaymentsMode">
-            Single payment
+            {{ __('Single payment') }}
           </button>
         @else
           <button class="btn btn-sm mr-3
@@ -237,7 +237,7 @@
           <tr style="height: 50px;" class="bg-light">
             <td class="w-50 p-0 p-0 o-heading border-0">
               <span class="ml-4 d-inline-block mt-2 mb-3">
-                Tender Amount
+                {{ __('Tender Amount') }}
               </span>
               <span class="pl-2">
                 (
@@ -265,7 +265,7 @@
           <tr style="height: 50px;" class="bg-light">
             <td class="w-50 p-0 pt-2 o-heading border-0">
               <span class="ml-4">
-                Payment type
+                {{ __('Payment type') }}
               </span>
             </td>
             <td class="p-0 h-100 w-50 o-heading border-0">
@@ -320,7 +320,7 @@
           <tr class="border-0" style="height: 50px;" wire:key="{{ $key }}">
             <td class="w-50 p-0 o-heading border-0 bg-white">
               <span class="ml-4">
-                Tender amount
+                {{ __('Tender amount') }}
               </span>
             </td>
             <td class="border-0 bg-white p-0 o-heading pl-1">
@@ -339,7 +339,7 @@
           <tr class="border-0" style="height: 50px;" wire:key="abcdedfg">
             <td class="w-50 p-0 pt-2 o-heading border-0">
               <span class="ml-4">
-                Return
+                {{ __('Return') }}
               </span>
             </td>
             <td class="text-danger border-0">
@@ -362,20 +362,20 @@
           class="btn btn-success w-100 py-3 o-heading text-white"
           wire:click="store">
         <i class="fas fa-check-circle mr-3"></i>
-        CONFIRM
+        {{ __('CONFIRM') }}
       </button>
     @else
       <button
           onclick="this.disabled=true;"
           class="btn btn-block btn-lg btn-success py-4 m-0"
           wire:click="finishPayment">
-        FINISH
+        {{ __('FINISH') }}
       </button>
       <button
           onclick="this.disabled=true;"
           class="btn btn-block btn-lg btn-primary py-4 m-0"
           wire:click="finishPayment">
-        PRINT
+        {{ __('PRINT') }}
       </button>
     @endif
   </div>

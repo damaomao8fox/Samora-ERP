@@ -9,7 +9,7 @@
       |
       --}}
 
-      <x-toolbar-classic toolbarTitle="Sale quotation">
+      <x-toolbar-classic toolbarTitle="{{ __('Sale quotation') }}">
         @include ('partials.dashboard.spinner-button')
         @include ('partials.dashboard.tool-bar-button-pill', [
             'btnClickMethod' => '$refresh',
@@ -43,7 +43,7 @@
                     <table class="table table-sm mb-0">
                       <tr>
                         <td class="font-weight-bold border-0 px-0 py-0 pr-4">
-                          Address
+                          {{ __('Address') }}
                         </td>
                         <td class="border-0 py-0">
                           {{ $company->address }}
@@ -51,7 +51,7 @@
                       </tr>
                       <tr>
                         <td class="font-weight-bold border-0 px-0 py-0">
-                          PAN No
+                          {{ __('PAN No') }}
                         </td>
                         <td class="border-0 py-0">
                           {{ $company->pan_number }}
@@ -67,7 +67,7 @@
           <div class="d-flex justify-content-between mb-0 py-3 border-top border-bottom">
             <div>
               <div class="mb-2 font-weight-bold">
-                To
+                {{ __('To') }}
               </div>
               <div>
                 <h2 class="h5 font-weight-bold mt-2 mb-0">
@@ -94,7 +94,7 @@
                   </tr>
                   <tr>
                     <td class="border-0 px-0 p-0">
-                      PAN No:
+                      {{ __('PAN No:') }}
                       @if ($saleQuotation->customer)
                         @if ($saleQuotation->customer->pan_num)
                           {{ $saleQuotation->customer->pan_num }}
@@ -113,7 +113,7 @@
             <div class="px-4">
               <div class="mb-1">
                 <div class="font-weight-bold">
-                  Quotation no:
+                  {{ __('Quotation no:') }}
                 </div>
                 <div>
                   {{ $saleQuotation->sale_quotation_id }}
@@ -121,7 +121,7 @@
               </div>
               <div>
                 <div class="font-weight-bold">
-                  Date:
+                  {{ __('Date:') }}
                 </div>
                 <div>
                   {{ $saleQuotation->sale_quotation_date }}
@@ -145,11 +145,11 @@
           <table class="table table-sm table-hover border-dark shadow-sm mb-0">
             <thead>
               <tr>
-                <th class="py-2 pl-2" style="border: 1px solid black;">SN</th>
-                <th class="py-2 pl-2" style="border: 1px solid black;">Item</th>
-                <th class="py-2" style="border: 1px solid black;">Qty</th>
-                <th class="py-2" style="border: 1px solid black;">Rate</th>
-                <th class="py-2" style="border: 1px solid black;">Amount</th>
+                <th class="py-2 pl-2" style="border: 1px solid black;">{{ __('SN') }}</th>
+                <th class="py-2 pl-2" style="border: 1px solid black;">{{ __('Item') }}</th>
+                <th class="py-2" style="border: 1px solid black;">{{ __('Qty') }}</th>
+                <th class="py-2" style="border: 1px solid black;">{{ __('Rate') }}</th>
+                <th class="py-2" style="border: 1px solid black;">{{ __('Amount') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -179,7 +179,7 @@
                 <td class="border-0"></td>
                 <td class="border-0"></td>
                 <td class="o-heading text-right pr-3 py-3">
-                  Subtotal
+                  {{ __('Subtotal') }}
                 </td>
                 <td class="font-weight-bold py-3">
                   @php echo number_format( $saleQuotation->getTotalAmountRaw() ); @endphp
@@ -190,7 +190,7 @@
                 <td class="border-0"></td>
                 <td class="border-0"></td>
                 <td class="font-weight-bold text-right pr-3 py-3">
-                  Total
+                  {{ __('Total') }}
                 </td>
                 <td class="font-weight-bold py-3">
                   @php echo number_format( $saleQuotation->getTotalAmount() ); @endphp
@@ -216,7 +216,7 @@
                     Rs @php echo number_format( $item->price_per_unit); @endphp
                   </span>
                   <span class="text-secondary">
-                    Qty: {{ $item->quantity }}
+                    {{ __('Qty:') }} {{ $item->quantity }}
                   </span>
                 </td>
                 <td class="text-right">
@@ -233,7 +233,7 @@
             <tfoot style="background-image: linear-gradient(to right, white, #abc);">
               <tr>
                 <td class="o-heading">
-                  Total
+                  {{ __('Total') }}
                 </td>
                 <td class="font-weight-bold text-right">
                   @php echo number_format( $saleQuotation->getTotalAmountRaw() ); @endphp
@@ -241,7 +241,7 @@
               </tr>
               <tr class="border-0">
                 <td class="o-heading border-0">
-                  Grand total
+                  {{ __('Grand total') }}
                 </td>
                 <td class="font-weight-bold text-right border-0">
                   @php echo number_format( $saleQuotation->getTotalAmount() ); @endphp
@@ -258,18 +258,18 @@
     <div class="d-flex justify-content-between">
       <div>
         <h2 class="h5 font-weight-bold">
-          Terms and conditions
+          {{ __('Terms and conditions') }}
         </h2>
         <ul class="pl-3">
-          <li>Valid for two weeks.</li>
-          <li>13% VAT will be added.</li>
+          <li>{{ __('Valid for two weeks.') }}</li>
+          <li>{{ __('13% VAT will be added.') }}</li>
         </ul>
       </div>
       <div>
         <div class="p-5"style="border-bottom: 1px solid black;">
         </div>
         <div>
-        Signature
+        {{ __('Signature') }}
         </div>
       </div>
     </div>

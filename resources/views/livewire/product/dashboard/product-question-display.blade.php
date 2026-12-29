@@ -18,7 +18,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Product question
+      {{ __('Product question') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $productQuestion->product_question_id }}
     </x-slot>
@@ -28,7 +28,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitProductQuestionDisplay')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -41,7 +41,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Product
+          {{ __('Product') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $productQuestion->product->name }}
@@ -52,7 +52,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Product question
+          {{ __('Product question') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $productQuestion->question_text }}
@@ -63,7 +63,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Product question ID
+          {{ __('Product question ID') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $productQuestion->product_question_id }}
@@ -74,7 +74,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Posted Date
+          {{ __('Posted Date') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $productQuestion->created_at->toDateString() }}
@@ -85,7 +85,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Writer name
+          {{ __('Writer name') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $productQuestion->writer_name }}
@@ -96,7 +96,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Writer info
+          {{ __('Writer info') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $productQuestion->writer_info }}
@@ -116,11 +116,11 @@
           <div>
             <div>
               <strong>
-                Delete this product question
+                {{ __('Delete this product question') }}
               </strong>
             </div>
             <div>
-              Once you delete, it cannot be undone. Please be sure.
+              {{ __('Once you delete, it cannot be undone. Please be sure.') }}
             </div>
           </div>
         </div>

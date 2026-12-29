@@ -1,7 +1,7 @@
 <div>
 
   <h2 class="h5 font-weight-bold my-3">
-    Edit image
+    {{ __('Edit image') }}
   </h2>
 
   <div class="form-group">

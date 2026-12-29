@@ -15,7 +15,7 @@
             <div class="row p-4" style="margin: auto;">
               <div class="col-md-3 mb-3">
                 <div class="mb-1">
-                  Vendor
+                  {{ __('Vendor') }}
                   OLA
                 </div>
                 <div class="h5">
@@ -25,7 +25,7 @@
                   @else
                     <i class="fas fa-exclamation-circle text-muted mr-2"></i>
                     <span class="text-muted">
-                      None
+                      {{ __('None') }}
                     </span>
                   @endif
                 </div>
@@ -33,7 +33,7 @@
 
               <div class="col-md-3 mb-3">
                 <div class="mb-1">
-                  Purchase ID
+                  {{ __('Purchase ID') }}
                 </div>
                 <div class="h5">
                   {{ $purchase->purchase_id }}
@@ -42,7 +42,7 @@
 
               <div class="col-md-3 mb-3">
                 <div class="mb-1">
-                  Purchase Date
+                  {{ __('Purchase Date') }}
                 </div>
                 <div class="h5">
                   {{ $purchase->created_at->toDateString() }}
@@ -51,33 +51,33 @@
 
               <div class="col-md-3 mb-3">
                 <div class="mb-1">
-                  Created by
+                  {{ __('Created by') }}
                 </div>
                 <div class="h5">
                   @if ($purchase->creator)
                     {{ $purchase->creator->name }}
                   @else
-                    Unknown
+                    {{ __('Unknown') }}
                   @endif
                 </div>
               </div>
 
               <div class="col-md-3 mb-3">
                 <div>
-                  Payment Status
+                  {{ __('Payment Status') }}
                 </div>
                 <div>
                   @if ( $purchase->payment_status == 'paid')
                   <span class="badge badge-pill badge-success">
-                  Paid
+                  {{ __('Paid') }}
                   </span>
                   @elseif ( $purchase->payment_status == 'partially_paid')
                   <span class="badge badge-pill badge-warning">
-                  Partial
+                  {{ __('Partial') }}
                   </span>
                   @elseif ( $purchase->payment_status == 'pending')
                   <span class="badge badge-pill badge-danger">
-                  Pending
+                  {{ __('Pending') }}
                   </span>
                   @else
                   <span class="badge badge-pill badge-secondary">
@@ -86,13 +86,13 @@
                   @endif
                  <div>
                    <div class="text-primary" role="button" wire:click="enterMode('showPayments')">
-                     Show payments
+                     {{ __('Show payments') }}
                    </div>
                  </div>
                  @if (false && $modes['showPayments'])
                    <div>
                      <div>
-                       Payments
+                       {{ __('Payments') }}
                      </div>
                      <div>
                        @foreach ($purchase->purchasePayments as $purchasePayment)
@@ -122,11 +122,11 @@
             <thead>
               <tr>
                 <th>#</th>
-                <th>Item</th>
-                <th>Quantity</th>
-                <th>Unit</th>
-                <th>Price per unit</th>
-                <th>Amount</th>
+                <th>{{ __('Item') }}</th>
+                <th>{{ __('Quantity') }}</th>
+                <th>{{ __('Unit') }}</th>
+                <th>{{ __('Price per unit') }}</th>
+                <th>{{ __('Amount') }}</th>
               </tr>
             </thead>
             <tbody class="bg-white">
@@ -160,7 +160,7 @@
               <tr class="border-0">
                 <td colspan="5" class="font-weight-bold text-right border-0">
                   <strong>
-                  Subtotal
+                  {{ __('Subtotal') }}
                   </strong>
                 </td>
                 <td class="border-0">
@@ -182,7 +182,7 @@
               <tr class="border-0">
                 <td colspan="5" class="font-weight-bold text-right border-0">
                   <strong>
-                  Total
+                  {{ __('Total') }}
                   </strong>
                 </td>
                 <td class="border-0">
@@ -211,7 +211,7 @@
                         @php echo number_format( $item->purchase_price_per_unit ); @endphp
                       </span>
                       <span class="text-primary">
-                        Qty:
+                        {{ __('Qty:') }}
                         {{ $item->quantity }}
                         {{ $item->unit }}
                       </span>
@@ -228,7 +228,7 @@
             <tfoot class="bg-white">
               <tr class="font-weight-bold">
                 <th colspan="2" class="text-right mr-3">
-                  Total
+                  {{ __('Total') }}
                 </th>
                 <td>
                   Rs

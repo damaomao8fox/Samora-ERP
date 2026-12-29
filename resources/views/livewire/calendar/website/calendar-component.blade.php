@@ -24,7 +24,7 @@
                                                     color: @if ($cmsTheme) {{ $cmsTheme->ascent_text_color }} @else black @endif ;">
     <div class="mb-3 mb-0 text-center text-md-left">
       <div class="h5 o-heading mb-3" style="color: @if ($cmsTheme) {{ $cmsTheme->ascent_text_color }} @else black @endif;">
-        Today
+        {{ __('Today') }}
       </div>
       <div class="h4 o-heading mb-0" style="color: @if ($cmsTheme) {{ $cmsTheme->ascent_text_color }} @else black @endif;">
         {{ \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($today['day'], 'english') }}
@@ -45,7 +45,7 @@
           @endforeach
         @else
           <div class="p-0">
-            No calendar events
+            {{ __('No calendar events') }}
           </div>
         @endif
       </div>
@@ -68,29 +68,29 @@
           <div class="d-flex justify-content-center justify-content-md-start">
             <button class="btn btn-primary px-3 mr-3 o-border-radius-sm shadow">
               <i class="fas fa-arrow-left mr-1"></i>
-              Previous
+              {{ __('Previous') }}
             </button>
             <div class="dropdown mr-3" style="position: relative; z-index: 10000;">
               <button class="btn btn-success border dropdown-toggle o-border-radius-sm h-100 shadow" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                Select Month
+                {{ __('Select Month') }}
               </button>
               <div class="dropdown-menu" aria-labelledby="monthDropdownMenu">
-                <button class="dropdown-item" type="button" wire:click="selectMonth('Baisakh')">Baisakh</button>
-                <button class="dropdown-item" type="button" wire:click="selectMonth('Jestha')">Jestha</button>
-                <button class="dropdown-item" type="button" wire:click="selectMonth('Asadh')">Asadh</button>
-                <button class="dropdown-item" type="button" wire:click="selectMonth('Shrawan')">Shrawan</button>
-                <button class="dropdown-item" type="button" wire:click="selectMonth('Bhadra')">Bhadra</button>
-                <button class="dropdown-item" type="button" wire:click="selectMonth('Ashwin')">Ashwin</button>
-                <button class="dropdown-item" type="button" wire:click="selectMonth('Kartik')">Kartik</button>
-                <button class="dropdown-item" type="button" wire:click="selectMonth('Mangsir')">Mangsir</button>
-                <button class="dropdown-item" type="button" wire:click="selectMonth('Poush')">Poush</button>
-                <button class="dropdown-item" type="button" wire:click="selectMonth('Magh')">Magh</button>
-                <button class="dropdown-item" type="button" wire:click="selectMonth('Falgun')">Falgun</button>
-                <button class="dropdown-item" type="button" wire:click="selectMonth('Chaitra')">Chaitra</button>
+                <button class="dropdown-item" type="button" wire:click="selectMonth('Baisakh')">{{ __('Baisakh') }}</button>
+                <button class="dropdown-item" type="button" wire:click="selectMonth('Jestha')">{{ __('Jestha') }}</button>
+                <button class="dropdown-item" type="button" wire:click="selectMonth('Asadh')">{{ __('Asadh') }}</button>
+                <button class="dropdown-item" type="button" wire:click="selectMonth('Shrawan')">{{ __('Shrawan') }}</button>
+                <button class="dropdown-item" type="button" wire:click="selectMonth('Bhadra')">{{ __('Bhadra') }}</button>
+                <button class="dropdown-item" type="button" wire:click="selectMonth('Ashwin')">{{ __('Ashwin') }}</button>
+                <button class="dropdown-item" type="button" wire:click="selectMonth('Kartik')">{{ __('Kartik') }}</button>
+                <button class="dropdown-item" type="button" wire:click="selectMonth('Mangsir')">{{ __('Mangsir') }}</button>
+                <button class="dropdown-item" type="button" wire:click="selectMonth('Poush')">{{ __('Poush') }}</button>
+                <button class="dropdown-item" type="button" wire:click="selectMonth('Magh')">{{ __('Magh') }}</button>
+                <button class="dropdown-item" type="button" wire:click="selectMonth('Falgun')">{{ __('Falgun') }}</button>
+                <button class="dropdown-item" type="button" wire:click="selectMonth('Chaitra')">{{ __('Chaitra') }}</button>
               </div>
             </div>
             <button class="btn btn-primary px-3 mr-3 shadow">
-              Next
+              {{ __('Next') }}
               <i class="fas fa-arrow-right ml-1"></i>
             </button>
           </div>
@@ -101,8 +101,8 @@
         <table class="table table-sm-rm table-bordered-rm mb-0">
           <thead>
             <tr class="d-none d-md-table-row">
-              <th class="px-4 w-50 o-heading py-4">Date</th>
-              <th class="o-heading py-4">Details</th>
+              <th class="px-4 w-50 o-heading py-4">{{ __('Date') }}</th>
+              <th class="o-heading py-4">{{ __('Details') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -139,7 +139,7 @@
                   @if (\Carbon\Carbon::today() == $day['day'])
                     <div class="mb-3">
                       <span class="badge badge-pill badge-success ml-3 p-3 o-heading text-white mt-3 mt-md-0">
-                        TODAY
+                        {{ __('TODAY') }}
                       </span>
                     </div>
                   @endif
@@ -167,7 +167,7 @@
                   @else
                     @if (false)
                     <div class="text-muted">
-                      <i>No events</i>
+                      <i>{{ __('No events') }}</i>
                     </div>
                     @endif
                   @endif
@@ -178,7 +178,7 @@
         </table>
       </div>
     @else
-      Select a month
+      {{ __('Select a month') }}
     @endif
   </div>
   @endif

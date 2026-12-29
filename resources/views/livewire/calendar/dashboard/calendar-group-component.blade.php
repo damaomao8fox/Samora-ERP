@@ -1,6 +1,6 @@
 <div>
   
-  <x-base-component moduleName="Calendar Group">
+  <x-base-component moduleName="{{ __('Calendar Group') }}">
 
     {{--
     |
@@ -15,7 +15,7 @@
         @include ('partials.dashboard.tool-bar-button-pill', [
             'btnClickMethod' => "enterMode('createCalendarGroupMode')",
             'btnIconFaClass' => 'fas fa-plus-circle',
-            'btnText' => 'New',
+            'btnText' => __('New'),
             'btnCheckMode' => 'createMode',
         ])
       @endif
@@ -23,7 +23,7 @@
       @if ($modes['listCalendarGroupMode'] || !array_search(true, $modes))
         <x-toolbar-dropdown-component toolbarButtonDropdownId="calendarGroupToolbarDropdown">
           <x-toolbar-dropdown-item-component clickMethod="enterMode('search')">
-            Search
+            {{ __('Search') }}
           </x-toolbar-dropdown-item-component>
         </x-toolbar-dropdown-button>
       @endif

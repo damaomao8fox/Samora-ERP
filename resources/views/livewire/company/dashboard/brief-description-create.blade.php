@@ -2,11 +2,11 @@
 
   <div>
     <h1 class="h6 o-heading">
-      Create brief description
+      {{ __('Create brief description') }}
     </h1>
 
     <div class="form-group">
-      <label for="">Brief description</label>
+      <label for="">{{ __('Brief description') }}</label>
       <textarea rows="5" class="form-control" wire:model="brief_description">
       </textarea>
       @error ('brief_description') <span class="text-danger">{{ $message }}</span> @enderror

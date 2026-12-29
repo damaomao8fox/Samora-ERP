@@ -15,15 +15,15 @@
             <div class="table-responsive">
               <table class="table">
                 <tr>
-                  <td style="width: 200px;">Invoice ID </td>
+                  <td style="width: 200px;">{{ __('Invoice ID') }} </td>
                   <td>{{ $saleInvoice->sale_invoice_id }}</td>
                 </tr>
                 <tr>
-                  <td>Invoice Date </td>
+                  <td>{{ __('Invoice Date') }} </td>
                   <td>{{ $saleInvoice->sale_invoice_date }}</td>
                 </tr>
                 <tr>
-                  <td>Customer</td>
+                  <td>{{ __('Customer') }}</td>
                   <td>
                     @if ($saleInvoice->customer)
                       <i class="fas fa-user-circle text-muted mr-2"></i>
@@ -31,35 +31,35 @@
                     @else
                       <i class="fas fa-exclamation-circle text-muted mr-2"></i>
                       <span class="text-muted">
-                        None
+                        {{ __('None') }}
                       </span>
                     @endif
                   </td>
                 </tr>
                 <tr>
-                  <td>Created by </td>
+                  <td>{{ __('Created by') }} </td>
                   <td>
                     @if ($saleInvoice->creator)
                       {{ $saleInvoice->creator->name }}
                     @else
-                      Unknown
+                      {{ __('Unknown') }}
                     @endif
                   </td>
                 </tr>
                 <tr>
-                  <td>Payment Status </td>
+                  <td>{{ __('Payment Status') }} </td>
                   <td>
                     @if ( $saleInvoice->payment_status == 'paid')
                     <span class="badge badge-pill badge-success">
-                    Paid
+                    {{ __('Paid') }}
                     </span>
                     @elseif ( $saleInvoice->payment_status == 'partially_paid')
                     <span class="badge badge-pill badge-warning">
-                    Partial
+                    {{ __('Partial') }}
                     </span>
                     @elseif ( $saleInvoice->payment_status == 'pending')
                     <span class="badge badge-pill badge-danger">
-                    Pending
+                    {{ __('Pending') }}
                     </span>
                     @else
                     <span class="badge badge-pill badge-secondary">
@@ -70,13 +70,13 @@
                     @if ($modes['showPayments'])
                       <div>
                         <div class="text-primary py-3" role="button" wire:click="exitMode('showPayments')">
-                          Hide payments
+                          {{ __('Hide payments') }}
                         </div>
                       </div>
                     @else
                       <div>
                         <div class="text-primary py-3" role="button" wire:click="enterMode('showPayments')">
-                          Show payments
+                          {{ __('Show payments') }}
                         </div>
                       </div>
                     @endif
@@ -84,7 +84,7 @@
                     @if ($modes['showPayments'])
                       <div>
                         <div class="mb-3 font-weight-bold">
-                          Payments
+                          {{ __('Payments') }}
                         </div>
                         <div>
                           @foreach ($saleInvoice->saleInvoicePayments as $saleInvoicePayment)
@@ -122,10 +122,10 @@
           <thead>
             <tr>
               <th>#</th>
-              <th>Item</th>
-              <th>Price</th>
-              <th>Quantity</th>
-              <th>Amount</th>
+              <th>{{ __('Item') }}</th>
+              <th>{{ __('Price') }}</th>
+              <th>{{ __('Quantity') }}</th>
+              <th>{{ __('Amount') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -154,7 +154,7 @@
             <tr>
               <td colspan="4" class="font-weight-bold text-right pr-4">
                 <strong>
-                Subtotal
+                {{ __('Subtotal') }}
                 </strong>
               </td>
               <td class="font-weight-bold">
@@ -189,7 +189,7 @@
             @if ($has_vat)
               <tr class="border-0">
                 <td colspan="4" class=" font-weight-bold text-right border-0 pr-4 ">
-                  Taxable amount
+                  {{ __('Taxable amount') }}
                 </td>
                 <td class=" font-weight-bold border-0 pr-4">
                   Rs
@@ -223,7 +223,7 @@
             <tr class="border-0">
               <td colspan="4" class="font-weight-bold text-right border-0 pr-4">
                 <strong>
-                Total
+                {{ __('Total') }}
                 </strong>
               </td>
               <td class="font-weight-bold border-0">
@@ -251,7 +251,7 @@
                   Rs @php echo number_format( $item->price_per_unit); @endphp
                 </span>
                 <span class="text-secondary">
-                  Qty: {{ $item->quantity }}
+                  {{ __('Qty:') }} {{ $item->quantity }}
                 </span>
               </td>
               <td>
@@ -264,7 +264,7 @@
             <tr>
               <td colspan="2" class="font-weight-bold text-right">
                 <strong>
-                Subtotal
+                {{ __('Subtotal') }}
                 </strong>
               </td>
               <td class="font-weight-bold">
@@ -294,7 +294,7 @@
             <tr class="border-0">
               <td colspan="2" class="font-weight-bold text-right border-0">
                 <strong>
-                Total
+                {{ __('Total') }}
                 </strong>
               </td>
               <td class="font-weight-bold border-0">

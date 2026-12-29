@@ -28,7 +28,7 @@
               </div>
               <div class="my-5">
                 <button class="btn btn-lg btn-block btn-danger">
-                  Buy now
+                  {{ __('Buy now') }}
                 </button>
               </div>
             </div>
@@ -56,7 +56,7 @@
               </div>
               <div class="my-5">
                 <button class="btn btn-lg btn-block btn-danger">
-                  Buy now
+                  {{ __('Buy now') }}
                 </button>
               </div>
             </div>
@@ -66,11 +66,11 @@
       </div>
       <a class="carousel-control-prev bg-dark-rm" href="#carouselExampleIndicators" role="button" data-slide="prev">
         <i class="fas fa-chevron-left fa-2x bg-danger text-white p-5 border"></i>
-        <span class="sr-only">Previous</span>
+        <span class="sr-only">{{ __('Previous') }}</span>
       </a>
       <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
         <i class="fas fa-chevron-right fa-2x bg-danger text-white p-5 border"></i>
-        <span class="sr-only">Next</span>
+        <span class="sr-only">{{ __('Next') }}</span>
       </a>
     </div>
   </div>

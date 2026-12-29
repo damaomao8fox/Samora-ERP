@@ -4,7 +4,7 @@
     <div class="mb-3">
       <button class="btn btn-outline-success">
         <i class="fas fa-heart mr-1"></i>
-        Save
+        {{ __('Save') }}
       </button>
     </div>
     <div class="row" style="margin: auto;">
@@ -45,7 +45,7 @@
             <div class="col-md-12 px-1 mb-2">
               <a href="{{ route('website-product-view', [$product->product_id, str_replace(' ', '-', $product->name)]) }}">
                 <button class="btn btn-block btn-success o-heading text-white">
-                  View Property
+                  {{ __('View Property') }}
                 </button>
               </a>
             </div>
@@ -55,7 +55,7 @@
     </div>
     <div class="mt-3">
       <i class="fas fa-calendar mr-1"></i>
-      Posted on
+      {{ __('Posted on') }}
       <br/>
       {{ $product->created_at->toDateString() }}
     </div>

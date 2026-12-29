@@ -1,7 +1,7 @@
 <div class="my-3 bg-white border o-border-radius">
   <div class="d-flex justify-content-between p-3">
     <h2 class="h6 o-heading">
-      Product vendor
+      {{ __('Product vendor') }}
     </h2>
     <div>
       <x-spinner-component wireTarget="enterMode('linkProductVendorMode')">
@@ -11,7 +11,7 @@
           style="min-width: 200px;"
           wire:click="enterMode('linkProductVendorMode')">
         <i class="fas fa-plus-circle mr-1"></i>
-        Link product vendor
+        {{ __('Link product vendor') }}
       </button>
     </div>
   </div>

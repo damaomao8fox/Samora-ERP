@@ -1,6 +1,6 @@
 <div class="my-4 bg-white">
   <h2 class="h6 o-heading m-3 pt-3">
-    Additional settings
+    {{ __('Additional settings') }}
   </h2>
   <div>
     <div class="mt-0 p-2 d-flex justify-content-between border"
@@ -11,7 +11,7 @@
             <i class="fas fa-eye mr-2"></i>
             @if (true)
             <span>
-              Make active </span>
+              {{ __('Make active') }} </span>
             @endif
           </button>
         @elseif ($product->is_active == 1)
@@ -19,7 +19,7 @@
             <i class="fas fa-eye-slash mr-2"></i>
             @if (true)
             <span>
-              Make inactive
+              {{ __('Make inactive') }}
             </span>
             @endif
           </button>
@@ -29,7 +29,7 @@
               <i class="fas fa-eye-slash mr-2"></i>
               @if (true)
               <span class="">
-                Hide in website
+                {{ __('Hide in website') }}
               </span>
               @endif
             </button>
@@ -38,7 +38,7 @@
               <i class="fas fa-eye-slash mr-2"></i>
               @if (true)
               <span class="">
-                Show in website
+                {{ __('Show in website') }}
               </span>
               @endif
             </button>
@@ -51,7 +51,7 @@
             <i class="fas fa-lock mr-2"></i>
             @if (true)
             <span class="">
-              Remove from featured product
+              {{ __('Remove from featured product') }}
             </span>
             @endif
           </button>
@@ -60,7 +60,7 @@
             <i class="fas fa-star mr-2"></i>
             @if (true)
             <span class="">
-              Mark as featured product
+              {{ __('Mark as featured product') }}
             </span>
             @endif
           </button>

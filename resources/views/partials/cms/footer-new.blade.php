@@ -1,3 +1,3 @@
 <h1>
-  This is a new footer
+  {{ __('This is a new footer') }}
 </h1>

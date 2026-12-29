@@ -1,7 +1,7 @@
 <div>
 
   <h2 class="h4 mt-4 mb-5">
-    Product sales count
+    {{ __('Product sales count') }}
   </h2>
 
   {{-- Date bar --}}
@@ -13,7 +13,7 @@
   {{-- Product bar --}}
   <div class="d-flex flex-wrap my-3">
     <div class="mr-3">
-      <label>Category</label>
+      <label>{{ __('Category') }}</label>
       <select class="custom-control" wire:model="search_product_category_id" wire:change="updateProducts">
         <option>---</option>
         @foreach ($productCategories as $productCategory)
@@ -24,7 +24,7 @@
       </select>
     </div>
     <div class="mr-3">
-      <label>Product</label>
+      <label>{{ __('Product') }}</label>
       <select class="custom-control"
           wire:model="search_product_id"
           >
@@ -41,7 +41,7 @@
   {{-- Go button --}}
   <div class="my-3">
     <button class="btn btn-success" wire:click="getCount">
-      Go
+      {{ __('Go') }}
     </button>
      @include ('partials.dashboard.spinner-button')
   </div>
@@ -52,10 +52,10 @@
         <thead>
           <tr class="bg-success text-white">
             <th>
-              Item
+              {{ __('Item') }}
             </th>
             <th>
-              Quantity
+              {{ __('Quantity') }}
             </th>
           </tr>
         </thead>

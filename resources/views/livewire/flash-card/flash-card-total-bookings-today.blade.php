@@ -7,7 +7,7 @@
         <div>
           <div class="d-flex justify-content-between">
             <h2 class="h5 mb-4">
-              Bookings
+              {{ __('Bookings') }}
             </h2>
             <i class="fas fa-check-circle text-muted"></i>
           </div>
@@ -28,7 +28,7 @@
     <div class="border d-flex p-3 w-100 bg-light text-primary rounded shadow">
       <i class="fas fa-check-circle fa-2x mr-3"></i>
       <h2 class="h4 mr-4">
-        Today bookings
+        {{ __('Today bookings') }}
       </h2>
       <h2 class="h4 mr-4 badge badge-pill">
         {{ $count }}

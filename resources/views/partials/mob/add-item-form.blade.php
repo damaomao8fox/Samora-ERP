@@ -6,7 +6,7 @@
     {{-- Category --}}
     <div class="form-group">
       <label>
-        Category
+        {{ __('Category') }}
       </label>
       <select class="w-100 h-100 custom-control" wire:model="search_product_category_id" wire:change="selectProductCategory">
         <option>---</option>
@@ -22,7 +22,7 @@
     {{-- Products --}}
     <div class="form-group">
       <label>
-        Product
+        {{ __('Product') }}
       </label>
       <select class="w-100 h-100 custom-control" wire:model="product_id" wire:change="selectItem">
         <option>---</option>
@@ -38,14 +38,14 @@
     {{-- Price --}}
     <div class="form-group">
       <label>
-        Price
+        {{ __('Price') }}
       </label>
       <div>
         @if ($selectedProduct)
           @php echo number_format( $total ); @endphp
         @else
           <span class="text-muted">
-            No product selected
+            {{ __('No product selected') }}
           </span>
         @endif
       </div>
@@ -54,7 +54,7 @@
     {{-- Count --}}
     <div class="form-group">
       <label>
-        Quantity
+        {{ __('Quantity') }}
       </label>
       <input class="w-100 h-100 font-weight-bold" type="text" wire:model="quantity" wire:keydown.enter="updateTotal"/>
     </div>
@@ -62,8 +62,8 @@
 
     {{-- Submit button --}}
     <div class="my-4">
-      @include ('partials.button-general', ['btnText' => 'Add', 'clickMethod' => 'addItemToSaleInvoice',])
-      @include ('partials.button-general', ['btnText' => 'Reset', 'clickMethod' => 'resetInputFields', 'btnColor' => 'light',])
+      @include ('partials.button-general', ['btnText' => __('Add'), 'clickMethod' => 'addItemToSaleInvoice',])
+      @include ('partials.button-general', ['btnText' => __('Reset'), 'clickMethod' => 'resetInputFields', 'btnColor' => 'light',])
   
       <button wire:loading class="btn">
         <span class="spinner-border text-info mr-3" role="status">

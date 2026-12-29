@@ -8,7 +8,7 @@
         [
             'btnRoute' => 'dashboard',
             'iconFaClass' => 'fas fa-tv',
-            'btnText' => 'Dashboard',
+            'btnText' => __('Dashboard'),
         ])
   @endif
 
@@ -19,14 +19,14 @@
             [
                 'btnRoute' => 'sale',
                 'iconFaClass' => 'fas fa-dice-d6',
-                'btnText' => 'Sales',
+                'btnText' => __('Sales'),
             ])
       @else
         @include ('partials.dashboard.app-left-menu-button',
             [
                 'btnRoute' => 'sale',
                 'iconFaClass' => 'fas fa-skating',
-                'btnText' => 'Takeaway',
+                'btnText' => __('Takeaway'),
             ])
       @endif
     @endcan
@@ -35,34 +35,34 @@
       @include ('partials.dashboard.app-left-menu-button',
           [
               'btnRoute' => 'cafesale',
-              'iconFaClass' => 'fas fa-table', 'btnText' => 'Tables', ])
+              'iconFaClass' => 'fas fa-table', 'btnText' => __('Tables'), ])
     @endif
 
     @include ('partials.dashboard.app-left-menu-button',
         [
             'btnRoute' => 'customer',
             'iconFaClass' => 'fas fa-users',
-            'btnText' => 'Customer',
+            'btnText' => __('Customer'),
         ])
 
     @include ('partials.dashboard.app-left-menu-button',
         [
             'btnRoute' => 'dashboard-purchase',
             'iconFaClass' => 'fas fa-shopping-cart',
-            'btnText' => 'Purchase',
+            'btnText' => __('Purchase'),
         ])
 
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-vendor',
       'iconFaClass' => 'fas fa-users',
-      'btnText' => 'Vendors',
+      'btnText' => __('Vendors'),
     ])
 
     @include ('partials.dashboard.app-left-menu-button',
         [
             'btnRoute' => 'dashboard-expense',
             'iconFaClass' => 'fas fa-tools',
-            'btnText' => 'Expense',
+            'btnText' => __('Expense'),
         ])
   @endif
 
@@ -73,14 +73,14 @@
             [
                 'btnRoute' => 'menu',
                 'iconFaClass' => 'fas fa-list',
-                'btnText' => 'Menu',
+                'btnText' => __('Menu'),
             ])
       @else
         @include ('partials.dashboard.app-left-menu-button',
             [
                 'btnRoute' => 'menu',
                 'iconFaClass' => 'fas fa-list',
-                'btnText' => 'Products',
+                'btnText' => __('Products'),
             ])
       @endif
     @endcan
@@ -90,14 +90,14 @@
           [
               'btnRoute' => 'daybook',
               'iconFaClass' => 'fas fa-book',
-              'btnText' => 'Daybook',
+              'btnText' => __('Daybook'),
           ])
 
       @include ('partials.dashboard.app-left-menu-button',
           [
               'btnRoute' => 'weekbook',
               'iconFaClass' => 'fas fa-book',
-              'btnText' => 'Weekbook',
+              'btnText' => __('Weekbook'),
           ])
 
     @endcan
@@ -107,7 +107,7 @@
           [
               'btnRoute' => 'online-order',
               'iconFaClass' => 'fas fa-cloud-download-alt',
-              'btnText' => 'Weborder',
+              'btnText' => __('Weborder'),
           ])
     @endcan
   @endif
@@ -116,18 +116,18 @@
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-report',
       'iconFaClass' => 'fas fa-chart-line',
-      'btnText' => 'Report',
+      'btnText' => __('Report'),
     ])
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-inventory',
       'iconFaClass' => 'fas fa-dolly',
-      'btnText' => 'Inventory',
+      'btnText' => __('Inventory'),
     ])
     @if (config('app.has_vat') == true)
       @include ('partials.dashboard.app-left-menu-button', [
         'btnRoute' => 'dashboard-vat',
         'iconFaClass' => 'fas fa-solar-panel',
-        'btnText' => 'VAT',
+        'btnText' => __('VAT'),
       ])
     @endif
   @endif
@@ -145,37 +145,37 @@
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-cms-webpage',
       'iconFaClass' => 'fas fa-globe',
-      'btnText' => 'Pages',
+      'btnText' => __('Pages'),
     ])
 
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-cms-post',
       'iconFaClass' => 'fas fa-book',
-      'btnText' => 'Posts',
+      'btnText' => __('Posts'),
     ])
 
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-cms-nav-menu',
       'iconFaClass' => 'fas fa-book',
-      'btnText' => 'Nav menu',
+      'btnText' => __('Nav menu'),
     ])
 
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-cms-gallery',
       'iconFaClass' => 'fas fa-image',
-      'btnText' => 'Gallery',
+      'btnText' => __('Gallery'),
     ])
 
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-team',
       'iconFaClass' => 'fas fa-users',
-      'btnText' => 'Team',
+      'btnText' => __('Team'),
     ])
 
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-quick-contacts',
       'iconFaClass' => 'fas fa-users',
-      'btnText' => 'Quick contacts',
+      'btnText' => __('Quick contacts'),
     ])
   @endif
 
@@ -191,13 +191,13 @@
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-organizing-committee',
       'iconFaClass' => 'fas fa-users',
-      'btnText' => 'Organizing committee',
+      'btnText' => __('Organizing committee'),
     ])
 
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-sponsors',
       'iconFaClass' => 'fas fa-users',
-      'btnText' => 'Sponsors',
+      'btnText' => __('Sponsors'),
     ])
   @endif
 
@@ -214,7 +214,7 @@
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'company',
       'iconFaClass' => 'fas fa-home',
-      'btnText' => 'Company',
+      'btnText' => __('Company'),
     ])
   @endcan
 
@@ -222,7 +222,7 @@
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-settings',
       'iconFaClass' => 'fas fa-cog',
-      'btnText' => 'Settings',
+      'btnText' => __('Settings'),
     ])
   @endcan
 
@@ -230,7 +230,7 @@
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-todo',
       'iconFaClass' => 'fas fa-tasks',
-      'btnText' => 'Todo',
+      'btnText' => __('Todo'),
     ])
   @endif
 
@@ -238,7 +238,7 @@
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-accounting',
       'iconFaClass' => 'fas fa-book',
-      'btnText' => 'Accounting',
+      'btnText' => __('Accounting'),
     ])
   @endif
 </div>

@@ -6,13 +6,13 @@
     </x-slot>
 
     <x-slot name="listHeadingRow">
-      <th>ID</th>
-      <th>Name</th>
-      <th>No of images</th>
+      <th>{{ __('ID') }}</th>
+      <th>{{ __('Name') }}</th>
+      <th>{{ __('No of images') }}</th>
       @if (false)
-      <th>Space</th>
+      <th>{{ __('Space') }}</th>
       @endif
-      <th class="text-right">Action</th>
+      <th class="text-right">{{ __('Action') }}</th>
     </x-slot>
 
     <x-slot name="listBody">
@@ -38,10 +38,10 @@
           @if ($modes['confirmDelete'])
             @if ($deletingGallery->gallery_id == $gallery->gallery_id)
               <button class="btn btn-danger mr-1" wire:click="deleteGallery">
-                Confirm delete
+                {{ __('Confirm delete') }}
               </button>
               <button class="btn btn-light mr-1" wire:click="cancelDeleteGallery">
-                Cancel
+                {{ __('Cancel') }}
               </button>
             @endif
           @endif
@@ -49,10 +49,10 @@
             @if ($deletingGallery->gallery_id == $gallery->gallery_id)
               <span class="text-danger mr-3">
                 <i class="fas fa-exclamation-circle mr-1"></i>
-                Gallery cannot be deleted
+                {{ __('Gallery cannot be deleted') }}
               </span>
               <button class="btn btn-light mr-1" wire:click="cancelCannotDeletePost">
-                Cancel
+                {{ __('Cancel') }}
               </button>
             @endif
           @endif

@@ -23,7 +23,7 @@
   @if (false)
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Products
+      {{ __('Products') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $product->name }}
     </x-slot>
@@ -33,37 +33,37 @@
       </x-toolbar-button-component>
        @if ($product->is_active == 0)
          <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="makeProductActive">
-           Make active
+           {{ __('Make active') }}
          </x-toolbar-button-component>
        @elseif ($product->is_active == 1)
          <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="makeProductInactive">
-           Make inactive
+           {{ __('Make inactive') }}
          </x-toolbar-button-component>
 
          @if ($product->show_in_front_end == 'yes')
            <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="makeProductNotVisibleInFrontEnd">
-             Hide in website
+             {{ __('Hide in website') }}
            </x-toolbar-button-component>
          @else
            <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="makeProductVisibleInFrontEnd">
-             Show in website
+             {{ __('Show in website') }}
            </x-toolbar-button-component>
          @endif
        @endif
 
        @if ($product->featured_product == 'yes')
          <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="makeProductFeaturedProductUndo">
-           Remove from featured product
+           {{ __('Remove from featured product') }}
          </x-toolbar-button-component>
        @else
          <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="makeProductFeaturedProduct">
-           Mark as featured product
+           {{ __('Mark as featured product') }}
          </x-toolbar-button-component>
        @endif
 
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="closeThisComponent">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -74,34 +74,34 @@
       @if ($product->featured_product == 'yes')
         <button class="btn btn-primary mr-3 px-4 o-border-radius o-heading text-white" wire:click="makeProductFeaturedProductUndo">
           <i class="fas fa-star mr-1"></i>
-          Remove from featured product
+          {{ __('Remove from featured product') }}
         </button>
       @else
         <button class="btn btn-primary mr-3 px-4 o-border-radius o-heading text-white" wire:click="makeProductFeaturedProduct">
           <i class="fas fa-star mr-1"></i>
-          Mark as featured product
+          {{ __('Mark as featured product') }}
         </button>
       @endif
       @if ($product->is_active == 0)
         <button class="btn btn-dark mr-3 px-4 o-heading text-white o-border-radius" wire:click="makeProductActive">
           <i class="fas fa-eye mr-1"></i>
-          Make active
+          {{ __('Make active') }}
         </button>
       @elseif ($product->is_active == 1)
         <button class="btn btn-dark mr-3 px-4 o-heading text-white o-border-radius" wire:click="makeProductInactive">
           <i class="fas fa-ban mr-1"></i>
-          Make inactive
+          {{ __('Make inactive') }}
         </button>
 
         @if ($product->show_in_front_end == 'yes')
           <button class="btn btn-dark mr-3 px-4 o-heading text-white o-border-radius" wire:click="makeProductNotVisibleInFrontEnd">
             <i class="fas fa-ban mr-1"></i>
-            Hide in website
+            {{ __('Hide in website') }}
           </button>
         @else
           <button class="btn btn-dark mr-3 px-4 o-heading text-white o-border-radius" wire:click="makeProductVisibleInFrontEnd">
             <i class="fas fa-eye mr-1"></i>
-            Show in website
+            {{ __('Show in website') }}
           </button>
         @endif
       @endif
@@ -109,7 +109,7 @@
     <div>
       <button class="btn btn-danger mr-3 o-border-radius" wire:click="closeThisComponent">
         <i class="fas fa-times-circle mr-2"></i>
-        Close
+        {{ __('Close') }}
       </button>
     </div>
   </div>
@@ -121,7 +121,7 @@
           {{ $product->website_views }}
         </div>
         <div class="h6 o-heading text-muted">
-          VIEWS
+          {{ __('VIEWS') }}
         </div>
       </div>
     </div>
@@ -132,7 +132,7 @@
           {{ $product->selling_price }}
         </div>
         <div class="h6 o-heading text-muted">
-          PRICE
+          {{ __('PRICE') }}
         </div>
       </div>
     </div>
@@ -140,13 +140,13 @@
       <div class="border p-4 bg-white o-border-radius">
         <div class="h2 o-heading text-dark">
           @if ($product->is_active == 1)
-            ACTIVE
+            {{ __('ACTIVE') }}
           @else
-            INACTIVE
+            {{ __('INACTIVE') }}
           @endif
         </div>
         <div class="h6 o-heading text-muted">
-          STATUS
+          {{ __('STATUS') }}
         </div>
       </div>
     </div>

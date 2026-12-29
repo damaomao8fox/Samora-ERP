@@ -29,8 +29,8 @@
   </div>
 
   <div class="my-3">
-    <button type="submit" class="btn btn-primary" wire:click="update">Save</button>
-    <button type="submit" class="btn btn-danger" wire:click="$dispatch('exitWebpageContentEditMode')">Cancel</button>
+    <button type="submit" class="btn btn-primary" wire:click="update">{{ __('Save') }}</button>
+    <button type="submit" class="btn btn-danger" wire:click="$dispatch('exitWebpageContentEditMode')">{{ __('Cancel') }}</button>
   </div>
 
 </div>

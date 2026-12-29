@@ -37,7 +37,7 @@ class TeamMemberAddAvailability extends Component
 
         $this->resetInputFields();
 
-        session()->flash('message', 'Appointment availability created');
+        session()->flash('message', __('Appointment availability created'));
         $this->dispatch('addAvailabilityCompleted');
     }
 

@@ -5,7 +5,7 @@
       <a class=""
           href="{{ route('website-home') }}">
         <i class="fas fa-home mr-1"></i>
-        Home
+        {{ __('Home') }}
       </a>
       <i class="fas fa-angle-right mx-1"></i>
       <a class=""
@@ -25,7 +25,7 @@
             @if ($product->image_path)
               <div class="product-image-container">
                 <img src="{{ asset('storage/' . $product->image_path) }}" 
-                     alt="Product 2 with good option of AVX" 
+                     alt="{{ __('Product 2 with good option of AVX') }}"
                      class="product-image">
               </div>
             @else
@@ -47,14 +47,14 @@
           <div>
             <div class="py-1-rm">
               <span class="o-heading">
-                Posted on:
+                {{ __('Posted on:') }}
               </span>
               {{ $product->created_at->toDateString() }}
               &nbsp;&nbsp;&nbsp;&nbsp;
               <span class="o-heading">
-                Views:
+                {{ __('Views:') }}
               </span>
-              {{ $product->website_views }} views
+              {{ $product->website_views }} {{ __('views') }}
             </div>
           </div>
         </div>
@@ -77,7 +77,7 @@
         <div class="pt-2 pb-0">
           <div class="d-flex">
             <div class="o-heading mr-3 d-flex flex-column justify-content-center">
-              Quantity:
+              {{ __('Quantity:') }}
             </div>
             <div class="flex-grow-1 h5">
               <i class="fas fa-chevron-circle-up"></i>
@@ -89,12 +89,12 @@
         <div class="py-3 d-flex">
           <button class="btn btn-danger btn-block o-border-radius w-50-rm mb-0 p-3 mb-3 mr-2 o-heading text-white" wire:click="addItemToCart({{ $product->product_id }})">
             <i class="fas fa-shopping-cart mr-1"></i>
-            ADD TO CART
+            {{ __('ADD TO CART') }}
           </button>
           @if (false)
           <button class="btn btn-light o-border-radius flex-grow-1 mb-0 p-3 mb-3 o-heading border" wire:click="addItemToCart({{ $product->product_id }})">
             <i class="fas fa-shopping-cart mr-1"></i>
-            Wishlist
+            {{ __('Wishlist') }}
           </button>
           @endif
         </div>
@@ -107,7 +107,7 @@
       <div class="col-md-8">
         <div class="mb-5">
           <h3 class="h4 o-heading mb-3 pb-2 o-underline-accent-rm">
-            Product description
+            {{ __('Product description') }}
           </h3>
           <div class="bg-white border o-border-radius p-3">
             <p class="h6 mb-3">
@@ -120,7 +120,7 @@
           {{-- Product gallery --}}
           <div class="mb-5">
             <h3 class="h4 o-heading mb-3 pb-2 o-underline-accent-rm">
-              Gallery
+              {{ __('Gallery') }}
             </h3>
             <div class="px-3">
               <div class="row">
@@ -139,7 +139,7 @@
         <div class="mb-5 border">
           <div class="p-3">
             <h2 class="h6 o-heading">
-              Product Vendor
+              {{ __('Product Vendor') }}
             </h2>
             {{ $product->productVendor->name }}
           </div>
@@ -152,7 +152,7 @@
             @if (true)
             <div class="mb-3">
               <h3 class="h4 o-heading mb-0 pb-2 o-underline-accent-rm">
-                Specifications
+                {{ __('Specifications') }}
               </h3>
             </div>
             @endif
@@ -166,7 +166,7 @@
                         @if (false && $loop->first)
                           <tr>
                             <th class="p-3 o-heading" style="width: 200px; background-color: #eee;" colspan="2">
-                              General specifications
+                              {{ __('General specifications') }}
                             </th>
                           </tr>
                         @endif
@@ -220,7 +220,7 @@
                 @if (true)
                 <div class="mb-4 text-dark">
                   <h3 class="h4 o-heading mb-3 pb-2 o-underline-accent-rm">
-                    Features
+                    {{ __('Features') }}
                   </h3>
                 </div>
                 @endif
@@ -281,7 +281,7 @@
               <div>
                 <div class="mt-4 text-dark p-3">
                   <h3 class="h6 o-heading mb-0" style="font-weight: bold;">
-                    Options
+                    {{ __('Options') }}
                   </h3>
                 </div>
 
@@ -314,12 +314,12 @@
         <div class="mb-5">
           <div>
             <h3 class="h4 o-heading mb-3 pb-2 o-underline-accent-rm">
-              Video preview
+              {{ __('Video preview') }}
             </h3>
 
             @if ($product->video_link)
               <div class="col-md-12">
-                 <iframe class="w-100" height="315" src="https://www.youtube.com/embed/{{ $product->video_link}}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                 <iframe class="w-100" height="315" src="https://www.youtube.com/embed/{{ $product->video_link}}" title="{{ __('YouTube video player') }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
               </div>
             @else
               <div class="col-md-12 p-0">
@@ -329,10 +329,10 @@
                       <i class="fas fa-exclamation-circle fa-3x"></i>
                     </div>
                     <div class="o-heading h5 mb-3 text-center">
-                      No video
+                      {{ __('No video') }}
                     </div>
                     <div class="text-secondary text-center">
-                      No video for the product available.
+                      {{ __('No video for the product available.') }}
                     </div>
                   </div>
                 </div>
@@ -347,7 +347,7 @@
             <div class="d-flex justify-content-between">
               <div class="d-flex flex-column justify-content-center">
                 <h3 class="h4 o-heading mb-3 pb-2 o-underline-accent-rm">
-                  Rating and reviews
+                  {{ __('Rating and reviews') }}
                 </h3>
               </div>
               <div>
@@ -355,7 +355,7 @@
                 @else
                   <div class="mb-3">
                     <button class="btn btn-outline-primary badge-pill bg-white-rm pl-0-rm pt-0-rm text-primary-rm" wire:click="enterMode('createProductReviewMode')">
-                      Add your review
+                      {{ __('Add your review') }}
                     </button>
                   </div>
                 @endif
@@ -407,10 +407,10 @@
                     <i class="fas fa-exclamation-circle fa-3x"></i>
                   </div>
                   <div class="o-heading h5 mb-3 text-center">
-                    No reviews
+                    {{ __('No reviews') }}
                   </div>
                   <div class="text-secondary text-center">
-                    No reviews added yet. Be the first to add a review!
+                    {{ __('No reviews added yet. Be the first to add a review!') }}
                   </div>
                 </div>
               </div>
@@ -424,13 +424,13 @@
             <div class="d-flex justify-content-between">
               <div class="d-flex flex-column justify-content-center">
                 <h3 class="h4 o-heading mb-3 pb-2 o-underline-accent-rm">
-                Question and answers
+                {{ __('Question and answers') }}
                 </h3>
               </div>
               <div>
                 <div class="mb-3">
                   <button class="btn btn-outline-primary badge-pill bg-white-rm pl-0-rm pt-0-rm text-primary-rm" wire:click="enterMode('createProductQuestionMode')">
-                    Ask a question
+                    {{ __('Ask a question') }}
                   </button>
                 </div>
               </div>
@@ -469,10 +469,10 @@
                   <i class="fas fa-exclamation-circle fa-3x"></i>
                 </div>
                 <div class="o-heading h5 mb-3 text-center">
-                  No questions
+                  {{ __('No questions') }}
                 </div>
                 <div class="text-secondary text-center">
-                  No question asked yet. Be the first to add a question!
+                  {{ __('No question asked yet. Be the first to add a question!') }}
                 </div>
               </div>
             </div>
@@ -486,7 +486,7 @@
           {{-- Share --}}
           <div class="mb-4 p-3 border o-border-radius bg-white">
             <div class="h4 mb-3 o-heading">
-                Share
+                {{ __('Share') }}
             </div>
             <div>
               <a href="http://www.facebook.com/sharer.php?u={{ url()->current() }}" target="_blank" class="text-decoration-none text-primary">
@@ -509,7 +509,7 @@
   <div class="container-fluid mt-5 px-3 py-5 bg-white border cool-bg">
     <div class="container">
       <h2 class="h5 o-heading mt-2 mb-4" style="font-family: Arial;">
-        YOU MAY ALSO LIKE
+        {{ __('YOU MAY ALSO LIKE') }}
       </h2>
       @livewire ('ecomm-website.product-category-random-product-list', ['productCategory' => $product->productCategory,])
     </div>

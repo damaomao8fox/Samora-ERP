@@ -4,30 +4,30 @@
     <x-slot name="listInfo">
       <div class="d-flex flex-column flex-md-row justify-content-between">
         <div class="mr-5 pt-2 pl-md-2 mb-3 mb-md-0">
-          Product list
+          {{ __('Product list') }}
         </div>
         <div class="d-flex">
-          <input type="text" class="form-control mr-2" placeholder="Search"/>
-          <button class="btn btn-light border">Search</button>
+          <input type="text" class="form-control mr-2" placeholder="{{ __('Search') }}"/>
+          <button class="btn btn-light border">{{ __('Search') }}</button>
         </div>
       </div>
     </x-slot>
 
     <x-slot name="listHeadingRow">
       <th>
-        Product ID
+        {{ __('Product ID') }}
       </th>
       <th>
-        Name
+        {{ __('Name') }}
       </th>
       <th>
-        Active status
+        {{ __('Active status') }}
       </th>
       <th>
-        Selling price
+        {{ __('Selling price') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -43,11 +43,11 @@
           <td class="h6 font-weight-bold">
             @if ($product->is_active == 1)
               <span class="badge-pill o-heading py-2 px-3 bg-success text-white">
-                ACTIVE
+                {{ __('ACTIVE') }}
               </span>
             @else
               <span class="badge-pill o-heading py-2 px-3 bg-danger text-white">
-                INACTIVE
+                {{ __('INACTIVE') }}
               </span>
             @endif
           </td>
@@ -59,10 +59,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingProduct->product_id == $product->product_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteProduct">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteProduct">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -70,10 +70,10 @@
               @if ($deletingProduct->product_id == $product->product_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Product cannot be deleted
+                  {{ __('Product cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteProduct">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -87,7 +87,7 @@
             <div class="d-md-none">
               <x-list-dropdown-component toolbarButtonDropdownId="productListProductDropdown-{{ $product->product_id }}">
                 <x-toolbar-dropdown-item-component clickMethod="$dispatch('displayProduct', { productId : {{ $product->product_id }} })">
-                  View
+                  {{ __('View') }}
                 </x-toolbar-dropdown-item-component>
               </x-list-dropdown-component>
             </div>

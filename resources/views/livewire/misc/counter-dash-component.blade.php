@@ -3,7 +3,7 @@
   <div class="card">
     <div class="card-header bg-success">
       <h1 class="h5">
-        Counter
+        {{ __('Counter') }}
       </h1>
     </div>
   
@@ -12,7 +12,7 @@
         <table class="table">
           <tr>
             <td>
-              Total Bills
+              {{ __('Total Bills') }}
             </td>
             <td class="h4">
               53
@@ -20,7 +20,7 @@
           </tr>
           <tr>
             <td>
-              Cash Sales
+              {{ __('Cash Sales') }}
             </td>
             <td class="h4">
               <i class="fas fa-rupee-sign mr-3"></i>
@@ -29,7 +29,7 @@
           </tr>
           <tr>
             <td>
-              Credit Sales
+              {{ __('Credit Sales') }}
             </td>
             <td class="h4">
               <i class="fas fa-rupee-sign mr-3"></i>
@@ -38,7 +38,7 @@
           </tr>
           <tr>
             <td>
-              Total Sales
+              {{ __('Total Sales') }}
             </td>
             <td class="h4">
               <i class="fas fa-rupee-sign mr-3"></i>

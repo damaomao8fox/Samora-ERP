@@ -3,7 +3,7 @@
     <div class="row" style="margin: auto;">
       <div class="col-md-4 py-4">
         <h2 class="h5 o-heading mb-4" style="color: {{ config('app.website_footer_heading_color') }}">
-          Contact Information
+          {{ __('Contact Information') }}
         </h2>
         <div>
           <div class="mb-2">
@@ -22,29 +22,29 @@
       </div>
       <div class="col-md-4 py-4">
         <h2 class="h5 o-heading mb-4" style="color: {{ config('app.website_footer_heading_color') }}">
-          Quick Links
+          {{ __('Quick Links') }}
         </h2>
         <div>
           <div class="mb-2">
             <a href="/contact-us" class="text-reset text-decoration-none text-underline">
-              Contact us
+              {{ __('Contact us') }}
             </a>
           </div>
           <div class="mb-2">
             <a href="/post" class="text-reset text-decoration-none text-underline">
-              Posts
+              {{ __('Posts') }}
             </a>
           </div>
           <div class="mb-2">
             <a href="/dashboard" class="text-reset text-decoration-none text-underline">
-              Dashboard
+              {{ __('Dashboard') }}
             </a>
           </div>
         </div>
       </div>
       <div class="col-md-4 py-4">
         <h2 class="h5 o-heading mb-4" style="color: {{ config('app.website_footer_heading_color') }}">
-          Follow us
+          {{ __('Follow us') }}
         </h2>
         <div>
           @if ($company->fb_link)
@@ -78,7 +78,7 @@
     <div class="row" style="margin: auto;">
       <div class="col-md-8 py-4">
         <h2 class="h5 o-heading mb-4" style="color: {{ config('app.website_footer_heading_color') }}">
-          About us
+          {{ __('About us') }}
         </h2>
         <div class="mb-2">
           {{ $company->brief_description }}

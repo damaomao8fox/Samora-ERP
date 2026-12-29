@@ -135,7 +135,7 @@ class ProductDisplay extends Component
 
     public function productUpdateNameCompleted(): void
     {
-        session()->flash('message', 'Product updated');
+        session()->flash('message', __('Product updated'));
         $this->exitMode('updateProductNameMode');
     }
 
@@ -146,7 +146,7 @@ class ProductDisplay extends Component
 
     public function productUpdateDescriptionCompleted(): void
     {
-        session()->flash('message', 'Product updated');
+        session()->flash('message', __('Product updated'));
         $this->exitMode('updateProductDescriptionMode');
     }
 
@@ -157,7 +157,7 @@ class ProductDisplay extends Component
 
     public function productUpdatePriceCompleted(): void
     {
-        session()->flash('message', 'Product updated');
+        session()->flash('message', __('Product updated'));
         $this->exitMode('updateProductPriceMode');
     }
 
@@ -168,7 +168,7 @@ class ProductDisplay extends Component
 
     public function productUpdatePriceUnitCompleted(): void
     {
-        session()->flash('message', 'Product updated');
+        session()->flash('message', __('Product updated'));
         $this->exitMode('updateProductPriceUnitMode');
     }
 
@@ -179,7 +179,7 @@ class ProductDisplay extends Component
 
     public function productUpdateImageCompleted(): void
     {
-        session()->flash('message', 'Product updated');
+        session()->flash('message', __('Product updated'));
         $this->exitMode('updateProductImageMode');
     }
 
@@ -187,34 +187,34 @@ class ProductDisplay extends Component
     {
         $this->product->is_active = 0;
         $this->product->save();
-        session()->flash('message', 'Product made inactive.');
+        session()->flash('message', __('Product made inactive.'));
     }
 
     public function makeProductActive(): void
     {
         $this->product->is_active = 1;
         $this->product->save();
-        session()->flash('message', 'Product made active.');
+        session()->flash('message', __('Product made active.'));
     }
 
     public function makeProductNotVisibleInFrontEnd(): void
     {
         $this->product->show_in_front_end = 'no';
         $this->product->save();
-        session()->flash('message', 'Product website visibility turned off.');
+        session()->flash('message', __('Product website visibility turned off.'));
     }
 
     public function makeProductVisibleInFrontEnd(): void
     {
         $this->product->show_in_front_end = 'yes';
         $this->product->save();
-        session()->flash('message', 'Product website visibility turned on.');
+        session()->flash('message', __('Product website visibility turned on.'));
     }
 
     public function productEditAddProductSpecificationModeCompleted(): void
     {
         $this->exitMode('updateProductAddProductSpecificationMode');
-        session()->flash('addSpecMessage', 'Product specification added');
+        session()->flash('addSpecMessage', __('Product specification added'));
     }
 
     public function productEditAddProductSpecificationModeCancelled(): void
@@ -225,7 +225,7 @@ class ProductDisplay extends Component
     public function productEditAddProductSpecificationHeadingModeCompleted(): void
     {
         $this->exitMode('updateProductAddProductSpecificationHeadingMode');
-        session()->flash('addSpecMessage', 'Product specification heading added');
+        session()->flash('addSpecMessage', __('Product specification heading added'));
     }
 
     public function productEditAddProductSpecificationHeadingModeCancelled(): void
@@ -236,7 +236,7 @@ class ProductDisplay extends Component
     public function productEditAddProductFeatureModeCompleted(): void
     {
         $this->exitMode('updateProductAddProductFeatureMode');
-        session()->flash('addFeatureMessage', 'Product feature added');
+        session()->flash('addFeatureMessage', __('Product feature added'));
     }
 
     public function productEditAddProductFeatureModeCancelled(): void
@@ -247,7 +247,7 @@ class ProductDisplay extends Component
     public function productEditAddProductFeatureHeadingModeCompleted(): void
     {
         $this->exitMode('updateProductAddProductFeatureHeadingMode');
-        session()->flash('addFeatureMessage', 'Product feature heading added');
+        session()->flash('addFeatureMessage', __('Product feature heading added'));
     }
 
     public function productEditAddProductFeatureHeadingModeCancelled(): void
@@ -286,7 +286,7 @@ class ProductDisplay extends Component
         $this->answeringProductQuestion = null;
         $this->exitMode('createProductAnswerMode');
 
-        session()->flash('message', 'Product Answer added');
+        session()->flash('message', __('Product Answer added'));
     }
 
     public function createProductAnswerCancelled(): void
@@ -299,14 +299,14 @@ class ProductDisplay extends Component
     {
         $this->product->featured_product = 'yes';
         $this->product->save();
-        session()->flash('message', 'Product marked as featured product.');
+        session()->flash('message', __('Product marked as featured product.'));
     }
 
     public function makeProductFeaturedProductUndo(): void
     {
         $this->product->featured_product = 'no';
         $this->product->save();
-        session()->flash('message', 'Product removed from featured product.');
+        session()->flash('message', __('Product removed from featured product.'));
     }
 
     public function updateProductSpecificationKeyword(int $productSpecificationId): void
@@ -411,7 +411,7 @@ class ProductDisplay extends Component
     public function productEditAddProductOptionHeadingModeCompleted(): void
     {
         $this->exitMode('updateProductAddProductOptionHeadingMode');
-        session()->flash('addProductOptionMessage', 'Product option heading added');
+        session()->flash('addProductOptionMessage', __('Product option heading added'));
     }
 
     public function productEditAddProductOptionModeCancelled(): void
@@ -422,13 +422,13 @@ class ProductDisplay extends Component
     public function productEditAddProductOptionModeCompleted(): void
     {
         $this->exitMode('updateProductAddProductOptionMode');
-        session()->flash('addProductOptionMessage', 'Product option dded');
+        session()->flash('addProductOptionMessage', __('Product option dded'));
     }
 
     public function productUpdateCategoryCompleted(): void
     {
         $this->exitMode('updateProductCategoryMode');
-        session()->flash('editProductCategoryMessage', 'Product category updated');
+        session()->flash('editProductCategoryMessage', __('Product category updated'));
     }
 
     public function productUpdateCategoryCancelled(): void
@@ -462,7 +462,7 @@ class ProductDisplay extends Component
     {
         $this->product->delete();
 
-        session()->flash('message', 'Product deleted.');
+        session()->flash('message', __('Product deleted.'));
 
         /*
          * Is this a good approach? Instead of redirecting cant we just emit some event 

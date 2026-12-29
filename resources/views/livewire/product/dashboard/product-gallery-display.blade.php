@@ -6,7 +6,7 @@
           style="min-width: 200px;"
           wire:click="enterMode('addImages')">
         <i class="fas fa-plus-circle mr-1"></i>
-        Add image
+        {{ __('Add image') }}
       </button>
     </div>
   @endif

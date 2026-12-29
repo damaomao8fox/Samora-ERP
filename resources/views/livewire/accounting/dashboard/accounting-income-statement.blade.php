@@ -2,7 +2,7 @@
 
   <div class="mt-3 mb-4 border-bottom">
     <h1 class="h4 text-primary">
-      Income statement
+      {{ __('Income statement') }}
     </h1>
     <h2 class="h5">
       {{ $company->name }}
@@ -15,7 +15,7 @@
   {{-- Revenue --}}
   <div class="mb-3">
     <h2 class="h5 text-primary">
-      Revenue
+      {{ __('Revenue') }}
     </h2>
     @foreach ($revenueItems as $revenueItem)
       <div class="row">
@@ -33,7 +33,7 @@
   {{-- Cogs --}}
   <div class="mb-3">
     <h2 class="h5 text-primary">
-      Cost of goods sold
+      {{ __('Cost of goods sold') }}
     </h2>
     @foreach ($cogsItems as $cogsItem)
       <div class="row">
@@ -52,7 +52,7 @@
   <div class="border-top border-bottom py-2 mb-3">
     <div class="row">
       <div class="col-6 h5 text-primary">
-        Gross profit
+        {{ __('Gross profit') }}
       </div>
       <div class="col-6">
         Rs
@@ -64,7 +64,7 @@
   {{-- Operating expense --}}
   <div class="mb-3">
     <h2 class="h5 text-primary">
-      Operating expense
+      {{ __('Operating expense') }}
     </h2>
     @foreach ($expenseItems as $expenseItem)
       <div class="row">
@@ -83,7 +83,7 @@
   <div class="border-top py-2 mb-3">
     <div class="row">
       <div class="col-6 h5 text-primary">
-        Net profit
+        {{ __('Net profit') }}
       </div>
       <div class="col-6">
         Rs

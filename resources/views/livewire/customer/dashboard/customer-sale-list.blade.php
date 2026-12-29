@@ -6,14 +6,14 @@
       <table class="table table-sm table-hover mb-0">
         <thead>
           <tr>
-            <th class="py-2">ID</th>
-            <th class="py-2">Date</th>
-            <th class="py-2">Customer</th>
-            <th class="py-2">Total</th>
-            <th class="py-2">Paid</th>
-            <th class="py-2">Pending</th>
-            <th class="py-2">Payment status</th>
-            <th class="py-2 text-right">Action</th>
+            <th class="py-2">{{ __('ID') }}</th>
+            <th class="py-2">{{ __('Date') }}</th>
+            <th class="py-2">{{ __('Customer') }}</th>
+            <th class="py-2">{{ __('Total') }}</th>
+            <th class="py-2">{{ __('Paid') }}</th>
+            <th class="py-2">{{ __('Pending') }}</th>
+            <th class="py-2">{{ __('Payment status') }}</th>
+            <th class="py-2 text-right">{{ __('Action') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -45,11 +45,11 @@
               <td>
                 @if (strtolower($saleInvoice->payment_status) === 'pending')
                   <span class="badge badge-danger badge-pill">
-                    Pending
+                    {{ __('Pending') }}
                   </span>
                 @elseif (strtolower($saleInvoice->payment_status) === 'partially_paid')
                   <span class="badge badge-warning badge-pill">
-                    Partially Paid
+                    {{ __('Partially Paid') }}
                   </span>
                 @elseif (strtolower($saleInvoice->payment_status) === 'paid')
                   <span class="badge badge-success badge-pill">
@@ -65,15 +65,15 @@
                   <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                     <button class="dropdown-item" wire:click="$dispatch('displaySaleInvoice', {saleInvoice: {{ $saleInvoice }} })">
                       <i class="fas fa-folder text-primary mr-2"></i>
-                      View bill
+                      {{ __('View bill') }}
                     </button>
                     <button class="dropdown-item" wire:click="$dispatch('receiveSaleInvoicePayment', {saleInvoiceId: {{ $saleInvoice->sale_invoice_id }} })">
                       <i class="fas fa-money-check-alt text-primary mr-2"></i>
-                      Receive payment
+                      {{ __('Receive payment') }}
                     </button>
                     <button class="dropdown-item" wire:click="">
                       <i class="fas fa-print text-primary mr-2"></i>
-                      Print
+                      {{ __('Print') }}
                     </button>
                   </div>
                 </div>
@@ -104,11 +104,11 @@
                 <div>
                   @if (strtolower($saleInvoice->payment_status) === 'pending')
                     <span class="badge badge-danger badge-pill">
-                      Pending
+                      {{ __('Pending') }}
                     </span>
                   @elseif (strtolower($saleInvoice->payment_status) === 'partially_paid')
                     <span class="badge badge-warning badge-pill">
-                      Partially Paid
+                      {{ __('Partially Paid') }}
                     </span>
                   @elseif (strtolower($saleInvoice->payment_status) === 'paid')
                     <span class="badge badge-success badge-pill">
@@ -125,15 +125,15 @@
                   <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                     <button class="dropdown-item" wire:click="$dispatch('receiveSaleInvoicePayment', {saleInvoiceId: {{ $saleInvoice->sale_invoice_id }} })">
                       <i class="fas fa-folder text-primary mr-2"></i>
-                      View bill
+                      {{ __('View bill') }}
                     </button>
                     <button class="dropdown-item" wire:click="$dispatch('receiveSaleInvoicePayment', {saleInvoiceId: {{ $saleInvoice->sale_invoice_id }} })">
                       <i class="fas fa-money-check-alt text-primary mr-2"></i>
-                      Receive payment
+                      {{ __('Receive payment') }}
                     </button>
                     <button class="dropdown-item" wire:click="">
                       <i class="fas fa-print text-primary mr-2"></i>
-                      Print
+                      {{ __('Print') }}
                     </button>
                   </div>
                 </div>
@@ -145,7 +145,7 @@
     </div>
   @else
     <div class="py-3">
-      No sales.
+      {{ __('No sales.') }}
     </div>
   @endif
 

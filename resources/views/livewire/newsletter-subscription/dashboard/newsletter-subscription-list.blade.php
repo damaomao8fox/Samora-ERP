@@ -2,21 +2,21 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total : {{ $totalNewsletterSubscriptionCount }}
+      {{ __('Total :') }} {{ $totalNewsletterSubscriptionCount }}
     </x-slot>
 
     <x-slot name="listHeadingRow">
       <th>
-        ID
+        {{ __('ID') }}
       </th>
       <th>
-        Subscription date
+        {{ __('Subscription date') }}
       </th>
       <th>
-        Email
+        {{ __('Email') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -38,10 +38,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingNewsletterSubscription->newsletter_subscription_id == $newsletterSubscription->newsletter_subscription_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteNewsletterSubscription">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteNewsletterSubscription">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -49,10 +49,10 @@
               @if ($deletingNewsletterSubscription->newsletter_subscription_id == $newsletterSubscription->newsletter_subscription_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Newsletter subscription cannot be deleted
+                  {{ __('Newsletter subscription cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteNewsletterSubscription">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

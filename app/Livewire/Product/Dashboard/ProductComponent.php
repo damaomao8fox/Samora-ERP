@@ -98,7 +98,7 @@ class ProductComponent extends Component
         /* Todo: Can this line be removed? */
         $this->productCategories = ProductCategory::all();
 
-        session()->flash('message', 'Product category added');
+        session()->flash('message', __('Product category added'));
 
         $this->clearModes();
         $this->mount();
@@ -106,7 +106,7 @@ class ProductComponent extends Component
 
     public function ackProductAdded(): void
     {
-        session()->flash('message', 'Product added');
+        session()->flash('message', __('Product added'));
 
         $this->exitMode('createProduct');
 

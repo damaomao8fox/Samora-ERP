@@ -10,14 +10,14 @@ trait InventoryTrait
             if ($product->baseProduct->stock_count >= $quantity * $product->inventory_unit_consumption ) {
                 return true;
             } else {
-                session()->flash('errorMessage', 'Sorry! Stock not available.');
+                session()->flash('errorMessage', __('Sorry! Stock not available.'));
                 return false;
             }
         } else {
             if ($product->stock_count >= $quantity ) {
                 return true;
             } else {
-                session()->flash('errorMessage', 'Sorry! Stock not available.');
+                session()->flash('errorMessage', __('Sorry! Stock not available.'));
                 return false;
             }
         }

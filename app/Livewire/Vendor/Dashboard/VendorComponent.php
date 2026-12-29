@@ -51,7 +51,7 @@ class VendorComponent extends Component
 
     public function ackVendorCreated(): void
     {
-        session()->flash('message', 'Vendor created');
+        session()->flash('message', __('Vendor created'));
 
         $this->exitMode('create');
     }

@@ -9,7 +9,7 @@
   @if ($display_toolbar)
     <x-toolbar-component>
       <x-slot name="toolbarInfo">
-        Expense
+        {{ __('Expense') }}
         <i class="fas fa-angle-right mx-2"></i>
         {{ $expense->expense_id }}
       </x-slot>
@@ -19,7 +19,7 @@
         </x-toolbar-button-component>
         <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$refresh">
           <i class="fas fa-print mr-1"></i>
-          Print
+          {{ __('Print') }}
         </x-toolbar-button-component>
         <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$refresh">
           <i class="fas fa-file-pdf-o mr-1"></i>
@@ -30,7 +30,7 @@
           Excel
         </x-toolbar-button-component>
         <x-toolbar-button-component btnBsClass="btn-danger" btnClickMethod="$dispatch('exitDisplayExpenseMode')">
-          Close
+          {{ __('Close') }}
         </x-toolbar-button-component>
       </x-slot>
     </x-toolbar-component>
@@ -41,7 +41,7 @@
     <div class="d-flex justify-content-between p-3 border-bottom">
       <div>
         <span class="o-heading">
-          Expense ID:
+          {{ __('Expense ID:') }}
         </span>
         <br/>
         <span>
@@ -50,7 +50,7 @@
       </div>
       <div>
         <span class="o-heading">
-          Date:
+          {{ __('Date:') }}
         </span>
         <br/>
         <span>
@@ -59,45 +59,45 @@
       </div>
       <div>
         <span class="o-heading">
-        Vendor
+        {{ __('Vendor') }}
         </span>
         <br/>
         @if ($expense->vendor)
           {{ $expense->vendor->name }}
         @else
           <span class="text-muted">
-            Unknown
+            {{ __('Unknown') }}
           </span>
         @endif
       </div>
       <div class="col-md-3 mb-3">
         <div class="o-heading">
-          Created by
+          {{ __('Created by') }}
         </div>
         <div>
           @if ($expense->creator)
             {{ $expense->creator->name }}
           @else
-            Unknown
+            {{ __('Unknown') }}
           @endif
         </div>
       </div>
       <div>
         <div class="o-heading">
-          Payment Status
+          {{ __('Payment Status') }}
         </div>
         <div>
             @if ( $expense->payment_status == 'paid')
             <span class="badge badge-pill badge-success">
-            Paid
+            {{ __('Paid') }}
             </span>
             @elseif ( $expense->payment_status == 'partially_paid')
             <span class="badge badge-pill badge-warning">
-            Partial
+            {{ __('Partial') }}
             </span>
             @elseif ( $expense->payment_status == 'pending')
             <span class="badge badge-pill badge-danger">
-            Pending
+            {{ __('Pending') }}
             </span>
             @else
             <span class="badge badge-pill badge-secondary">
@@ -107,13 +107,13 @@
         </div>
         <div>
           <span class="btn p-0 text-primary" wire:click="enterMode('showPayments')">
-            Show payments
+            {{ __('Show payments') }}
           </span>
         </div>
         @if ($modes['showPayments'])
           <div>
             <div>
-              Payments
+              {{ __('Payments') }}
             </div>
             <div>
               @foreach ($expense->expensePayments as $expensePayment)
@@ -138,7 +138,7 @@
      {{-- Vendor Info --}}
      @if ($expense->vendor)
       <div class="p-3">
-        Vendor
+        {{ __('Vendor') }}
         <br>
         {{ $expense->vendor->name }}
       </div>
@@ -152,8 +152,8 @@
         <table class="table table-sm table-hover border-dark shadow-sm mb-0">
           <thead>
             <tr>
-              <th class="o-heading">Item</th>
-              <th class="o-heading">Amount</th>
+              <th class="o-heading">{{ __('Item') }}</th>
+              <th class="o-heading">{{ __('Amount') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -172,7 +172,7 @@
           <tfoot class="mt-4">
             <tr>
              <td colspan="1" class="o-heading text-right pr-3">
-                Subtotal
+                {{ __('Subtotal') }}
               </td>
               <td class="o-heading">
                 {{ config('app.transaction_currency_symbol') }}
@@ -200,7 +200,7 @@
             @endforeach
             <tr class="border-0 bg-light text-dark p-0">
                 <td colspan="1" class="o-heading text-right pr-3 border-0">
-                Total
+                {{ __('Total') }}
               </td>
               <td class="o-heading border-0">
                 {{ config('app.transaction_currency_symbol') }}

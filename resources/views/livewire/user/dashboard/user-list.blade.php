@@ -12,20 +12,20 @@
     <x-slot name="listInfo">
       <div class="d-flex">
         <div class="mr-4">
-          Users: {{ $totalUsersCount }}
+          {{ __('Users:') }} {{ $totalUsersCount }}
         </div>
         <div>
-          Admin: {{ $totalAdminUsersCount }}
+          {{ __('Admin:') }} {{ $totalAdminUsersCount }}
         </div>
       </div>
     </x-slot>
 
     <x-slot name="listHeadingRow">
-      <th>User ID</th>
-      <th>Name</th>
-      <th>Email</th>
-      <th>Role</th>
-      <th class="text-right">Action</th>
+      <th>{{ __('User ID') }}</th>
+      <th>{{ __('Name') }}</th>
+      <th>{{ __('Email') }}</th>
+      <th>{{ __('Role') }}</th>
+      <th class="text-right">{{ __('Action') }}</th>
     </x-slot>
 
     <x-slot name="listBody">
@@ -55,10 +55,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingUser->id == $user->id)
                 <button class="btn btn-danger mr-1" wire:click="deleteUser">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteUser">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -66,10 +66,10 @@
               @if ($deletingUser->id == $user->id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  User cannot be deleted
+                  {{ __('User cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteUser">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

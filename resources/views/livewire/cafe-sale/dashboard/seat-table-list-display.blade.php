@@ -12,11 +12,11 @@
             {{ $seatTable->name }}
             @if ($seatTable->isBooked())
               <span class="badge badge-danger badge-pill ml-2">
-                Booked
+                {{ __('Booked') }}
               </span>
             @else
               <span class="badge badge-success badge-pill ml-2">
-                Open
+                {{ __('Open') }}
               </span>
             @endif
           </h2>
@@ -43,26 +43,26 @@
               <tr class="border-0">
                 <td class="border-0">
                   <i class="fas fa-clock mr-3"></i>
-                  Start
+                  {{ __('Start') }}
                 </td>
                 <td class="font-weight-bold border-0">
                   @if ($seatTable->getCurrentBooking())
                     {{ $seatTable->getCurrentBooking()->created_at->format('h:i') }}
                   @else
-                    NA
+                    {{ __('NA') }}
                   @endif
                 </td>
               </tr>
               <tr class="border-0">
                 <td class="border-0">
                   <i class="fas fa-shopping-cart mr-3"></i>
-                  Items
+                  {{ __('Items') }}
                 </td>
                 <td class="font-weight-bold border-0">
                   @if ($seatTable->isBooked())
                     {{ $seatTable->getCurrentBookingTotalItems() }}
                   @else
-                    NA
+                    {{ __('NA') }}
                   @endif
                 </td>
               </tr>
@@ -114,14 +114,14 @@
                   @if ($seatTable->getCurrentBooking())
                     {{ $seatTable->getCurrentBooking()->created_at->format('h:i') }}
                   @else
-                    NA
+                    {{ __('NA') }}
                   @endif
                 </td>
                 <td class="font-weight-bold border-0">
                   @if ($seatTable->isBooked())
                     {{ $seatTable->getCurrentBookingTotalItems() }}
                   @else
-                    NA
+                    {{ __('NA') }}
                   @endif
                 </td>
               </tr>
@@ -142,7 +142,7 @@
           <table class="table @if ($seatTable->isBooked()) bg-danger @else bg-success @endif text-white">
             <tr class="border-0">
               <td class="border-0">
-                OPEN
+                {{ __('OPEN') }}
               </td>
               <td class="font-weight-bold border-0">
               </td>

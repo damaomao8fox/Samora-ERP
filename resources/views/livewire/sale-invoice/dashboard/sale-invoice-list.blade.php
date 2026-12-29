@@ -6,10 +6,10 @@
         <div class="pt-2">
           <div class="d-flex">
             <div class="mr-4 px-2 font-weight-bold">
-              Today : {{ $todaySaleInvoiceCount }}
+              {{ __('Today :') }} {{ $todaySaleInvoiceCount }}
             </div>
             <div class="mr-4 px-2 font-weight-bold">
-              Total : {{ $totalSaleInvoiceCount }}
+              {{ __('Total :') }} {{ $totalSaleInvoiceCount }}
             </div>
           </div>
         </div>
@@ -17,7 +17,7 @@
           <div class="d-flex">
             <div class="d-flex flex-column justify-content-center mr-3 o-heading o-linear-gradient-text-color">
               <i class="fas fa-funnel mr-1"></i>
-              Filter
+              {{ __('Filter') }}
             </div>
             <div class="dropdown">
               <button class="btn
@@ -34,29 +34,29 @@
                   style="min-width: 100px;"
                   type="button" id="dropdownMenuButtonToolbar" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 @if ($modes['showOnlyPendingMode'])
-                  Pending
+                  {{ __('Pending') }}
                 @elseif ($modes['showOnlyPaidMode'])
-                  Paid
+                  {{ __('Paid') }}
                 @elseif ($modes['showOnlyPartiallyPaidMode'])
-                  Partially paid
+                  {{ __('Partially paid') }}
                 @elseif ($modes['showAllMode'])
-                  All
+                  {{ __('All') }}
                 @else
-                  Whoops
+                  {{ __('Whoops') }}
                 @endif
               </button>
               <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButtonToolbar">
                 <button class="dropdown-item" wire:click="enterMode('showOnlyPendingMode')">
-                  Pending
+                  {{ __('Pending') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showOnlyPartiallyPaidMode')">
-                  Partially paid
+                  {{ __('Partially paid') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showOnlyPaidMode')">
-                  Paid
+                  {{ __('Paid') }}
                 </button>
                 <button class="dropdown-item" wire:click="enterMode('showAllMode')">
-                  All
+                  {{ __('All') }}
                 </button>
               </div>
             </div>
@@ -67,25 +67,25 @@
 
     <x-slot name="listHeadingRow">
       <th class="d-none d-md-table-cell">
-        ID
+        {{ __('ID') }}
       </th>
       <th class="d-none d-md-table-cell">
-        Date
+        {{ __('Date') }}
       </th>
       <th class="d-none d-md-table-cell">
-        Time
+        {{ __('Time') }}
       </th>
       <th class="d-none d-md-table-cell">
-        Customer
+        {{ __('Customer') }}
       </th>
       <th class="d-none d-md-table-cell">
-        Amount
+        {{ __('Amount') }}
       </th>
       <th class="d-none d-md-table-cell">
-        Payment Status
+        {{ __('Payment Status') }}
       </th>
       <th class="d-none d-md-table-cell text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -130,15 +130,15 @@
           <td>
             @if ($saleInvoice->payment_status == 'pending')
               <span class="badge badge-pill badge-danger">
-                Pending
+                {{ __('Pending') }}
               </span>
             @elseif ($saleInvoice->payment_status == 'partially_paid')
               <span class="badge badge-pill badge-warning">
-                Partial
+                {{ __('Partial') }}
               </span>
             @elseif ($saleInvoice->payment_status == 'paid')
               <span class="badge badge-pill badge-success">
-                Paid
+                {{ __('Paid') }}
               </span>
             @else
               {{ $saleInvoice->payment_status }}
@@ -148,10 +148,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingSaleInvoice->sale_invoice_id == $saleInvoice->sale_invoice_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteSaleInvoice">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteSaleInvoice">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -159,10 +159,10 @@
               @if ($deletingSaleInvoice->sale_invoice_id == $saleInvoice->sale_invoice_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Sale invoice cannot be deleted
+                  {{ __('Sale invoice cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteSaleInvoice">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

@@ -34,7 +34,7 @@ class WebpageComponent extends Component
 
     public function webpageAdded(): void
     {
-        session()->flash('message', 'Webpage created');
+        session()->flash('message', __('Webpage created'));
         $this->exitMode('create');
         $this->enterMode('list');
     }

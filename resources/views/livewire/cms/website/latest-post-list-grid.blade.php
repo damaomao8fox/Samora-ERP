@@ -5,9 +5,9 @@
           <!-- Blog Header -->
           <div class="row">
               <div class="col-12 text-center mb-5">
-                  <h2 class="display-4 font-weight-bold text-dark">Latest <span class="text-primary">Blog Posts</span></h2>
+                  <h2 class="display-4 font-weight-bold text-dark">{{ __('Latest') }} <span class="text-primary">{{ __('Blog Posts') }}</span></h2>
                   <p class="lead text-muted mx-auto" style="max-width: 600px;">
-                      Stay updated with our latest activities and events.
+                      {{ __('Stay updated with our latest activities and events.') }}
                   </p>
               </div>
           </div>
@@ -37,7 +37,7 @@
                                           @break
                                       @endforeach
                                     @else
-                                      General
+                                      {{ __('General') }}
                                     @endif
                                   </span>
                                 <small class="text-muted">
@@ -59,7 +59,7 @@
                                     By {{ $webpage->creator->name }}
                                 </small>
                                 <a href="{{ route('website-webpage-' . $webpage->permalink) }}" class="btn btn-outline-primary btn-sm o-hover-left">
-                                    Read More <i class="fas fa-arrow-right ml-1"></i>
+                                    {{ __('Read More') }} <i class="fas fa-arrow-right ml-1"></i>
                                 </a>
                             </div>
                         </div>
@@ -74,7 +74,7 @@
               <div class="col-12 text-center mt-4">
                   <a href="/post" class="btn btn-primary btn-lg px-5">
                       <i class="fas fa-eye mr-2"></i>
-                      View All Blog Posts
+                      {{ __('View All Blog Posts') }}
                   </a>
               </div>
           </div>

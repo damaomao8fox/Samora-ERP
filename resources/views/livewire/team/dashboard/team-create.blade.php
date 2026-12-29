@@ -1,6 +1,6 @@
 <div>
 
-  <x-create-box-component title="Create team">
+  <x-create-box-component title="{{ __('Create team') }}">
     <div class="form-group">
       <label>Name *</label>
       <input type="text"
@@ -10,17 +10,17 @@
     </div>
 
     <div class="form-group">
-      <label>Team type</label>
+      <label>{{ __('Team type') }}</label>
       <select class="form-control" wire:model="team_type">
         <option>---</option>
-        <option value="playing_team">Playing Team</option>
-        <option value="organizing_team">Organizing Team</option>
+        <option value="playing_team">{{ __('Playing Team') }}</option>
+        <option value="organizing_team">{{ __('Organizing Team') }}</option>
       </select>
       @error ('team_type') <span class="text-danger">{{ $message }}</span> @enderror
     </div>
 
     <div class="form-group">
-      <label>Comment</label>
+      <label>{{ __('Comment') }}</label>
       <input type="text"
           class="form-control"
           wire:model="comment">
@@ -28,19 +28,19 @@
     </div>
 
     <div>
-      Image
+      {{ __('Image') }}
     </div>
 
     <div class="my-4">
       <div class="d-flex">
         <div class="mr-3">
           <button class="btn btn-primary" wire:click="enterMode('selectImageFromNewUploadMode')">
-            Upload
+            {{ __('Upload') }}
           </button>
         </div>
         <div class="mr-3">
           <button class="btn btn-success" wire:click="enterMode('selectImageFromLibraryMode')">
-            Media library
+            {{ __('Media library') }}
           </button>
         </div>
       </div>
@@ -48,7 +48,7 @@
 
     @if ($modes['selectImageFromNewUploadMode'])
       <div class="form-group">
-        <label>Image</label>
+        <label>{{ __('Image') }}</label>
         <input type="file" class="form-control" wire:model.live="image">
         @error('image') <span class="text-danger">{{ $message }}</span> @enderror
       </div>

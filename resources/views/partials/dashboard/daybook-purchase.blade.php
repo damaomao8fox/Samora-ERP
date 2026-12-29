@@ -1,16 +1,16 @@
 <div class="bg-white border p-2 o-border-radius py-4 mb-3">
 <div class="d-flex justify-content-between mt-2 mb-4 px-1">
-  <h2 class="h5 o-heading px-1">Purchase</h2>
+  <h2 class="h5 o-heading px-1">{{ __('Purchase') }}</h2>
   <div class="px-2 py-3-rm border-rm">
     <div class="d-flex">
       <div class="mr-3 font-weight-bold">
-        Total:
+        {{ __('Total:') }}
         {{ config('app.transaction_currency_symbol') }}
         @php echo number_format( $totalPurchaseAmount ); @endphp
       </div>
       <div>
         <span class="badge-pill mr-3 text-primary px-3 py-1" style="background-color: #e3f2fd;">
-          Bills:
+          {{ __('Bills:') }}
           {{ $todayPurchaseCount }}
         </span>
       </div>
@@ -24,12 +24,12 @@
       <table class="table table-hover mb-0 text-nowrap">
         <thead>
           <tr class="table-primary">
-            <th class="o-heading" style="width: 100px;">ID</th>
-            <th class="o-heading" style="width: 200px;">Time</th>
-            <th class="o-heading" style="width: 500px;">Vendor</th>
-            <th class="o-heading" style="width: 200px;">Payment Status</th>
-            <th class="o-heading" style="width: 200px;">Pending Amount</th>
-            <th class="o-heading" style="width: 200px;">Total</th>
+            <th class="o-heading" style="width: 100px;">{{ __('ID') }}</th>
+            <th class="o-heading" style="width: 200px;">{{ __('Time') }}</th>
+            <th class="o-heading" style="width: 500px;">{{ __('Vendor') }}</th>
+            <th class="o-heading" style="width: 200px;">{{ __('Payment Status') }}</th>
+            <th class="o-heading" style="width: 200px;">{{ __('Pending Amount') }}</th>
+            <th class="o-heading" style="width: 200px;">{{ __('Total') }}</th>
           </tr>
         </thead>
 
@@ -54,22 +54,22 @@
                   @else
                     <i class="fas fa-exclamation-circle mr-1"></i>
                     <span>
-                      Unknown
+                      {{ __('Unknown') }}
                     </span>
                   @endif
                 </td>
                 <td>
                   @if ( $purchase->payment_status == 'paid')
                   <span class="badge badge-pill badge-success">
-                  Paid
+                  {{ __('Paid') }}
                   </span>
                   @elseif ( $purchase->payment_status == 'partially_paid')
                   <span class="badge badge-pill badge-warning">
-                  Partial
+                  {{ __('Partial') }}
                   </span>
                   @elseif ( $purchase->payment_status == 'pending')
                   <span class="badge badge-pill badge-danger">
-                    Pending
+                    {{ __('Pending') }}
                   </span>
                   @else
                   <span class="badge badge-pill badge-secondary">
@@ -91,7 +91,7 @@
             <tr class="table-danger">
               <td colspan="6" class="py-4">
                 <i class="fas fa-exclamation-circle mr-1"></i>
-                No purchase
+                {{ __('No purchase') }}
               </td>
             </tr>
           @endif
@@ -102,7 +102,7 @@
     {{-- Payment by types --}}
     <div class="border mb-3 o-border-radius pt-4">
       <h2 class="h6 o-heading px-3 mb-4">
-        Payment by types
+        {{ __('Payment by types') }}
       </h2>
       <div class="table-responsive o-border-bottom-radius">
         <table class="table text-nowrap mb-0">
@@ -114,7 +114,7 @@
                 </th>
               @endforeach
               <th class="o-heading">
-                Pending
+                {{ __('Pending') }}
               </th>
             </tr>
           </thead>
@@ -140,7 +140,7 @@
   {{-- Daybook item count div --}}
   <div class="border o-border-radius">
     <h2 class="h6 o-heading mb-0 px-3 py-4">
-      Product purchase count
+      {{ __('Product purchase count') }}
     </h2>
     @if (count($todayPurchaseItems) > 0)
       <div class="table-responsive o-border-bottom-radius">
@@ -148,10 +148,10 @@
           <thead>
             <tr class="table-primary">
               <th class="o-heading" colspan="2">
-                Item
+                {{ __('Item') }}
               </th>
               <th class="o-heading">
-                Quantity
+                {{ __('Quantity') }}
               </th>
             </tr>
           </thead>
@@ -181,7 +181,7 @@
     @else
       <div class="px-3 pb-3">
         <i class="fas fa-exclamation-circle mr-1"></i>
-        No purchases
+        {{ __('No purchases') }}
       </div>
     @endif
   </div>

@@ -1,6 +1,6 @@
 <div>
   
-  <x-base-component moduleName="Posts">
+  <x-base-component moduleName="{{ __('Posts') }}">
 
     {{--
     |
@@ -15,7 +15,7 @@
       @include ('partials.dashboard.tool-bar-button-pill', [
           'btnClickMethod' => "enterMode('createPostMode')",
           'btnIconFaClass' => 'fas fa-plus-circle',
-          'btnText' => 'Create',
+          'btnText' => __('Create'),
           'btnCheckMode' => 'createPostMode',
       ])
       @endif
@@ -23,10 +23,10 @@
       @if ($modes['listPostMode'] || !array_search(true, $modes))
         <x-toolbar-dropdown-component toolbarButtonDropdownId="postToolbarDropdown">
           <x-toolbar-dropdown-item-component clickMethod="enterMode('search')">
-            Search
+            {{ __('Search') }}
           </x-toolbar-dropdown-item-component>
           <x-toolbar-dropdown-item-component clickMethod="enterMode('createPostCategoryMode')">
-            Create post category
+            {{ __('Create post category') }}
           </x-toolbar-dropdown-item-component>
         </x-toolbar-dropdown-button>
       @endif

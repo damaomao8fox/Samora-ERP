@@ -3,7 +3,7 @@
     <div class="d-flex justify-content-between py-1-rm">
       <div class="d-flex flex-column justify-content-center">
         <h2>
-          Amount
+          {{ __('Amount') }}
         </h1>
       </div>
       <div>
@@ -26,9 +26,9 @@
               <div class="h-100 d-flex flex-column justify-content-center">
                 <span class="ml-4 font-weight-bold">
                   @if ($has_vat)
-                    Subtotal
+                    {{ __('Subtotal') }}
                   @else
-                    Total
+                    {{ __('Total') }}
                   @endif
                 </span>
               </div>
@@ -96,7 +96,7 @@
             <td class="w-50 p-0 bg-info-rm font-weight-bold border-0">
               <div class="h-100 d-flex flex-column justify-content-center">
                 <span class="ml-4 d-inline-block">
-                  Taxable amount
+                  {{ __('Taxable amount') }}
                 </span>
               </div>
             </td>
@@ -143,7 +143,7 @@
           <tr class="bg-light border-bottom">
             <td class="w-50 p-0 pt-2 bg-info-rm font-weight-bold border-0">
               <span class="ml-4 d-inline-block">
-                Total
+                {{ __('Total') }}
               </span>
             </td>
             <td class="p-0 h-100 bg-warning-rm text-primary font-weight-bold pl-3 border-0">

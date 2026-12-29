@@ -24,10 +24,10 @@ Check if this file can be safely deleted.
               <tr>
                 <th>
                   <span class="badge mr-2">
-                  Stock
+                  {{ __('Stock') }}
                   </span>
                   <span class="text-secondary">
-                    NA
+                    {{ __('NA') }}
                   </span>
                 </th>
               </tr>
@@ -42,7 +42,7 @@ Check if this file can be safely deleted.
         <div class="p-2">
           <button class="btn btn-success">
             <i class="fas fa-shopping-cart mr-2"></i>
-            Order
+            {{ __('Order') }}
           </button>
         </div>
       </div>

@@ -21,27 +21,27 @@
     @if (! $modes['updateTeamMemberMode'])
       <x-toolbar-button-component btnBsClass="btn-light mr-3" btnClickMethod="enterMode('createTeamMemberMode')">
         <i class="fas fa-plus-circle"></i>
-        Add team member
+        {{ __('Add team member') }}
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light mr-3" btnClickMethod="enterMode('createTeamMembersFromCsvMode')">
         <i class="fas fa-file"></i>
-        Upload from CSV
+        {{ __('Upload from CSV') }}
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light mr-3" btnClickMethod="enterMode('updateTeamMode')">
         <i class="fas fa-pencil-alt"></i>
-        Update team
+        {{ __('Update team') }}
       </x-toolbar-button-component>
     @else
       @include ('partials.dashboard.tool-bar-button-pill', [
           'btnClickMethod' => "",
           'btnIconFaClass' => 'fas fa-circle',
-          'btnText' => 'Team member display',
+          'btnText' => __('Team member display'),
           'btnCheckMode' => 'updateTeamMemberMode',
       ])
     @endif
     <x-toolbar-button-component btnBsClass="btn-light mr-3" btnClickMethod="closeThisComponent">
       <i class="fas fa-times-circle text-danger"></i>
-      Close
+      {{ __('Close') }}
     </x-toolbar-button-component>
   </x-toolbar-classic>
 

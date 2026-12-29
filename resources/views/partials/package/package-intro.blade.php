@@ -29,10 +29,10 @@
         --}}
         <h2 class="h4 text-danger">
           <i class="fas fa-exclamation-circle mr-1"></i>
-          Company not set
+          {{ __('Company not set') }}
         </h2>
         <p class="text-secondary">
-          Please start by creating your company in dashboard.
+          {{ __('Please start by creating your company in dashboard.') }}
         </p>
 
         {{--
@@ -42,7 +42,7 @@
         --}}
         <h3 class="h5 font-weight-bold">
           <a href="./dashboard" class="btn btn-success px-3">
-            Visit dashboard
+            {{ __('Visit dashboard') }}
           </a>
         </h3>
       </div>

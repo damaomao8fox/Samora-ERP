@@ -38,7 +38,7 @@ class UserGroupComponent extends Component
 
     public function createUserGroupCompleted(): void
     {
-        session()->flash('message', 'User group created');
+        session()->flash('message', __('User group created'));
         $this->exitMode('createUserGroupMode');
     }
 

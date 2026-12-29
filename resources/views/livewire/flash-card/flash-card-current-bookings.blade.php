@@ -7,7 +7,7 @@
         <div>
           <div class="d-flex justify-content-between">
             <h2 class="h5 mb-4">
-              Current bookings
+              {{ __('Current bookings') }}
             </h2>
             <i class="fas fa-bell"></i>
           </div>
@@ -28,7 +28,7 @@
     <div class="border d-flex p-3 w-100 bg-success text-white rounded shadow">
       <i class="fas fa-coffee fa-2x mr-3"></i>
       <h2 class="h4 mr-4">
-        Curent bookings
+        {{ __('Curent bookings') }}
       </h2>
       <h2 class="h4 mr-4 badge badge-pill">
         {{ $currentBookingsCount }}

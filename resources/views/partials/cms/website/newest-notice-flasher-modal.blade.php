@@ -10,9 +10,9 @@
         <img src="{{ asset('storage/' . $company->logo_image_path) }}" 
             alt="{{ $company->name }} logo"
             style="height: 100px !important; max-width: 100px !important;">
-        <button type="button" class="btn btn-danger" data-dismiss="modal" aria-label="Close">
+        <button type="button" class="btn btn-danger" data-dismiss="modal" aria-label="{{ __('Close') }}">
           <i class="fas fa-times-circle fa-2x"></i>
-          Close
+          {{ __('Close') }}
         </button>
       </div>
 
@@ -29,7 +29,7 @@
         
                   {{-- Published info --}}
                   <div class="text-secondary mb-4">
-                    Published on:
+                    {{ __('Published on:') }}
                     {{ \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate(\App\WebpageCategory::where('name', 'notice')->first()->webpages()->where('is_post', 'yes')->where('visibility', 'public')->orderBy('webpage_id', 'desc')->first()->created_at->toDateString(), 'english')  }}
                     2081
                   </div>
@@ -51,9 +51,9 @@
       <div class="modal-footer">
         <a href="{{ route('website-webpage-' . \App\WebpageCategory::where('name', 'notice')->first()->webpages()->where('is_post', 'yes')->where('visibility', 'public')->orderBy('webpage_id', 'desc')->first()->permalink) }}"
             class="btn btn-primary">
-              Open this notice
+              {{ __('Open this notice') }}
         </a>
-        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">{{ __('Close') }}</button>
       </div>
     </div>
   </div>

@@ -83,7 +83,7 @@ class ThemeComponent extends Component
 
         CmsTheme::create($validatedData);
 
-        session()->flash('message', 'Theme created');
+        session()->flash('message', __('Theme created'));
     }
 
     public function update(): void
@@ -115,7 +115,7 @@ class ThemeComponent extends Component
         $cmsTheme->update($validatedData);
 
         $this->clearModes();
-        session()->flash('message', 'Theme updated');
+        session()->flash('message', __('Theme updated'));
     }
 
     public function mediaImageSelected(GalleryImage $galleryImage): void

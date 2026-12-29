@@ -47,7 +47,7 @@ class ExpenseListExpenseDeleteConfirm extends Component
         //     DB::commit();
         // } catch (\Exception $e) {
         //     DB::rollback();
-        //     session()->flash('errorDbTransaction', 'Some error in DB transaction.');
+        //     session()->flash('errorDbTransaction', __('Some error in DB transaction.'));
         // }
 
         // $this->dispatch('expenseDeleted');

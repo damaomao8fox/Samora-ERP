@@ -1,16 +1,16 @@
 <div class="bg-white border p-2 o-border-radius py-4 mb-3">
 <div class="d-flex justify-content-between mt-2 mb-4 px-1">
-  <h2 class="h5 o-heading px-1">Expense</h2>
+  <h2 class="h5 o-heading px-1">{{ __('Expense') }}</h2>
   <div class="px-2 py-3-rm border-rm">
     <div class="d-flex">
       <div class="mr-3 font-weight-bold">
-        Total:
+        {{ __('Total:') }}
         {{ config('app.transaction_currency_symbol') }}
         @php echo number_format( $totalExpenseAmount ); @endphp
       </div>
       <div class="font-weight-bold">
         <span class="badge-pill mr-3 text-primary px-3 py-1" style="background-color: #e3f2fd;">
-          Bills:
+          {{ __('Bills:') }}
           {{ $todayExpenseCount }}
         </span>
       </div>
@@ -25,10 +25,10 @@
       <table class="table table-sm-rm table-bordered-rm table-hover shadow-sm border mb-0 text-nowrap">
         <thead>
           <tr class="table-primary">
-            <th class="o-heading" style="width: 100px;">ID</th>
-            <th class="o-heading" style="width: 200px;">Time</th>
-            <th class="o-heading" style="width: 500px;">Vendor</th>
-            <th class="o-heading " style="width: 200px;">Total</th>
+            <th class="o-heading" style="width: 100px;">{{ __('ID') }}</th>
+            <th class="o-heading" style="width: 200px;">{{ __('Time') }}</th>
+            <th class="o-heading" style="width: 500px;">{{ __('Vendor') }}</th>
+            <th class="o-heading " style="width: 200px;">{{ __('Total') }}</th>
           </tr>
         </thead>
   
@@ -53,7 +53,7 @@
                   @else
                     <i class="fas fa-exclamation-circle text-warning-rm mr-1"></i>
                     <span class="text-secondary-rm">
-                      Unknown
+                      {{ __('Unknown') }}
                     </span>
                   @endif
                 </td>
@@ -67,7 +67,7 @@
             <tr class="table-danger">
               <td colspan="4" class="py-4">
                 <i class="fas fa-exclamation-circle mr-1"></i>
-                No expense
+                {{ __('No expense') }}
               </td>
             </tr>
           @endif
@@ -79,7 +79,7 @@
     {{-- Payment by types --}}
     <div class="border mb-3 o-border-radius pt-4">
       <h2 class="h6 o-heading px-3 mb-4">
-        Payment by types
+        {{ __('Payment by types') }}
       </h2>
       <div class="table-responsive o-border-bottom-radius">
         <table class="table text-nowrap mb-0">
@@ -91,7 +91,7 @@
                 </th>
               @endforeach
               <th class="o-heading">
-                Pending
+                {{ __('Pending') }}
               </th>
             </tr>
           </thead>

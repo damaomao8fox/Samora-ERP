@@ -6,7 +6,7 @@
       {{ $comspany->name }}
     </div>
     <div class="mr-3 border-right pr-3">
-      Terminal: Counter
+      {{ __('Terminal: Counter') }}
     </div>
     <div class="mr-3 border-right pr-3">
       <i class="fas fa-user mr-1"></i>
@@ -22,7 +22,7 @@
     </div>
     <div class="mr-3 border-right pr-3" role="button">
       <i class="fas fa-comment mr-1"></i>
-      Support
+      {{ __('Support') }}
     </div>
     <div class="mr-3">
       &copy; 2022 | OIT

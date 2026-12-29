@@ -6,11 +6,11 @@
     </x-slot>
 
     <x-slot name="listHeadingRow">
-      <th>ID</th>
-      <th>Name</th>
-      <th>Phone</th>
-      <th>Pending</th>
-      <th class="text-right">Action</th>
+      <th>{{ __('ID') }}</th>
+      <th>{{ __('Name') }}</th>
+      <th>{{ __('Phone') }}</th>
+      <th>{{ __('Pending') }}</th>
+      <th class="text-right">{{ __('Action') }}</th>
     </x-slot>
 
     <x-slot name="listBody">
@@ -40,10 +40,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingVendor->vendor_id == $vendor->vendor_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteVendor">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteVendor">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -51,10 +51,10 @@
               @if ($deletingVendor->vendor_id == $vendor->vendor_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Vendor cannot be deleted
+                  {{ __('Vendor cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteVendor">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

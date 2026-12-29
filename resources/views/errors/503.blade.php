@@ -43,10 +43,10 @@
           </h1>
         </div>
         <h1 class="h4 text-white">
-          App is down for maintainance
+          {{ __('App is down for maintainance') }}
         </h1>
         <h2 class="h5 text-white">
-          Sorry for the inconvinience.
+          {{ __('Sorry for the inconvinience.') }}
         </h2>
       </div>
     </div>

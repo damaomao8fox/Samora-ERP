@@ -8,7 +8,7 @@
         <div class="o-ltr py-3 ">
           <div class="d-inline mr-5">
               <span class="badge badge-pill badge-light">
-                Notice
+                {{ __('Notice') }}
               </span>
               {{ \App\WebpageCategory::where('name', 'notice')->first()->webpages()->where('is_post', 'yes')->where('visibility', 'public')->orderBy('webpage_id', 'desc')->first()->name }}
           </div>

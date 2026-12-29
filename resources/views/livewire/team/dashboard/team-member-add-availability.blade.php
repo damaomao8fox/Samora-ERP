@@ -2,17 +2,17 @@
 
   <div class="form-group mb-3">
     <label>
-      Day
+      {{ __('Day') }}
     </label>
     <select class="form-control" wire:model="available_day">
       <option value='---'>---</option>
-      <option value="sunday">Sunday</option>
-      <option value="monday">Monday</option>
-      <option value="tuesday">Tuesday</option>
-      <option value="wednesday">Wednesday</option>
-      <option value="thursday">Thursday</option>
-      <option value="friday">Friday</option>
-      <option value="saturday">Saturday</option>
+      <option value="sunday">{{ __('Sunday') }}</option>
+      <option value="monday">{{ __('Monday') }}</option>
+      <option value="tuesday">{{ __('Tuesday') }}</option>
+      <option value="wednesday">{{ __('Wednesday') }}</option>
+      <option value="thursday">{{ __('Thursday') }}</option>
+      <option value="friday">{{ __('Friday') }}</option>
+      <option value="saturday">{{ __('Saturday') }}</option>
     </select>
     @error ('available_day')
       <div class="text-danger">
@@ -25,7 +25,7 @@
     <div class="d-flex">
       <div class="mr-5">
         <label>
-          Start time
+          {{ __('Start time') }}
         </label>
         <select class="form-control" wire:model="start_time">
           <option value='---'>---</option>
@@ -58,7 +58,7 @@
       </div>
       <div>
         <label>
-          End time
+          {{ __('End time') }}
         </label>
         <select class="form-control" wire:model="end_time">
           <option value='---'>---</option>

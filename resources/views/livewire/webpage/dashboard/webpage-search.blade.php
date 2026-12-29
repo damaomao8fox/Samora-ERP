@@ -3,7 +3,7 @@
   <div class="bg-white border p-3 mb-4">
     <div class="mb-4">
       <h1 class="h6 o-heading">
-        Webpage search
+        {{ __('Webpage search') }}
       </h1>
     </div>
     <div class="my-4">
@@ -14,25 +14,25 @@
           autofocus>
     </div>
     <div>
-      @include ('partials.button-general', ['clickMethod' => "search", 'btnText' => 'Search',])
+      @include ('partials.button-general', ['clickMethod' => "search", 'btnText' => __('Search'),])
     </div>
   </div>
 
   @if ($searchDone)
   <x-list-component>
     <x-slot name="listInfo">
-      Total: {{ count($webpages) }}
+      {{ __('Total:') }} {{ count($webpages) }}
     </x-slot>
 
     <x-slot name="listHeadingRow">
       <th>
-        Webpage ID
+        {{ __('Webpage ID') }}
       </th>
       <th>
-        Name
+        {{ __('Name') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -58,7 +58,7 @@
         @endforeach
       @else
         <td>
-          No results
+          {{ __('No results') }}
         </td>
       @endif
     </x-slot>

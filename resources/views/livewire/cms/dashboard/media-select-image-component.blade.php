@@ -1,6 +1,6 @@
 <div class="my-4 p-3 bg-white border">
 
-  Choose image from library
+  {{ __('Choose image from library') }}
   {{-- Show all images from library --}}
   <div class="my-3">
     <div class="row">

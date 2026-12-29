@@ -3,5 +3,5 @@
   @if (false)
   <i class="fas fa-trash"></i>
   @endif
-  Delete
+  {{ __('Delete') }}
 </button>

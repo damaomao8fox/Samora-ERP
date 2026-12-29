@@ -3,17 +3,17 @@
   <div class="d-flex my-3">
     <small>
       <span class="text-secondary mr-1">
-        Gallery ID:
+        {{ __('Gallery ID:') }}
       </span>
       {{ $gallery->gallery_id }}
       &nbsp;&nbsp;&nbsp;&nbsp;
       <span class="text-secondary mr-1">
-        Published:
+        {{ __('Published:') }}
       </span>
       {{ $gallery->created_at->toDateString() }}
       &nbsp;&nbsp;&nbsp;&nbsp;
       <span class="text-secondary mr-1">
-        Last Updated:
+        {{ __('Last Updated:') }}
       </span>
       {{ $gallery->updated_at->toDateString() }}
     </small>
@@ -22,13 +22,13 @@
 
   <div class="mb-3">
     <div class="form-group">
-      <label>Gallery Name</label>
-      <input type="text" class="form-control" wire:model="name" placeholder="Name">
+      <label>{{ __('Gallery Name') }}</label>
+      <input type="text" class="form-control" wire:model="name" placeholder="{{ __('Name') }}">
       @error('name') <span class="text-danger">{{ $message }}</span>@enderror
     </div>
 
     <h4 class="h5">
-      Images
+      {{ __('Images') }}
     </h4>
     <hr />
 
@@ -49,7 +49,7 @@
     <hr />
 
     <strong>
-      Add Images
+      {{ __('Add Images') }}
     </strong>
     <div class="form-group">
         <input type="file" class="form-control" wire:model.live="new_images" multiple>
@@ -58,8 +58,8 @@
     <br />
 
     <div class="p-2">
-      <button type="submit" class="btn btn-primary" wire:click="update">Update</button>
-      <button type="submit" class="btn btn-danger" wire:click="$dispatch('exitUpdate')">Cancel</button>
+      <button type="submit" class="btn btn-primary" wire:click="update">{{ __('Update') }}</button>
+      <button type="submit" class="btn btn-danger" wire:click="$dispatch('exitUpdate')">{{ __('Cancel') }}</button>
     </div>
   </div>
 

@@ -1,7 +1,7 @@
 <div class="bg-white p-3 mb-3 o-border-radius">
   <div class="mb-4">
     <h3 class="h6 o-heading">
-      Questions & Answers
+      {{ __('Questions & Answers') }}
     </h3>
   </div>
   @if (count($product->productQuestions) > 0)
@@ -18,7 +18,7 @@
             {{ count($productQuestion->productAnswers) }} answers
           </span>
           <span class="text-primary" wire:click="answerQuestion({{ $productQuestion }})">
-            Add answer
+            {{ __('Add answer') }}
           </span>
         </div>
 
@@ -41,6 +41,6 @@
       @endif
     @endforeach
   @else
-    No questions
+    {{ __('No questions') }}
   @endif
 </div>

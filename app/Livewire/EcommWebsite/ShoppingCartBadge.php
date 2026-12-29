@@ -44,6 +44,6 @@ class ShoppingCartBadge extends Component
 
     public function itemAddedToCart()
     {
-        session()->flash('yoho12', 'Cart updated');
+        session()->flash('yoho12', __('Cart updated'));
     }
 }

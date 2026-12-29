@@ -1,15 +1,15 @@
 <div>
   @if (false)
   <div class="mb-3 bg-white-rm text-white o-heading px-4 py-3 o-border-radius" style="background-image: linear-gradient(to right, #45a, #1e293b);">
-    Total products: 16
+    {{ __('Total products: 16') }}
     &nbsp;&nbsp;&nbsp;&nbsp;
     |
     &nbsp;&nbsp;&nbsp;&nbsp;
-    Active: 9
+    {{ __('Active: 9') }}
     &nbsp;&nbsp;&nbsp;&nbsp;
     |
     &nbsp;&nbsp;&nbsp;&nbsp;
-    Inactive: 7
+    {{ __('Inactive: 7') }}
   </div>
   @endif
   {{--

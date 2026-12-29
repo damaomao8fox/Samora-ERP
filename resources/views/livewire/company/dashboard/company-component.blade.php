@@ -1,6 +1,6 @@
 <div>
 
-  <x-toolbar-classic toolbarTitle="Company">
+  <x-toolbar-classic toolbarTitle="{{ __('Company') }}">
     @include ('partials.dashboard.spinner-button')
   </x-toolbar-classic>
 
@@ -30,7 +30,7 @@
       <div class="bg-white p-3 mb-2">
         <div class="d-flex justify-content-between">
           <h2 class="h6 font-weight-bold" style="font-weight: 900; font-family: arial; color: #123;">
-            Logo
+            {{ __('Logo') }}
           </h2>
           <div>
             @include ('partials.dashboard.spinner-button')
@@ -39,7 +39,7 @@
                   wire:click="enterMode('updateLogoImageMode')"
                   style="min-width: 200px;">
                 <i class="fas fa-pencil-alt mr-1"></i>
-                Change logo
+                {{ __('Change logo') }}
               </button>
             @endif
           </div>
@@ -55,7 +55,7 @@
             @else
               <div>
                 <button class="btn btn-primary" wire:click="enterMode('updateLogoImageMode')">
-                  Set
+                  {{ __('Set') }}
                 </button>
               </div>
             @endif
@@ -67,17 +67,17 @@
             <div class="d-flex">
               <div class="mr-3">
                 <button class="btn btn-primary" wire:click="enterMode('updateLogoImageFromNewUploadMode')">
-                  Upload
+                  {{ __('Upload') }}
                 </button>
               </div>
               <div class="mr-3">
                 <button class="btn btn-success" wire:click="enterMode('updateLogoImageFromLibraryMode')">
-                  Media library
+                  {{ __('Media library') }}
                 </button>
               </div>
               <div class="mr-3">
                 <button class="btn btn-danger" wire:click="exitMode('updateLogoImageMode')">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               </div>
             </div>
@@ -87,7 +87,7 @@
         @if ($modes['updateLogoImageFromNewUploadMode'])
           <div class="my-4 p-3 bg-white border">
             <div class="o-heading mb-3">
-              Upload new image
+              {{ __('Upload new image') }}
             </div>
             <div class="mb-2">
               <input type="file" class="form-control" wire:model.live="logo_image">
@@ -96,10 +96,10 @@
             <div class="mt-3">
               @if ($company)
                 <button class="btn btn-success" wire:click="updateLogoImage">
-                  Update
+                  {{ __('Update') }}
                 </button>
                 <button class="btn btn-danger" wire:click="exitMode('updateLogoImageFromNewUploadMode')">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
                 @include ('partials.dashboard.spinner-button')
               @endif
@@ -111,10 +111,10 @@
           @livewire ('cms.dashboard.media-select-image-component')
           <div class="mt-3">
             <button class="btn btn-success" wire:click="updateLogoImage">
-              Update
+              {{ __('Update') }}
             </button>
             <button class="btn btn-danger" wire:click="exitMode('updateLogoImageFromLibraryMode')">
-              Cancel
+              {{ __('Cancel') }}
             </button>
             @include ('partials.dashboard.spinner-button')
           </div>
@@ -123,13 +123,13 @@
 
       <div class="bg-white p-3 mb-4">
         <h2 class="h6 mb-4 font-weight-bold mb-3 o-heading">
-          Basic Info
+          {{ __('Basic Info') }}
         </h2>
         <div class="form-row mb-3">
           <div class="col-md-4">
             <label style="min-width: 200px;">
               <i class="fas fa-home mr-1"></i>
-              Name
+              {{ __('Name') }}
             </label>
           </div>
           <div class="col-md-8">
@@ -141,7 +141,7 @@
           <div class="col-md-4">
             <label style="min-width: 200px;">
               <i class="fas fa-circle mr-1"></i>
-              Short name
+              {{ __('Short name') }}
             </label>
           </div>
           <div class="col-md-8">
@@ -153,7 +153,7 @@
           <div class="col-md-4">
             <label style="min-width: 200px;">
               <i class="fas fa-info-circle mr-1"></i>
-              Tagline
+              {{ __('Tagline') }}
             </label>
           </div>
           <div class="col-md-8">
@@ -165,7 +165,7 @@
           <div class="col-md-4">
             <label style="min-width: 200px;">
               <i class="fas fa-phone mr-1"></i>
-              Phone
+              {{ __('Phone') }}
             </label>
           </div>
           <div class="col-md-8">
@@ -177,7 +177,7 @@
           <div class="col-md-4">
             <label style="min-width: 200px;">
               <i class="fas fa-envelope mr-1"></i>
-              Email
+              {{ __('Email') }}
             </label>
           </div>
           <div class="col-md-8">
@@ -189,7 +189,7 @@
           <div class="col-md-4">
             <label style="min-width: 200px;">
               <i class="fas fa-map-marker-alt mr-1"></i>
-              Address
+              {{ __('Address') }}
             </label>
           </div>
           <div class="col-md-8">
@@ -201,7 +201,7 @@
           <div class="col-md-4">
             <label style="min-width: 200px;">
               <i class="fas fa-info-circle mr-1"></i>
-              PAN Number
+              {{ __('PAN Number') }}
             </label>
           </div>
           <div class="col-md-8">
@@ -225,7 +225,7 @@
       @if ($company)
         <div class="bg-white p-3 mb-4">
           <h2 class="h6 mb-3 o-heading">
-            Social Media Links
+            {{ __('Social Media Links') }}
           </h2>
           <div class="form-row mb-3">
             <div class="col-md-4">
@@ -313,7 +313,7 @@
             @if ($company)
               <div class="p-2">
                 <h2 class="h6 mb-4 mt-2 o-heading">
-                  Additional Info
+                  {{ __('Additional Info') }}
                 </h2>
 
                 {{-- Show additional company info --}}
@@ -326,7 +326,7 @@
                   @endforeach
                 @else
                   <div>
-                    No additional company info.
+                    {{ __('No additional company info.') }}
                   </div>
                 @endif
 
@@ -337,7 +337,7 @@
                   @else
                     <button class="btn btn-primary shadow-sm pl-3" wire:click="enterMode('companyInfoCreateMode')">
                       <i class="fas fa-plus-circle mr-1"></i>
-                      Add company info
+                      {{ __('Add company info') }}
                     </button>
                   @endif
                 </div>
@@ -360,7 +360,7 @@
     @if ($company)
       <div class="my-4 bg-white border p-3">
         <h2 class="h6 o-heading">
-          Brief description
+          {{ __('Brief description') }}
         </h2>
 
         @if ($company->brief_description)
@@ -373,7 +373,7 @@
             <div class="text-muted">
               <button class="btn btn-primary px-2 ml-0 pl-0" wire:click="enterMode('briefDescriptionUpdateMode')">
                 <i class="fas fa-pencil-alt mr-1"></i>
-                Edit
+                {{ __('Edit') }}
               </button>
             </div>
           @endif
@@ -382,11 +382,11 @@
             @livewire ('company.dashboard.brief-description-create', ['company' => $company,])
           @else
             <div class="py-3 text-muted">
-              No brief description.
+              {{ __('No brief description.') }}
             </div>
             <div class="text-muted">
               <button class="btn btn-light ml-0 pl-0 text-primary" wire:click="enterMode('briefDescriptionCreateMode')">
-                Add brief description
+                {{ __('Add brief description') }}
               </button>
             </div>
           @endif
@@ -405,7 +405,7 @@
     @if ($company)
       <div class="my-4 bg-white border p-3">
         <h2 class="h6 o-heading">
-          Google map share link
+          {{ __('Google map share link') }}
         </h2>
 
         @if ($company->google_map_share_link)
@@ -418,7 +418,7 @@
             <div class="text-muted">
               <button class="btn btn-primary px-2 ml-0 pl-0" wire:click="enterMode('googleMapShareLinkUpdateMode')">
                 <i class="fas fa-pencil-alt mr-1"></i>
-                Edit
+                {{ __('Edit') }}
               </button>
             </div>
           @endif
@@ -427,11 +427,11 @@
             @livewire ('company.dashboard.google-map-share-link-create', ['company' => $company,])
           @else
             <div class="py-3 text-muted">
-              No google map share link.
+              {{ __('No google map share link.') }}
             </div>
             <div class="text-muted">
               <button class="btn btn-light ml-0 pl-0 text-primary" wire:click="enterMode('googleMapShareLinkCreateMode')">
-                Add google map share link.
+                {{ __('Add google map share link.') }}
               </button>
             </div>
           @endif

@@ -7,7 +7,7 @@
         <div class="d-flex justify-content-start h-100">
           <div class="d-flex flex-column justify-content-top">
             <h2 class="h2 font-weight-bold mb-4">
-              Signup to get started.
+              {{ __('Signup to get started.') }}
             </h2>
           </div>
         </div>

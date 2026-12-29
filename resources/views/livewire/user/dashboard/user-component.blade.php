@@ -6,13 +6,13 @@
   |
   --}}
 
-  <x-toolbar-classic toolbarTitle="Users">
+  <x-toolbar-classic toolbarTitle="{{ __('Users') }}">
     @include ('partials.dashboard.spinner-button')
     @if (! array_search(true, $modes) || $modes['listUserMode'])
       @include ('partials.dashboard.tool-bar-button-pill', [
           'btnClickMethod' => "enterMode('createUserMode')",
           'btnIconFaClass' => 'fas fa-plus-circle',
-          'btnText' => 'Create',
+          'btnText' => __('Create'),
           'btnCheckMode' => 'createUserMode',
       ])
     @endif
@@ -20,7 +20,7 @@
     @if (! array_search(true, $modes) || $modes['listUserMode'])
       <x-toolbar-dropdown-component toolbarButtonDropdownId="userToolbarDropdown">
         <x-toolbar-dropdown-item-component clickMethod="enterMode('search')">
-          Search
+          {{ __('Search') }}
         </x-toolbar-dropdown-item-component>
       </x-toolbar-dropdown-button>
     @endif

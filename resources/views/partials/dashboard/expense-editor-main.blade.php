@@ -10,9 +10,9 @@
             <tr class="bg-success-rm text-white-rm">
               <th class="o-heading">--</th>
               <th class="o-heading">#</th>
-              <th class="o-heading">Item</th>
-              <th class="o-heading">Category</th>
-              <th class="o-heading">Amount</th>
+              <th class="o-heading">{{ __('Item') }}</th>
+              <th class="o-heading">{{ __('Category') }}</th>
+              <th class="o-heading">{{ __('Amount') }}</th>
             </tr>
           </thead>
   
@@ -47,7 +47,7 @@
                 <div class="p-0 bg-white border text-muted">
                   <p class="font-weight-bold h4 py-4 text-center" style="color: #fe8d01;">
                     <i class="fas fa-exclamation-circle mr-2"></i>
-                    No items in the list
+                    {{ __('No items in the list') }}
                   <p>
                 </div>
               </td>

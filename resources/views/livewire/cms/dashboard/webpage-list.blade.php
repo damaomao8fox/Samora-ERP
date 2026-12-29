@@ -7,19 +7,19 @@
 
     <x-slot name="listHeadingRow">
       <th>
-        Name
+        {{ __('Name') }}
       </th>
       <th>
-        Author
+        {{ __('Author') }}
       </th>
       <th>
-        Date
+        {{ __('Date') }}
       </th>
       <th>
-        Visibility
+        {{ __('Visibility') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -37,38 +37,38 @@
             @else
               <span class="text-secondary">
                 <i class="fas fa-exclamation-circle mr-1"></i>
-                Not set
+                {{ __('Not set') }}
               </span>
             @endif
           </td>
           <td>
-            Published
+            {{ __('Published') }}
             <br/>
             {{ $webpage->created_at->toDateString() }}
           </td>
           <td>
             @if ($webpage->visibility == 'private')
               <i class="fas fa-user text-secondary mr-2"></i>
-              Private
+              {{ __('Private') }}
             @elseif ($webpage->visibility == 'public')
               <span class="text-success">
               <i class="fas fa-check-circle mr-2"></i>
-                Public
+                {{ __('Public') }}
               </span>
             @elseif ($webpage->visibility == null)
               <i class="fas fa-exclamation-circle text-secondary"></i>
             @else
-              Whoops!
+              {{ __('Whoops!') }}
             @endif
           </td>
           <td class="text-right">
             @if ($modes['confirmDelete'])
               @if ($deletingWebpage->webpage_id == $webpage->webpage_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteWebpage">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteWebpage">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -76,10 +76,10 @@
               @if ($deletingWebpage->webpage_id == $webpage->webpage_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Webpage cannot be deleted
+                  {{ __('Webpage cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteWebpage">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

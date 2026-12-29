@@ -70,7 +70,7 @@ class CalendarEventDisplay extends Component
     {
         $this->calendarEvent->delete();
 
-        session()->flash('message', 'Calendar event deleted.');
+        session()->flash('message', __('Calendar event deleted.'));
 
         /*
          * Is this a good approach? Instead of redirecting cant we just emit some event 

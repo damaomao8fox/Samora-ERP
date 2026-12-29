@@ -2,7 +2,7 @@
 
   <div class="bg-white border">
     <h2 class="h4 p-3 mb-0 border">
-      Availability
+      {{ __('Availability') }}
     </h2>
     @if ($availabilities != null && count($availabilities))
       @foreach ($availabilities as $availability)
@@ -22,7 +22,7 @@
       @endforeach
     @else
       <div class="text-muted p-3">
-        No availabilities
+        {{ __('No availabilities') }}
       </div>
     @endif
   </div>
@@ -31,7 +31,7 @@
     <div class="p-2 mb-3">
       <button class="btn btn-primary badge-pill" wire:click="enterMode('addAvailabilityMode')">
         <i class="fas fa-plus-circle mr-1"></i>
-        Add availablility
+        {{ __('Add availablility') }}
       </button>
     </div>
   @endif

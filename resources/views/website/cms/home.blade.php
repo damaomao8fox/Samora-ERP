@@ -117,7 +117,7 @@
                           @endif
                           ;
                         ">
-                      Contact us
+                      {{ __('Contact us') }}
                     </a>
                   </div>
                 @endif

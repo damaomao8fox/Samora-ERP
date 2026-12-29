@@ -2,10 +2,10 @@
 
   <div class="bg-white">
     <h2 class="mt-5 m-3">
-      Payments
+      {{ __('Payments') }}
     </h2>
     <div class="ml-3 mb-1 p-1">
-      Total: {{ count($saleInvoice->saleInvoicePayments) }}
+      {{ __('Total:') }} {{ count($saleInvoice->saleInvoicePayments) }}
     </div>
   </div>
 
@@ -15,19 +15,19 @@
       <tbody>
         <tr>
           <td>
-            Paid By
+            {{ __('Paid By') }}
           </td>
           <td>
             @if ($payment->deposited_by)
               {{ $payment->deposited_by }}
             @else
-              SELF
+              {{ __('SELF') }}
             @endif
           </td>
         </tr>
         <tr>
           <td>
-            Payment ID: 
+            {{ __('Payment ID:') }}
           </td>
           <td class="text-secondary">
             {{ $payment->sale_invoice_payment_id }}
@@ -35,7 +35,7 @@
         </tr>
         <tr>
           <td>
-            Date
+            {{ __('Date') }}
           </td>
           <td class="text-secondary">
             {{ $payment->created_at->toDateString() }}
@@ -43,7 +43,7 @@
         </tr>
         <tr>
           <td>
-            Payment type
+            {{ __('Payment type') }}
           </td>
           <td>
             @if ($payment->saleInvoicePaymentType)
@@ -54,7 +54,7 @@
         </tr>
         <tr>
           <td>
-            Amount
+            {{ __('Amount') }}
           </td>
           <td>
             <span class="mr-2">

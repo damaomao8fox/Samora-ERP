@@ -3,8 +3,8 @@
   @if (session()->has('message'))
     <div class="alert alert-success alert-dismissible fade show mx-3 my-2" role="alert">
       {{ session('message') }}
-      We will call you soon.
-      <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close">
+      {{ __('We will call you soon.') }}
+      <button type="button" class="close text-white" data-dismiss="alert" aria-label="{{ __('Close') }}">
         <span aria-hidden="true">&times;</span>
       </button>
     </div>
@@ -13,17 +13,17 @@
   <div class="card">
     <div class="card-header p-3">
       <h2>
-        Order product
+        {{ __('Order product') }}
       </h2>
       <div class="text-secondary">
-        Fill up your details to make an order. We will call you back soon.
+        {{ __('Fill up your details to make an order. We will call you back soon.') }}
       </div>
     </div>
     <div class="card-body">
       <div class="mb-3">
         <label>
           <i class="fas fa-phone mr-2"></i>
-          Phone
+          {{ __('Phone') }}
           @error ('phone')
             <span class="text-danger">
               {{ $message }}
@@ -36,7 +36,7 @@
       <div class="mb-3">
         <label>
           <i class="fas fa-map-marker-alt mr-2"></i>
-          Address
+          {{ __('Address') }}
         </label>
         <input class="p-3 w-100" type="text" style="height: 50px; width: 100%; color: #555;" wire:model="address">
       </div>
@@ -45,7 +45,7 @@
         <div class="col-md-6">
           <button class="btn btn-success mr-3 w-100" wire:click="store">
             <i class="fas fa-shopping-cart mr-3"></i>
-            CONFIRM
+            {{ __('CONFIRM') }}
           </button>
         </div>
       </div>

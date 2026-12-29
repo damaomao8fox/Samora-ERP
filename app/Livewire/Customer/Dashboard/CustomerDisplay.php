@@ -144,7 +144,7 @@ class CustomerDisplay extends Component
 
     public function customerUpdateNameCompleted(): void
     {
-        session()->flash('message', 'Customer name updated');
+        session()->flash('message', __('Customer name updated'));
         $this->exitMode('updateNameMode');
     }
 
@@ -155,7 +155,7 @@ class CustomerDisplay extends Component
 
     public function customerUpdateEmailCompleted(): void
     {
-        session()->flash('message', 'Customer email updated');
+        session()->flash('message', __('Customer email updated'));
         $this->exitMode('updateEmailMode');
     }
 
@@ -166,7 +166,7 @@ class CustomerDisplay extends Component
 
     public function customerUpdatePhoneCompleted(): void
     {
-        session()->flash('message', 'Customer phone updated');
+        session()->flash('message', __('Customer phone updated'));
         $this->exitMode('updatePhoneMode');
     }
 
@@ -177,7 +177,7 @@ class CustomerDisplay extends Component
 
     public function customerUpdatePanCompleted(): void
     {
-        session()->flash('message', 'Customer PAN updated');
+        session()->flash('message', __('Customer PAN updated'));
         $this->exitMode('updatePanMode');
     }
 

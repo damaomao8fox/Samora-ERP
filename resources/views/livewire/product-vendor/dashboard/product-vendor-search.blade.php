@@ -3,7 +3,7 @@
   <div class="bg-white border p-3 mb-4">
     <div class="mb-4">
       <h1 class="h6 o-heading">
-        Product vendor search
+        {{ __('Product vendor search') }}
       </h1>
     </div>
     <div class="my-4">
@@ -14,20 +14,20 @@
           autofocus>
     </div>
     <div>
-      @include ('partials.button-general', ['clickMethod' => "search", 'btnText' => 'Search',])
+      @include ('partials.button-general', ['clickMethod' => "search", 'btnText' => __('Search'),])
     </div>
   </div>
 
   @if ($searchDone)
   <x-list-component>
     <x-slot name="listInfo">
-      Total: {{ count($productVendors) }}
+      {{ __('Total:') }} {{ count($productVendors) }}
     </x-slot>
   
     <x-slot name="listHeadingRow">
-      <th>Vendor</th>
-      <th>Products</th>
-      <th class="text-right">Action</th>
+      <th>{{ __('Vendor') }}</th>
+      <th>{{ __('Products') }}</th>
+      <th class="text-right">{{ __('Action') }}</th>
     </x-slot>
   
     <x-slot name="listBody">

@@ -88,7 +88,7 @@ class VendorDisplay extends Component
 
     public function vendorUpdateNameCompleted(): void
     {
-        session()->flash('message', 'Vendor name updated');
+        session()->flash('message', __('Vendor name updated'));
         $this->exitMode('updateNameMode');
     }
 
@@ -99,7 +99,7 @@ class VendorDisplay extends Component
 
     public function vendorUpdateEmailCompleted(): void
     {
-        session()->flash('message', 'Vendor email updated');
+        session()->flash('message', __('Vendor email updated'));
         $this->exitMode('updateEmailMode');
     }
 
@@ -110,7 +110,7 @@ class VendorDisplay extends Component
 
     public function vendorUpdatePhoneCompleted(): void
     {
-        session()->flash('message', 'Vendor phone updated');
+        session()->flash('message', __('Vendor phone updated'));
         $this->exitMode('updatePhoneMode');
     }
 
@@ -121,7 +121,7 @@ class VendorDisplay extends Component
 
     public function vendorUpdatePanCompleted(): void
     {
-        session()->flash('message', 'Vendor PAN updated');
+        session()->flash('message', __('Vendor PAN updated'));
         $this->exitMode('updatePanMode');
     }
 

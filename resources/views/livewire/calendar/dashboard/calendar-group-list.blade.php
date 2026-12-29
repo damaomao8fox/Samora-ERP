@@ -6,9 +6,9 @@
     </x-slot>
 
     <x-slot name="listHeadingRow">
-      <th class="w-25">Calendar group ID</th>
-      <th>Name</th>
-      <th class="text-right">Action</th>
+      <th class="w-25">{{ __('Calendar group ID') }}</th>
+      <th>{{ __('Name') }}</th>
+      <th class="text-right">{{ __('Action') }}</th>
     </x-slot>
 
     <x-slot name="listBody">
@@ -24,10 +24,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingCalendarGroup->calendar_group_id == $calendarGroup->calendar_group_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteCalendarGroup">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteCalendarGroup">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -35,10 +35,10 @@
               @if ($deletingCalendarGroup->calendar_group_id == $calendarGroup->calendar_group_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Calendar group cannot be deleted
+                  {{ __('Calendar group cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteCalendarGroup">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

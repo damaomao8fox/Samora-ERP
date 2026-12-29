@@ -2,33 +2,33 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total : {{ $totalAppointmentCount }}
+      {{ __('Total :') }} {{ $totalAppointmentCount }}
     </x-slot>
 
     <x-slot name="listHeadingRow">
       <th>
-        ID
+        {{ __('ID') }}
       </th>
       <th>
-        Applicant
+        {{ __('Applicant') }}
       </th>
       <th>
-        Phone
+        {{ __('Phone') }}
       </th>
       <th>
-        Staff name
+        {{ __('Staff name') }}
       </th>
       <th>
-        Date
+        {{ __('Date') }}
       </th>
       <th>
-        Time
+        {{ __('Time') }}
       </th>
       <th>
-        Status
+        {{ __('Status') }}
       </th>
       <th class="text-right">
-        Action
+        {{ __('Action') }}
       </th>
     </x-slot>
 
@@ -80,7 +80,7 @@
               </span>
             @else
               <span class="badge badge-pill badge-light badge-primary">
-                Unknown
+                {{ __('Unknown') }}
               </span>
             @endif
           </td>
@@ -88,10 +88,10 @@
             @if ($modes['confirmDelete'])
               @if ($deletingAppointment->appointment_id == $appointment->appointment_id)
                 <button class="btn btn-danger mr-1" wire:click="deleteAppointment">
-                  Confirm delete
+                  {{ __('Confirm delete') }}
                 </button>
                 <button class="btn btn-light mr-1" wire:click="cancelDeleteAppointment">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif
@@ -99,10 +99,10 @@
               @if ($deletingAppointment->appointment_id == $appointment->appointment_id)
                 <span class="text-danger mr-3">
                   <i class="fas fa-exclamation-circle mr-1"></i>
-                  Appointment cannot be deleted
+                  {{ __('Appointment cannot be deleted') }}
                 </span>
                 <button class="btn btn-light mr-1" wire:click="cancelCannotDeleteAppointment">
-                  Cancel
+                  {{ __('Cancel') }}
                 </button>
               @endif
             @endif

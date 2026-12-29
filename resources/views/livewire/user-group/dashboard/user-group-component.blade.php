@@ -2,25 +2,25 @@
 
   {{-- Toolbar --}}
   {{-- Show in bigger screens --}}
-  <x-toolbar-classic toolbarTitle="User group">
+  <x-toolbar-classic toolbarTitle="{{ __('User group') }}">
     @include ('partials.dashboard.spinner-button')
     @include ('partials.dashboard.tool-bar-button-pill', [
         'btnClickMethod' => "enterMode('createUserGroupMode')",
         'btnIconFaClass' => 'fas fa-plus-circle',
-        'btnText' => 'Create',
+        'btnText' => __('Create'),
         'btnCheckMode' => 'createUserGroupMode',
     ])
     @include ('partials.dashboard.tool-bar-button-pill', [
         'btnClickMethod' => "enterMode('listUserGroupMode')",
         'btnIconFaClass' => 'fas fa-list',
-        'btnText' => 'List',
+        'btnText' => __('List'),
         'btnCheckMode' => 'listUserGroupMode',
     ])
     @if ($modes['displayUserGroupMode'])
       @include ('partials.dashboard.tool-bar-button-pill', [
           'btnClickMethod' => "",
           'btnIconFaClass' => 'fas fa-circle',
-          'btnText' => 'User display',
+          'btnText' => __('User display'),
           'btnCheckMode' => 'displayUserGroupMode',
       ])
     @endif

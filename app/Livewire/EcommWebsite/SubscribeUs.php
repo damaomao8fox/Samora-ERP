@@ -34,7 +34,7 @@ class SubscribeUs extends Component
 
         NewsletterSubscriptionCreated::dispatch($newsletterSubscription);
 
-        session()->flash('subscriptionMessage', 'Congratulations! Your subscription is added.');
+        session()->flash('subscriptionMessage', __('Congratulations! Your subscription is added.'));
     }
 
     public function resetInputFields(): void

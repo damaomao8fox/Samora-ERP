@@ -8,7 +8,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      File
+      {{ __('File') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $documentFile->document_file_id }}
     </x-slot>
@@ -18,7 +18,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitDocumentFileDisplay')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -31,7 +31,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          DocumentFile
+          {{ __('DocumentFile') }}
         </div>
         <div class="col-md-9 border p-3">
           @if ($modes['updateNameMode'])
@@ -43,7 +43,7 @@
               </div>
               <div>
                 <button class="btn btn-light" wire:click="enterMode('updateNameMode')">
-                  Edit
+                  {{ __('Edit') }}
                 </button>
               </div>
             </div>
@@ -55,7 +55,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Document File ID
+          {{ __('Document File ID') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $documentFile->document_file_id }}
@@ -66,7 +66,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Posted Date
+          {{ __('Posted Date') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $documentFile->created_at->toDateString() }}
@@ -77,7 +77,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Posted By
+          {{ __('Posted By') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $documentFile->creator->name }}
@@ -88,7 +88,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Description
+          {{ __('Description') }}
         </div>
         <div class="col-md-9 border p-3">
           @if ($modes['updateDescriptionMode'])
@@ -100,7 +100,7 @@
               </div>
               <div>
                 <button class="btn btn-light" wire:click="enterMode('updateDescriptionMode')">
-                  Edit
+                  {{ __('Edit') }}
                 </button>
               </div>
             </div>
@@ -113,12 +113,12 @@
   <div class="p-3 my-3 bg-white border">
     <div class="mb-3">
       <h2 class="h5 font-weight-bold">
-        Action
+        {{ __('Action') }}
       </h2>
     </div>
     <div>
       <a href=" {{ route('dashboard-document-file-pdf-display', $documentFile->document_file_id) }}" target="_blank" class="btn btn-primary badge-pill">
-        View file
+        {{ __('View file') }}
       </a>
     </div>
   </div>
@@ -126,7 +126,7 @@
   <div class="bg-white border p-3 my-3">
     <div class="mb-3">
       <h2 class="h5 font-weight-bold">
-        User group
+        {{ __('User group') }}
       </h2>
     </div>
 
@@ -143,7 +143,7 @@
                 </span>
               @endforeach
             @else
-              None
+              {{ __('None') }}
             @endif
           </div>
           <button class="btn btn-light mx-3" wire:click="enterModeSilent('editUserGroupMode')">
@@ -162,11 +162,11 @@
           <div>
             <div>
               <strong>
-                Delete this document file
+                {{ __('Delete this document file') }}
               </strong>
             </div>
             <div>
-              Once you delete, it cannot be undone. Please be sure.
+              {{ __('Once you delete, it cannot be undone. Please be sure.') }}
             </div>
           </div>
         </div>

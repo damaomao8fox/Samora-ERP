@@ -3,7 +3,7 @@
   <div class="card-body p-0">
     <div class="p-2">
       <h2 class="h3">
-        Top selling
+        {{ __('Top selling') }}
       </h2>
     </div>
 
@@ -13,10 +13,10 @@
           <thead>
             <tr class="bg-success text-white">
               <th>
-                Item
+                {{ __('Item') }}
               </th>
               <th>
-                Quantity
+                {{ __('Quantity') }}
               </th>
             </tr>
           </thead>

@@ -56,7 +56,7 @@
               alt="{{ $company->name }} logo"
               style="height: 75px !important; {{-- max-width: 75px !important; --}}">
           <h1 class="h3 o-heading">
-            Signup
+            {{ __('Signup') }}
           </h1>
         </div>
 
@@ -122,7 +122,7 @@
 
         <div class="py-3 px-3">
           <small>
-            By continuing, you agree to our Terms of Use and Privacy policy.
+            {{ __('By continuing, you agree to our Terms of Use and Privacy policy.') }}
           </small>
         </div>
       </div>

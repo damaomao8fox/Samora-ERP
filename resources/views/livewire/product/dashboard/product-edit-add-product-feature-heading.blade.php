@@ -2,11 +2,11 @@
 
   <div class="mb-3">
     <div class="font-weight-bold">
-      Add product feature heading
+      {{ __('Add product feature heading') }}
     </div>
   </div>
   <div class="form-group">
-    <label>Feature Heading</label>
+    <label>{{ __('Feature Heading') }}</label>
     <input type="text" class="form-control" wire:model="feature_heading">
     @error ('feature_heading')
       <div class="text-danger">

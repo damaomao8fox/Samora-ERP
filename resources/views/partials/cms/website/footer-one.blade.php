@@ -25,7 +25,7 @@
             <div class="mr-3 mb-2">
               <strong>
                 <span class="text-muted">
-                  PHONE
+                  {{ __('PHONE') }}
                 </span>
               </strong>
               </br>
@@ -37,7 +37,7 @@
             <div class="mr-3 mb-2">
               <strong>
                 <span class="text-muted">
-                  EMAIL
+                  {{ __('EMAIL') }}
                 </span>
               </strong>
               </br>
@@ -49,7 +49,7 @@
             <div class="mr-3 mb-2">
               <strong>
                 <span class="text-muted">
-              ADDRESS
+              {{ __('ADDRESS') }}
                 </span>
               </strong>
               <br/>
@@ -66,13 +66,13 @@
                 </span>
               </strong>
               </br>
-              <a aria-label="Chat on WhatsApp"
+              <a aria-label="{{ __('Chat on WhatsApp') }}"
                   href="https://wa.me/{{ preg_replace("/[^0-9]/", "", $company->companyInfos()->where('info_key', 'Whatsapp')->first()->info_value ) }}"
                   class="text-reset">
 
                 <i class="fab fa-whatsapp fa-2x mr-1 text-success"></i>
                 <strong>
-                  Send whatsapp message
+                  {{ __('Send whatsapp message') }}
                 </strong>
               </a> 
             </div>
@@ -82,18 +82,18 @@
 
         <div class="col-md-4 py-4">
           <h2 class="h5 text-dark font-weight-bold mb-3">
-            About us
+            {{ __('About us') }}
           </h2>
           <div class="mb-2">
             {{ $company->brief_description }}
           </div>
 
           <div class="my-4">
-            <a href="/contact-us" class="text-decoration-none">Contact us</a>
+            <a href="/contact-us" class="text-decoration-none">{{ __('Contact us') }}</a>
             <br/>
-            <a href="/post" class="text-decoration-none">Blog</a>
+            <a href="/post" class="text-decoration-none">{{ __('Blog') }}</a>
             <br/>
-            <a href="/write-testimonial" class="text-decoration-none">Feedback</a>
+            <a href="/write-testimonial" class="text-decoration-none">{{ __('Feedback') }}</a>
           </div>
         </div>
 
@@ -102,7 +102,7 @@
           @livewire ('ecomm-website.subscribe-us')
 
           <h2 class="h5 my-3 font-weight-bold">
-            Follow us
+            {{ __('Follow us') }}
           </h2>
           <div class="d-flex mt-0">
             @if ($company->fb_link)
@@ -176,7 +176,7 @@
 
   <div class="container py-3">
     <h2 class="h5 text-dark font-weight-bold mb-3">
-      Product categories
+      {{ __('Product categories') }}
     </h2>
     <div>
       @foreach (\App\ProductCategory::where('does_sell', 'yes')->get() as $productCategory)
@@ -203,7 +203,7 @@
             {{ $company->name }}
           </div>
           <div class="d-flex justify-content-center">
-            Powered by
+            {{ __('Powered by') }}
             <a href="https://github.com/oitcode/samarium" class="ml-1">
               Samarium
             </a>

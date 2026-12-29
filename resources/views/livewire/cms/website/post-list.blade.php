@@ -33,7 +33,7 @@
       @endforeach
     @else
       <div class="container p-3 text-muted">
-        No posts to show.
+        {{ __('No posts to show.') }}
       </div>
     @endif
   @endif
@@ -50,7 +50,7 @@
                     <div class="d-flex flex-column h-100 o-float-up">
                       @if ($post->hasCategory('notice'))
                         <div class="text-left bg-danger text-white py-4 px-3">
-                            NOTICE
+                            {{ __('NOTICE') }}
                         </div>
                       @endif
                       <div class="flex-grow-1 card h-100-rm border-0 shadow-sm blog-card">
@@ -77,7 +77,7 @@
                                             @break
                                         @endforeach
                                       @else
-                                        General
+                                        {{ __('General') }}
                                       @endif
                                     </span>
                                   <small class="text-muted">
@@ -99,7 +99,7 @@
                                       By {{ $post->creator->name }}
                                   </small>
                                   <a href="{{ route('website-webpage-' . $post->permalink) }}" class="btn btn-outline-primary btn-sm o-hover-left">
-                                      Read More <i class="fas fa-arrow-right ml-1"></i>
+                                      {{ __('Read More') }} <i class="fas fa-arrow-right ml-1"></i>
                                   </a>
                               </div>
                           </div>
@@ -111,7 +111,7 @@
             @else
               <div class="bg-white border o-border-radius p-3 h5 o-heading">
                 <i class="fas fa-exclamation-circle text-danger mr-1"></i>
-                No post
+                {{ __('No post') }}
               </div>
             @endif
         </div>

@@ -6,7 +6,7 @@
 
   <div>
     @include ('partials.button-update')
-    @include ('partials.button-cancel', ['btnText' => 'Cancel', 'clickEmitEventName' => 'productCategoryUpdateNameCancelled',])
+    @include ('partials.button-cancel', ['btnText' => __('Cancel'), 'clickEmitEventName' => 'productCategoryUpdateNameCancelled',])
     @include ('partials.dashboard.spinner-button')
   </div>
 

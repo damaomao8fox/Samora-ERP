@@ -3,14 +3,14 @@
   <div class="card-body p-0 border-0">
     <div class="m-3">
       <h2 class="h5 text-dark">
-        VAT Return
+        {{ __('VAT Return') }}
       </h2>
     </div>
     <div class="my-3 text-secondary p-3">
       <div class="d-flex justify-content-between">
         <div>
           <div class="text-muted mb-2">
-            Please select date range
+            {{ __('Please select date range') }}
           </div>
           <div class="d-flex">
             <div>
@@ -21,7 +21,7 @@
             </div>
             <div>
               <button class="btn btn-success" wire:click="render">
-                Go
+                {{ __('Go') }}
               </button>
             </div>
             @include ('partials.dashboard.spinner-button')
@@ -30,7 +30,7 @@
         <div class="p-3 shadow-sm col-md-3" style="background-color: #ffa;">
           <div>
             <i class="fas fa-exclamation-circle mr-2 text-danger"></i>
-            Please check your local tax regulations. 
+            {{ __('Please check your local tax regulations.') }}
           </div>
         </div>
       </div>
@@ -44,16 +44,16 @@
                 {{ config('app.oc_ascent_text_color', 'text-white') }}
                 "
             >
-              <th class="w-75">Category</th>
-              <th>Bills</th>
-              <th>Total</th>
-              <th>Vat</th>
+              <th class="w-75">{{ __('Category') }}</th>
+              <th>{{ __('Bills') }}</th>
+              <th>{{ __('Total') }}</th>
+              <th>{{ __('Vat') }}</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>
-                Sales
+                {{ __('Sales') }}
               </td>
               <td>
                 {{ count($saleInvoices) }}
@@ -67,7 +67,7 @@
             </tr>
             <tr>
               <td>
-                Purchase
+                {{ __('Purchase') }}
               </td>
               <td>
                 {{ count($purchases) }}
@@ -81,7 +81,7 @@
             </tr>
             <tr>
               <td>
-                Expense
+                {{ __('Expense') }}
               </td>
               <td>
                 {{ count($expenses) }}
@@ -98,11 +98,11 @@
       </div>
       <div class="p-3 mt-3">
         <h2 class="h5">
-          Payable
+          {{ __('Payable') }}
         </h2>
         <div class="mb-3 font-weight-bold">
           {{ $startDate }}
-          to
+          {{ __('to') }}
           {{ $endDate }}
         </div>
         <h2 class="h4 text-dark">

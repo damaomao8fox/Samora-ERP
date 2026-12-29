@@ -14,9 +14,9 @@
       <table class="table table-sm table-bordered m-0">
         <thead>
           <tr class="bg-white text-dark">
-            <th class="o-heading py-2" style="width: 200px;">Item</th>
-            <th class="o-heading py-2">Category</th>
-            <th class="o-heading py-2" style="width: 100px;">Amount</th>
+            <th class="o-heading py-2" style="width: 200px;">{{ __('Item') }}</th>
+            <th class="o-heading py-2">{{ __('Category') }}</th>
+            <th class="o-heading py-2" style="width: 100px;">{{ __('Amount') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -50,10 +50,10 @@
     <div class="p-2 m-0 bg-white">
       <button class="btn btn-success mr-3" wire:click="addItemToExpense">
         <i class="fas fa-plus mr-2"></i>
-        Add
+        {{ __('Add') }}
       </button>
       <button class="btn btn-danger" wire:click="resetInputFields">
-        Reset
+        {{ __('Reset') }}
       </button>
       @include ('partials.dashboard.spinner-button')
     </div>

@@ -1,7 +1,7 @@
 <div>
 
   <div class="form-group">
-    <label for="">Answer</label>
+    <label for="">{{ __('Answer') }}</label>
     <textarea class="form-control" wire:model="answer_text"></textarea>
     @error('answer_text') <span class="text-danger">{{ $message }}</span> @enderror
   </div>

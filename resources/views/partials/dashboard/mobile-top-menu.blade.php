@@ -4,7 +4,7 @@
       <i class="fas fa-home fa-2x"></i>
     </button>
   </a>
-  <button class="navbar-toggler p-3-rm m-3 text-white border-0" style="" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+  <button class="navbar-toggler p-3-rm m-3 text-white border-0" style="" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
     <i class="fas fa-th fa-2x"></i>
   </button>
 
@@ -17,25 +17,25 @@
           <a class="nav-link dropdown-toggle text-dark px-3 py-2" href="#" id="mobTopMenuProductDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fas fa-dice-d6 text-secondry mr-3"></i>
             <span class="font-weight-bold">
-            Product
+            {{ __('Product') }}
             </span>
           </a>
           <div class="dropdown-menu mx-3 p-3 border o-border-radius" style="background-color: #def;" aria-labelledby="mobTopMenuProductDropdown">
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('product') }}">
               <i class="fas fa-dice-d6 mr-3"></i>
-              Products
+              {{ __('Products') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('product-category') }}">
               <i class="fas fa-list mr-3"></i>
-              Product category
+              {{ __('Product category') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('product-question') }}">
               <i class="fas fa-question mr-3"></i>
-              Product question
+              {{ __('Product question') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-inventory') }}">
               <i class="fas fa-dolly mr-3"></i>
-              Inventory
+              {{ __('Inventory') }}
             </a>
           </div>
         </li>
@@ -47,34 +47,34 @@
           <a class="nav-link dropdown-toggle text-dark px-3 py-2" href="#" id="mobTopMenuShopDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fas fa-shopping-cart text-secondry mr-3"></i>
             <span class="font-weight-bold">
-            Shop
+            {{ __('Shop') }}
             </span>
           </a>
           <div class="dropdown-menu mx-3 p-3 border o-border-radius" style="background-color: #def;" aria-labelledby="mobTopMenuShopDropdown">
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('sale') }}">
               <i class="fas fa-dice-d6 mr-3"></i>
-              Sales
+              {{ __('Sales') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-purchase') }}">
               <i class="fas fa-shopping-cart mr-3"></i>
-              Purchase
+              {{ __('Purchase') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-expense') }}">
               <i class="fas fa-wrench mr-3"></i>
-              Expense
+              {{ __('Expense') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('online-order') }}">
               <i class="fas fa-cloud-download-alt mr-3"></i>
-              Weborder
+              {{ __('Weborder') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-sale-quotation') }}">
               <i class="fas fa-edit mr-3"></i>
-              Quotation
+              {{ __('Quotation') }}
             </a>
             @if (config('app.cmp_type') === 'cafe')
               <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('cafesale') }}">
                 <i class="fas fa-table mr-3"></i>
-                Tables
+                {{ __('Tables') }}
               </a>
             @endif
           </div>
@@ -87,29 +87,29 @@
           <a class="nav-link dropdown-toggle text-dark px-3 py-2" href="#" id="mobTopMenuCmsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fas fa-edit text-secondry mr-3"></i>
             <span class="font-weight-bold">
-            CMS
+            {{ __('CMS') }}
             </span>
           </a>
           <div class="dropdown-menu mx-3 p-3 border o-border-radius" style="background-color: #def;" aria-labelledby="mobTopMenuCmsDropdown">
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-cms-post') }}">
               <i class="fas fa-edit mr-3"></i>
-              Post
+              {{ __('Post') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-cms-webpage') }}">
               <i class="fas fa-file mr-3"></i>
-              Page
+              {{ __('Page') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-cms-gallery') }}">
               <i class="fas fa-images mr-3"></i>
-              Gallery
+              {{ __('Gallery') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-cms-nav-menu') }}">
               <i class="fas fa-list mr-3"></i>
-              Nav menu
+              {{ __('Nav menu') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-cms-theme') }}">
               <i class="fas fa-palette mr-3"></i>
-              Appearence
+              {{ __('Appearence') }}
             </a>
           </div>
         </li>
@@ -121,33 +121,33 @@
           <a class="nav-link dropdown-toggle text-dark px-3 py-2" href="#" id="mobTopMenuCrmDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fas fa-users text-secondry mr-3"></i>
             <span class="font-weight-bold">
-            CRM
+            {{ __('CRM') }}
             </span>
           </a>
           <div class="dropdown-menu mx-3 p-3 border o-border-radius" style="background-color: #def;" aria-labelledby="mobTopMenuCrmDropdown">
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('customer') }}">
               <i class="fas fa-users mr-3"></i>
-              Customers
+              {{ __('Customers') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-vendor') }}">
               <i class="fas fa-users mr-3"></i>
-              Vendors
+              {{ __('Vendors') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-contact-form') }}">
               <i class="fas fa-comment mr-3"></i>
-              Contact message
+              {{ __('Contact message') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-appointment') }}">
               <i class="fas fa-paste mr-3"></i>
-              Appointment
+              {{ __('Appointment') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-newsletter-subscription') }}">
               <i class="fas fa-envelope mr-3"></i>
-              Newsletter subscription
+              {{ __('Newsletter subscription') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-testimonial') }}">
               <i class="fas fa-comment mr-3"></i>
-              Testimonial
+              {{ __('Testimonial') }}
             </a>
           </div>
         </li>
@@ -159,17 +159,17 @@
           <a class="nav-link dropdown-toggle text-dark px-3 py-2" href="#" id="mobTopMenuCalendarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fas fa-calendar text-secondry mr-3"></i>
             <span class="font-weight-bold">
-            Calendar
+            {{ __('Calendar') }}
             </span>
           </a>
           <div class="dropdown-menu mx-3 p-3 border o-border-radius" style="background-color: #def;" aria-labelledby="mobTopMenuCalendarDropdown">
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-calendar') }}">
               <i class="fas fa-calendar mr-3"></i>
-              Calendar
+              {{ __('Calendar') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-calendar-group') }}">
               <i class="fas fa-users mr-3"></i>
-              Calendar group
+              {{ __('Calendar group') }}
             </a>
           </div>
         </li>
@@ -181,17 +181,17 @@
           <a class="nav-link dropdown-toggle text-dark px-3 py-2" href="#" id="mobTopMenuTeamDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fas fa-calendar text-secondry mr-3"></i>
             <span class="font-weight-bold">
-            Team
+            {{ __('Team') }}
             </span>
           </a>
           <div class="dropdown-menu mx-3 p-3 border o-border-radius" style="background-color: #def;" aria-labelledby="mobTopMenuTeamDropdown">
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-team') }}">
               <i class="fas fa-calendar mr-3"></i>
-              Team
+              {{ __('Team') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-quick-contacts') }}">
               <i class="fas fa-calendar mr-3"></i>
-              Quick contacts
+              {{ __('Quick contacts') }}
             </a>
           </div>
         </li>
@@ -203,13 +203,13 @@
           <a class="nav-link dropdown-toggle text-dark px-3 py-2" href="#" id="mobTopMenuHrDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fas fa-users text-secondry mr-3"></i>
             <span class="font-weight-bold">
-            HR
+            {{ __('HR') }}
             </span>
           </a>
           <div class="dropdown-menu mx-3 p-3 border o-border-radius" style="background-color: #def;" aria-labelledby="mobTopMenuHrDropdown">
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-vacancy') }}">
               <i class="fas fa-star mr-3"></i>
-              Vacancy
+              {{ __('Vacancy') }}
             </a>
           </div>
         </li>
@@ -221,13 +221,13 @@
           <a class="nav-link dropdown-toggle text-dark px-3 py-2" href="#" id="mobTopMenuProjectDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fas fa-th text-secondry mr-3"></i>
             <span class="font-weight-bold">
-            Project
+            {{ __('Project') }}
             </span>
           </a>
           <div class="dropdown-menu mx-3 p-3 border o-border-radius" style="background-color: #def;" aria-labelledby="mobTopMenuProjectDropdown">
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-todo') }}">
               <i class="fas fa-star mr-3"></i>
-              Tasks
+              {{ __('Tasks') }}
             </a>
           </div>
         </li>
@@ -240,21 +240,21 @@
           <a class="nav-link dropdown-toggle text-dark px-3 py-2" href="#" id="mobTopMenuReportDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fas fa-dice-d6 text-secondry mr-3"></i>
             <span class="font-weight-bold">
-            Report
+            {{ __('Report') }}
             </span>
           </a>
           <div class="dropdown-menu mx-3 p-3 border o-border-radius" style="background-color: #def;" aria-labelledby="mobTopMenuReportDropdown">
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('daybook') }}">
               <i class="fas fa-book mr-3"></i>
-              Daybook
+              {{ __('Daybook') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('weekbook') }}">
               <i class="fas fa-book mr-3"></i>
-              Weekbook
+              {{ __('Weekbook') }}
             </a>
             <a class="dropdown-item py-2 pl-3 font-weight-bold" href="{{ route('dashboard-report') }}">
               <i class="fas fa-chart-line mr-3"></i>
-              Report
+              {{ __('Report') }}
             </a>
           </div>
         </li>
@@ -265,25 +265,25 @@
         <a class="nav-link dropdown-toggle text-dark py-2" href="#" id="mobTopMenuMoreDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
           <i class="fas fa-cog text-secondry mr-2"></i>
           <span class="font-weight-bold">
-            More
+            {{ __('More') }}
           </span>
         </a>
         <div class="dropdown-menu mx-3 p-3 border o-border-radius" style="background-color: #def;" aria-labelledby="mobTopMenuMoreDropdown">
           <a class="dropdown-item py-2" href="{{ route('company') }}">
             <i class="fas fa-home mr-2"></i>
-            Company
+            {{ __('Company') }}
           </a>
           <a class="dropdown-item py-2" href="{{ route('dashboard-settings') }}">
             <i class="fas fa-cog mr-2"></i>
-            Settings
+            {{ __('Settings') }}
           </a>
           <a class="dropdown-item py-2" href="{{ route('dashboard-users') }}">
             <i class="fas fa-users mr-2"></i>
-            Users
+            {{ __('Users') }}
           </a>
           <a class="dropdown-item py-2" href="{{ route('dashboard-help') }}">
             <i class="fas fa-question-circle mr-2"></i>
-            Help
+            {{ __('Help') }}
           </a>
         </div>
       </li>
@@ -301,21 +301,21 @@
           <div class="dropdown-menu mx-3 p-3 border o-border-radius" style="background-color: #def;" aria-labelledby="mobTopMenuMoreDropdown">
             <a class="dropdown-item py-2" href="{{ route('dashboard-change-password') }}">
               <i class="fas fa-key mr-2"></i>
-              Change password
+              {{ __('Change password') }}
             </a>
             <a class="dropdown-item py-2" href="{{ route('logout') }}"
                 onclick="event.preventDefault();
                           document.getElementById('logout-form').submit();"
             >
               <i class="fas fa-power-off mr-2"></i>
-              Logout
+              {{ __('Logout') }}
             </a>
           </div>
         </li>
         <li class="nav-item bg-light text-dark px-3">
           <a class="nav-link text-dark py-2" href="/">
             <span class="btn btn-success badge-pill">
-            Website
+            {{ __('Website') }}
             </span>
           </a>
         </li>

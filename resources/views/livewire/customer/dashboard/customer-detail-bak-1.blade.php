@@ -3,7 +3,7 @@
   <div class="d-flex justify-content-between bg-dark-rm text-white-rm py-0 border-rm">
     {{-- Breadcrumb --}}
     <div class="my-2 py-2">
-      Customer
+      {{ __('Customer') }}
 
       <i class="fas fa-angle-right mx-2"></i>
       {{ $customer->name }}
@@ -22,7 +22,7 @@
 
             <button class="btn btn-outline-danger" wire:click="$dispatch('exitCustomerDisplayMode')">
               <i class="fas fa-times"></i>
-              Close
+              {{ __('Close') }}
             </button>
           </div>
 
@@ -36,50 +36,50 @@
       <table class="table">
         <tbody>
           <tr>
-            <th>Name</th>
+            <th>{{ __('Name') }}</th>
             <td>{{ $customer->name }}</td>
           </tr>
           <tr>
-            <th>Email</th>
+            <th>{{ __('Email') }}</th>
             <td>
               @if ($customer->email)
                 {{ $customer->email}}
               @else
                 <i class="fas fa-exclamation-circle text-warning mr-1"></i>
                 <span class="text-secondary">
-                Email unknown
+                {{ __('Email unknown') }}
                 </span>
               @endif
             </td>
           </tr>
           <tr>
-            <th>Phone</th>
+            <th>{{ __('Phone') }}</th>
             <td>
               @if ($customer->phone)
                 {{ $customer->phone}}
               @else
                 <i class="fas fa-exclamation-circle text-warning mr-1"></i>
                 <span class="text-secondary">
-                Phone unknown
+                {{ __('Phone unknown') }}
                 </span>
               @endif
             </td>
           </tr>
           <tr>
-            <th>PAN Num</th>
+            <th>{{ __('PAN Num') }}</th>
             <td>
               @if ($customer->pan_num)
                 {{ $customer->pan_num}}
               @else
                 <i class="fas fa-exclamation-circle text-warning mr-1"></i>
                 <span class="text-secondary">
-                PAN number unknown
+                {{ __('PAN number unknown') }}
                 </span>
               @endif
             </td>
           </tr>
           <tr>
-            <th>Balance</th>
+            <th>{{ __('Balance') }}</th>
             <td>
               Rs
               @php echo number_format( $customer->getBalance() ); @endphp
@@ -100,7 +100,7 @@
           m-0 border shadow-sm badge-pill mr-3"
           wire:click="enterMode('salesHistory')">
         <i class="fas fa-shopping-cart mr-3"></i>
-        Sales
+        {{ __('Sales') }}
       </button>
 
       <button class="btn
@@ -110,7 +110,7 @@
           m-0 border shadow-sm badge-pill mr-3"
           wire:click="enterMode('customerPaymentCreate')">
         <i class="fas fa-key mr-3"></i>
-        Settle
+        {{ __('Settle') }}
       </button>
 
       <button wire:loading class="btn m-0"

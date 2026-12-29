@@ -32,6 +32,6 @@ class ContactMessageDisplay extends Component
         $this->contactMessage = $this->contactMessage->fresh();
         $this->exitMode('updateStatus');
 
-        session()->flash('message', 'Status updated');
+        session()->flash('message', __('Status updated'));
     }
 }

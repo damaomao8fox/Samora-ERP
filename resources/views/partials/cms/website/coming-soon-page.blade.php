@@ -6,13 +6,13 @@
       </h1>
       <h2 class="h4 mb-5">
         <i class="fas fa-circle mr-1"></i>
-        Our website is coming soon.
+        {{ __('Our website is coming soon.') }}
         <br/>
         <i class="fas fa-circle mr-1"></i>
-        Please check again in future.
+        {{ __('Please check again in future.') }}
         <br/>
         <i class="fas fa-circle mr-1"></i>
-        Thanks.
+        {{ __('Thanks.') }}
       </h2>
       @if (config('app.cmp_url'))
         <h5>

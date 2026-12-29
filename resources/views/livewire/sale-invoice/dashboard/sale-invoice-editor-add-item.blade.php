@@ -21,15 +21,15 @@
             <td class="h-100 bg-white p-0 border-0">
               <div class="d-flex">
                 <input class="form-control m-0 w-100 h-100 py-2" type="text"
-                    wire:model="add_item_name" wire:keydown.enter="updateProductList" placeholder="Search product by name" autofocus/>
+                    wire:model="add_item_name" wire:keydown.enter="updateProductList" placeholder="{{ __('Search product by name') }}" autofocus/>
                 <div class="m-0 bg-white">
                   <div class="d-flex">
                     <button class="btn btn-primary font-weight-bold ml-2 mr-4 h-100" wire:click="updateProductList">
-                        Search
+                        {{ __('Search') }}
                     </button>
                     @if (true)
                     <button class="bg-white border-0 text-primary font-weight-bold mr-4" wire:click="resetInputFields">
-                      Reset
+                      {{ __('Reset') }}
                     </button>
                     @endif
                     @include ('partials.dashboard.spinner-button')
@@ -46,7 +46,7 @@
   {{-- Placeholder div --}}
   <div class="bg-white text-muted px-3 py-2">
     <small>
-    Add products to the sale invoice
+    {{ __('Add products to the sale invoice') }}
     </small>
   </div>
   {{-- Placeholder div. Todo: Make this empty space more useful --}}
@@ -64,27 +64,27 @@
     <div class="d-flex justify-content-between border p-3 bg-white mb-2" wire:key="{{ rand() }}">
       <div>
         <div class="o-heading">
-          Product:
+          {{ __('Product:') }}
         </div>
         {{ $selectedProduct->name }}
       </div>
       <div class="d-flex">
         <div class="mr-4">
           <div class="o-heading">
-            Qty
+            {{ __('Qty') }}
           </div>
           <input class="font-weight-bold border" type="text" wire:model="quantity" wire:keydown.enter="updateTotal" wire:change="updateTotal" />
         </div>
         <div class="mr-4">
           <div class="o-heading">
-            Price per unit
+            {{ __('Price per unit') }}
           </div>
           {{ config('app.transaction_currency_symbol') }}
           {{ $selectedProduct->selling_price }}
         </div>
         <div class="mr-4">
           <div class="o-heading">
-            Total
+            {{ __('Total') }}
           </div>
           @if ($selectedProduct)
             {{ config('app.transaction_currency_symbol') }}
@@ -93,13 +93,13 @@
         </div>
         <div class="px-3">
           <div class="o-heading">
-            Action
+            {{ __('Action') }}
           </div>
           <button class="btn btn-primary" wire:click="addItemToSaleInvoice">
-            Add
+            {{ __('Add') }}
           </button>
           <button class="btn btn-primary" wire:click="resetInputFields">
-            Cancel
+            {{ __('Cancel') }}
           </button>
         </div>
       </div>
@@ -116,19 +116,19 @@
             <div class="d-flex">
               @if ($modes['productSelected'])
               <div>
-                Qty
+                {{ __('Qty') }}
                 <br />
                 <input type="text" />
               </div>
               <div>
-                Price per unit
+                {{ __('Price per unit') }}
                 <br />
                 {{ $selectedProduct->selling_price }}
               </div>
               @endif
               <div class="px-3">
                 <button class="btn btn-primary" wire:click="selectItemNew({{ $product }})">
-                  Select
+                  {{ __('Select') }}
                 </button>
               </div>
             </div>

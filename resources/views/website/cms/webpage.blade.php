@@ -36,7 +36,7 @@
           <div class="d-flex">
             <div class="px-3 py-2 bg-danger text-white o-border-radius-sm o-heading">
               <i class="fas fa-exclamation-circle mr-1"></i>
-              Notice
+              {{ __('Notice') }}
             </div>
           </div>
         </div>

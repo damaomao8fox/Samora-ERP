@@ -8,11 +8,11 @@
       @if (config('app.cmp_type') === 'cafe')
         <i class="fas fa-skating mr-3"></i>
         <br/>
-        Takeaway
+        {{ __('Takeaway') }}
       @else
         <i class="fas fa-dice-d6 mr-3"></i>
         <br/>
-        Sales
+        {{ __('Sales') }}
       @endif
     </a>
   </div>
@@ -24,7 +24,7 @@
       <a href="{{ route('cafesale') }}" class="btn btn-light p-3 w-100">
         <i class="fas fa-table mr-3"></i>
         <br/>
-        Tables
+        {{ __('Tables') }}
       </a>
     </div>
     @endif
@@ -36,7 +36,7 @@
       <a href="{{ route('daybook') }}" class="btn btn-light p-3 w-100">
         <i class="fas fa-book mr-3"></i>
         <br/>
-        Daybook
+        {{ __('Daybook') }}
       </a>
     </div>
     @endcan
@@ -48,7 +48,7 @@
       <a href="{{ route('weekbook') }}" class="btn btn-light p-3 w-100">
         <i class="fas fa-book mr-3"></i>
         <br/>
-        Weekbook
+        {{ __('Weekbook') }}
       </a>
     </div>
     @endcan
@@ -61,11 +61,11 @@
         @if (config('app.cmp_type') === 'cafe')
           <i class="fas fa-list mr-3"></i>
           <br/>
-          Menu
+          {{ __('Menu') }}
         @else
           <i class="fas fa-list mr-3"></i>
           <br/>
-          Products
+          {{ __('Products') }}
         @endif
       </a>
     </div>
@@ -78,7 +78,7 @@
       <a href="{{ route('customer') }}" class="btn btn-light p-3 w-100">
         <i class="fas fa-users mr-3"></i>
         <br/>
-        Customer
+        {{ __('Customer') }}
       </a>
     </div>
     @endcan
@@ -90,7 +90,7 @@
       <a href="{{ route('online-order') }}" class="btn btn-light p-3 w-100">
         <i class="fas fa-cloud-download-alt mr-3"></i>
         <br/>
-        Weborders
+        {{ __('Weborders') }}
       </a>
     </div>
     @endcan
@@ -102,7 +102,7 @@
       <a href="{{ route('dashboard-cms-post') }}" class="btn btn-light p-3 w-100">
         <i class="fas fa-edit mr-3"></i>
         <br/>
-        Post
+        {{ __('Post') }}
       </a>
     </div>
     @endcan
@@ -114,7 +114,7 @@
       <a href="{{ route('dashboard-school-calendar') }}" class="btn btn-light p-3 w-100">
         <i class="fas fa-calendar mr-3"></i>
         <br/>
-        Calendar
+        {{ __('Calendar') }}
       </a>
     </div>
     @endcan

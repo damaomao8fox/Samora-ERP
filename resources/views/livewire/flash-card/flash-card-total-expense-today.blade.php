@@ -7,7 +7,7 @@
         <div>
           <div class="d-flex justify-content-between">
             <h2 class="h6 mb-3 text-secondary">
-              Expense
+              {{ __('Expense') }}
             </h2>
           </div>
           <h2 class="h5 font-weight-bold">
@@ -18,7 +18,7 @@
             <span class="h5">
               {{ $count }}
             </span>
-              bills
+              {{ __('bills') }}
           </div>
         </div>
       </div>
@@ -30,7 +30,7 @@
     <div class="border d-flex p-3 w-100 bg-light text-primary rounded shadow">
       <i class="fas fa-check-circle fa-2x mr-3"></i>
       <h2 class="h4 mr-4">
-        Expense
+        {{ __('Expense') }}
       </h2>
       <h2 class="h4 mr-4 badge badge-pill">
         Rs

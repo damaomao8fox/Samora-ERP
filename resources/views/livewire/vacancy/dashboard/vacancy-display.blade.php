@@ -18,7 +18,7 @@
 
   <x-toolbar-component>
     <x-slot name="toolbarInfo">
-      Vacancy
+      {{ __('Vacancy') }}
       <i class="fas fa-angle-right mx-2"></i>
       {{ $vacancy->vacancy_id }}
     </x-slot>
@@ -28,7 +28,7 @@
       </x-toolbar-button-component>
       <x-toolbar-button-component btnBsClass="btn-light" btnClickMethod="$dispatch('exitVacancyDisplay')">
         <i class="fas fa-times-circle text-danger mr-1"></i>
-        Close
+        {{ __('Close') }}
       </x-toolbar-button-component>
     </x-slot>
   </x-toolbar-component>
@@ -42,7 +42,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Title
+          {{ __('Title') }}
         </div>
         <div class="col-md-9 border p-3">
           @if ($modes['updateTitleMode'])
@@ -54,7 +54,7 @@
               </div>
               <div>
                 <button class="btn btn-light" wire:click="enterMode('updateTitleMode')">
-                  Edit
+                  {{ __('Edit') }}
                 </button>
               </div>
             </div>
@@ -66,7 +66,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Vacancy ID
+          {{ __('Vacancy ID') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $vacancy->vacancy_id }}
@@ -77,7 +77,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Posted Date
+          {{ __('Posted Date') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $vacancy->created_at->toDateString() }}
@@ -88,7 +88,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Job location
+          {{ __('Job location') }}
         </div>
         <div class="col-md-9 border p-3">
           {{ $vacancy->job_location }}
@@ -99,7 +99,7 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Description
+          {{ __('Description') }}
         </div>
         <div class="col-md-9 border p-3">
           @if ($modes['updateDescriptionMode'])
@@ -111,7 +111,7 @@
               </div>
               <div>
                 <button class="btn btn-light" wire:click="enterMode('updateDescriptionMode')">
-                  Edit
+                  {{ __('Edit') }}
                 </button>
               </div>
             </div>
@@ -123,10 +123,10 @@
     <div>
       <div class="row" style="margin: auto;">
         <div class="col-md-3 border p-3 bg-light font-weight-bold">
-          Status
+          {{ __('Status') }}
         </div>
         <div class="col-md-9 border p-3">
-          Active
+          {{ __('Active') }}
         </div>
       </div>
     </div>
@@ -145,11 +145,11 @@
           <div>
             <div>
               <strong>
-                Delete this vacancy
+                {{ __('Delete this vacancy') }}
               </strong>
             </div>
             <div>
-              Once you delete, it cannot be undone. Please be sure.
+              {{ __('Once you delete, it cannot be undone. Please be sure.') }}
             </div>
           </div>
         </div>

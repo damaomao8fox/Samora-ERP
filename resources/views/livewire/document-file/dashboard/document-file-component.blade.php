@@ -1,6 +1,6 @@
 <div>
   
-  <x-base-component moduleName="File">
+  <x-base-component moduleName="{{ __('File') }}">
 
     {{--
     |
@@ -15,13 +15,13 @@
         @include ('partials.dashboard.tool-bar-button-pill', [
             'btnClickMethod' => "enterMode('create')",
             'btnIconFaClass' => 'fas fa-plus-circle',
-            'btnText' => 'Create',
+            'btnText' => __('Create'),
             'btnCheckMode' => 'create',
         ])
 
         <x-toolbar-dropdown-component toolbarButtonDropdownId="documentFileToolbarDropdown">
           <x-toolbar-dropdown-item-component clickMethod="enterMode('search')">
-            Search
+            {{ __('Search') }}
           </x-toolbar-dropdown-item-component>
         </x-toolbar-dropdown-button>
       @endif

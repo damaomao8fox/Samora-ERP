@@ -7,7 +7,7 @@
   @else
     <div class="text-secondary">
       <i class="fas fa-exclamation-circle mr-1"></i>
-      No sponsor team
+      {{ __('No sponsor team') }}
     </div>
   @endif
 
@@ -18,7 +18,7 @@
   @else
     <div class="text-secondary">
       <i class="fas fa-exclamation-circle mr-1"></i>
-      No co sponsor team
+      {{ __('No co sponsor team') }}
     </div>
   @endif
 @endsection

@@ -1,6 +1,6 @@
 <div>
 
-  <x-create-box-component title="Create link">
+  <x-create-box-component title="{{ __('Create link') }}">
     <div class="form-group">
       <label>Url *</label>
       <input type="text"
@@ -9,7 +9,7 @@
       @error ('url') <span class="text-danger">{{ $message }}</span> @enderror
     </div>
     <div class="form-group">
-      <label>Description</label>
+      <label>{{ __('Description') }}</label>
       <input type="text"
           class="form-control"
           wire:model="description">
