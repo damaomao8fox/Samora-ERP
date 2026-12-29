@@ -22,7 +22,7 @@
                           @if ($webpage->featured_image_path)
                             <img src="{{ asset('storage/' . $webpage->featured_image_path) }}"
                                 class="img-fluid blog-image"
-                                alt="{{ $webpage->name }} logo"
+                                alt="{{ \App\Support\UiLabels::display($webpage->name) }} logo"
                                 style="">
                           @else
                             <i class="fas fa-line-chart fa-2x"></i>
@@ -45,10 +45,10 @@
                                     {{ $webpage->created_at->toDateString() }}
                                 </small>
                             </div>
-                            <h5 class="card-title font-weight-bold">{{ $webpage->name }}</h5>
+                            <h5 class="card-title font-weight-bold">{{ \App\Support\UiLabels::display($webpage->name) }}</h5>
                             @if (false)
                             <p class="card-text text-muted">
-                              {{ $webpage->name }}
+                              {{ \App\Support\UiLabels::display($webpage->name) }}
                             </p>
                             @endif
                         </div>

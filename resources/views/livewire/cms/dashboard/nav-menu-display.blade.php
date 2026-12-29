@@ -31,12 +31,12 @@
               <tr>
                 <td>
                   <div class="o-heading">
-                    {{ $cmsNavMenuItem->name }}
+                    {{ \App\Support\UiLabels::display($cmsNavMenuItem->name) }}
                   </div>
                   @if ($cmsNavMenuItem->cmsNavMenuDropdownItems)
                     <div class="my-4">
                       @foreach ($cmsNavMenuItem->cmsNavMenuDropdownItems as $cmsNavMenuDropdownItem)
-                        {{ $cmsNavMenuDropdownItem->name }}
+                        {{ \App\Support\UiLabels::display($cmsNavMenuDropdownItem->name) }}
                         <br />
                       @endforeach
                     </div>
@@ -44,7 +44,7 @@
                 </td>
                 <td>
                   @if ($cmsNavMenuItem->webpage)
-                    {{ $cmsNavMenuItem->webpage->name }}
+                    {{ \App\Support\UiLabels::display($cmsNavMenuItem->webpage->name) }}
                   @else
                     {{ __('DROPDOWN') }}
                   @endif

@@ -9,7 +9,7 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total product categories: {{ $totalProductCategoryCount }}
+      {{ __('Total product categories:') }} {{ $totalProductCategoryCount }}
     </x-slot>
   
     {{-- Table header --}}

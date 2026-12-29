@@ -16,7 +16,7 @@
       <option>---</option>
       @foreach ($abAccountTypes as $abAccountType)
         <option value="{{ $abAccountType->ab_account_type_id }}">
-          {{ $abAccountType->name }}
+          {{ \App\Support\UiLabels::display($abAccountType->name) }}
         </option>
       @endforeach
     </select>

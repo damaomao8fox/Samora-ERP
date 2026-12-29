@@ -34,7 +34,7 @@
         <option>---</option>
         @foreach ($purchasePaymentTypes as $purchasePaymentType)
           <option value="{{ $purchasePaymentType->purchase_payment_type_id }}">
-            {{ $purchasePaymentType->name }}
+            {{ \App\Support\UiLabels::display($purchasePaymentType->name) }}
           </option>
         @endforeach
       </select>

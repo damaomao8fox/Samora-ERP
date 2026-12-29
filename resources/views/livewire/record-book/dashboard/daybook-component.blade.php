@@ -22,9 +22,9 @@
             </div>
             <div class="mr-3 o-heading pt-1">
               <i class="fas fa-calendar mr-2"></i>
-              {{ Carbon\Carbon::parse($daybookDate)->format('Y F d') }}
+              {{ \App\Support\UiLabels::date(Carbon\Carbon::parse($daybookDate), 'Y F d') }}
               ,
-              {{ Carbon\Carbon::parse($daybookDate)->format('l') }}
+              {{ \App\Support\UiLabels::date(Carbon\Carbon::parse($daybookDate), 'l') }}
             </div>
             <div class="mr-3" wire:click="setNextDay" role="button">
               <i class="fas fa-arrow-alt-circle-right fa-2x text-primary"></i>
@@ -178,13 +178,13 @@
                               </span>
                               @else
                               <span class="badge badge-pill badge-secondary">
-                                {{ $saleInvoice->payment_status }}
+                                {{ \App\Support\UiLabels::display($saleInvoice->payment_status) }}
                               </span>
                               @endif
 
                               @foreach ($saleInvoice->saleInvoicePayments as $saleInvoicePayment)
                               <span class="badge badge-pill ml-3">
-                                {{ $saleInvoicePayment->saleInvoicePaymentType->name }}
+                                {{ \App\Support\UiLabels::display($saleInvoicePayment->saleInvoicePaymentType->name) }}
                               </span>
                               @endforeach
                             </td>
@@ -231,7 +231,7 @@
                       <tr class="table-primary">
                         @foreach ($paymentByType as $key => $val)
                           <th class="o-heading">
-                            {{ $key }}
+                            {{ \App\Support\UiLabels::display($key) }}
                           </th>
                         @endforeach
                         <th class="o-heading">

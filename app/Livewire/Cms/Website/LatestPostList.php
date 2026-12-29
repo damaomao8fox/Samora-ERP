@@ -4,7 +4,7 @@ namespace App\Livewire\Cms\Website;
 
 use Livewire\Component;
 use Illuminate\View\View;
-use App\Webpage;
+use App\Models\Cms\Webpage\Webpage;
 
 class LatestPostList extends Component
 {
@@ -15,7 +15,7 @@ class LatestPostList extends Component
         $this->webpages = Webpage::where('is_post', 'yes')
                               ->where('visibility', 'public')
                               ->whereDoesntHave('webpageCategories', function ($query) {
-                                  $query->where('name', 'notice');
+                                  $query->whereRaw('LOWER(webpage_category.name) = LOWER(?)', ['notice']);
                               })
                               ->orderBy('webpage_id', 'desc')
                               ->get();

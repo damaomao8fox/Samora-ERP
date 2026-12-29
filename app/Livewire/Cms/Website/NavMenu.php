@@ -4,8 +4,8 @@ namespace App\Livewire\Cms\Website;
 
 use Livewire\Component;
 use Illuminate\View\View;
-use App\CmsNavMenu;
-use App\Company;
+use App\Models\Cms\CmsNavMenu\CmsNavMenu;
+use App\Models\Company\Company;
 
 class NavMenu extends Component
 {

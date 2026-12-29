@@ -141,7 +141,7 @@
                 {{ __('Paid') }}
               </span>
             @else
-              {{ $saleInvoice->payment_status }}
+              {{ \App\Support\UiLabels::display($saleInvoice->payment_status) }}
             @endif
           </td>
           <td class="text-right">

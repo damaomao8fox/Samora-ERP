@@ -53,7 +53,7 @@
                   </span>
                 @elseif (strtolower($saleInvoice->payment_status) === 'paid')
                   <span class="badge badge-success badge-pill">
-                    {{ $saleInvoice->payment_status }}
+                    {{ \App\Support\UiLabels::display($saleInvoice->payment_status) }}
                   </span>
                 @endif
               </td>
@@ -112,7 +112,7 @@
                     </span>
                   @elseif (strtolower($saleInvoice->payment_status) === 'paid')
                     <span class="badge badge-success badge-pill">
-                      {{ $saleInvoice->payment_status }}
+                      {{ \App\Support\UiLabels::display($saleInvoice->payment_status) }}
                     </span>
                   @endif
                 </div>

@@ -2,7 +2,7 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total webpage: {{ $totalWebpageCount }}
+      {{ __('Total webpage:') }} {{ $totalWebpageCount }}
     </x-slot>
 
     <x-slot name="listHeadingRow">
@@ -28,7 +28,7 @@
         <x-table-row-component>
           <x-table-cell>
             <span>
-              {{ $webpage->name }}
+              {{ \App\Support\UiLabels::display($webpage->name) }}
             </span>
           </x-table-cell>
           <td>

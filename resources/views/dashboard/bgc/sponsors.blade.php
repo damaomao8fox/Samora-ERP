@@ -1,8 +1,8 @@
 @extends('layouts.app')
 @section ('content')
-  @if (\App\Team::where('name', 'Sponsors')->first())
+  @if (\App\Models\Team\Team::where('name', 'Sponsors')->first())
     <div class="mb-4">
-      @livewire ('team.team-display', ['team' => \App\Team::where('name', 'Sponsors')->first(),])
+      @livewire ('team.dashboard.team-display', ['team' => \App\Models\Team\Team::where('name', 'Sponsors')->first(),])
     </div>
   @else
     <div class="text-secondary">
@@ -11,9 +11,9 @@
     </div>
   @endif
 
-  @if (\App\Team::where('name', 'Co-Sponsors')->first())
+  @if (\App\Models\Team\Team::where('name', 'Co-Sponsors')->first())
     <div class="mb-4">
-      @livewire ('team.team-display', ['team' => \App\Team::where('name', 'Co-Sponsors')->first(),])
+      @livewire ('team.dashboard.team-display', ['team' => \App\Models\Team\Team::where('name', 'Co-Sponsors')->first(),])
     </div>
   @else
     <div class="text-secondary">

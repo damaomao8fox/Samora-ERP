@@ -48,17 +48,17 @@
   --}}
 
   @if ($modes['create'])
-    @livewire ('sale.sale-invoice-create')
+    @livewire ('takeaway.takeaway-create')
   @elseif ($modes['display'])
     @if ($displayingTakeaway && $displayingTakeaway->status == 'closed')
-      @livewire ('core-sale-invoice-display', ['saleInvoice' => $displayingTakeaway->saleInvoice,])
+      @livewire ('core.dashboard.core-sale-invoice-display', ['saleInvoice' => $displayingTakeaway->saleInvoice,])
     @else
-      @livewire ('sale.sale-invoice-work', ['saleInvoice' => $displayingTakeaway->saleInvoice,])
+      @livewire ('sale-invoice.dashboard.sale-invoice-editor', ['saleInvoice' => $displayingTakeaway->saleInvoice,])
     @endif
   @elseif ($modes['list'])
-    @livewire ('sale.sale-invoice-list')
+    @livewire ('takeaway.takeaway-list')
   @elseif ($modes['search'])
-    @livewire ('sale.takeaway-search')
+    <div class="alert alert-info">{{ __('Takeaway search is not available yet.') }}</div>
   @else
   @endif
 

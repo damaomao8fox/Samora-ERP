@@ -18,9 +18,9 @@
             </span>
           @endif
           <span>
-            {{ Carbon\Carbon::parse($daybookDate)->format('Y F d') }}
+            {{ \App\Support\UiLabels::date(Carbon\Carbon::parse($daybookDate), 'Y F d') }}
             &nbsp;&nbsp;
-            {{ Carbon\Carbon::parse($daybookDate)->format('l') }}
+            {{ \App\Support\UiLabels::date(Carbon\Carbon::parse($daybookDate), 'l') }}
           </span>
         </h2>
       </div>

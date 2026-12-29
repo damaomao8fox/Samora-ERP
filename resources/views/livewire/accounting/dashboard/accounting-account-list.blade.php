@@ -35,7 +35,7 @@
             </td>
             <td>
               @if ($abAccount->abAccountType)
-                {{ $abAccount->abAccountType->name }}
+                {{ \App\Support\UiLabels::display($abAccount->abAccountType->name) }}
               @else
                 <div class="text-muted">
                   <i class="fas fa-exclamation-circle mr-2"></i>

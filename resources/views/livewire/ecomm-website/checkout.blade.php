@@ -7,7 +7,7 @@
       </h1>
     </div>
   
-    @if (session()->has('cart'))
+    @if (count($cartItemsProduct) > 0)
       <div class="row" style="margin: auto;">
         <div class="col-md-6 bg-white border-right px-5-rm py-2-rm">
           <div class="text-dark mt-3 mb-4">
@@ -107,7 +107,7 @@
                       </span>
                       {{ __('and') }}
                       <span class="text-primary">
-                        return policy
+                        {{ __('return policy') }}
                       </span>
                     </p>
                   </div>

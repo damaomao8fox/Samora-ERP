@@ -12,7 +12,7 @@ class TakeawayListConfirmDelete extends Component
 
     public function render(): View
     {
-        return view('livewire.sale.takeaway-list-confirm-delete');
+        return view('livewire.takeaway.takeaway-list-confirm-delete');
     }
 
     public function deleteTakeaway(Takeaway $takeaway): void

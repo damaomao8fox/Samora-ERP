@@ -12,7 +12,7 @@
   <div class="p-3 d-flex flex-column justify-content-center">
     <div class="pt-3 py-1">
       <h1 class="h4 font-weight-bold">
-        {{ $webpage->name }}
+        {{ \App\Support\UiLabels::display($webpage->name) }}
       </h1>
     </div>
   </div>
@@ -23,7 +23,7 @@
     @if (config('app.date_type') == 'standard')
       {{ $webpage->created_at->toDateString() }}
     @else
-      {{ \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($webpage->created_at->toDateString(), 'english')  }}
+      {{ \App\Support\UiLabels::nepaliDate((string) \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($webpage->created_at->toDateString(), 'english')) }}
       2081
     @endif
   </div>
@@ -87,7 +87,7 @@
                     black
                   @endif
           ;">
-        {{ $webpage->name }}
+        {{ \App\Support\UiLabels::display($webpage->name) }}
       </h1>
       </div>
     </div>

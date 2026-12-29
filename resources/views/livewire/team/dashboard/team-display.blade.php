@@ -3,7 +3,7 @@
   {{-- Basic info --}}
   <div class="py-5 mb-2 text-center o-linear-gradient o-border-radius">
     <div class="h2 o-heading o-linear-gradient-text-color">
-      {{ $team->name }}
+      {{ \App\Support\UiLabels::display($team->name) }}
     </div>
     <div class="h5">
       {{ $team->created_at }}
@@ -16,7 +16,7 @@
      |
   --}}
 
-  <x-toolbar-classic toolbarTitle="{{ $team->name }}">
+  <x-toolbar-classic toolbarTitle="{{ \App\Support\UiLabels::display($team->name) }}">
     @include ('partials.dashboard.spinner-button')
     @if (! $modes['updateTeamMemberMode'])
       <x-toolbar-button-component btnBsClass="btn-light mr-3" btnClickMethod="enterMode('createTeamMemberMode')">

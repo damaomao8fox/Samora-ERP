@@ -166,7 +166,7 @@
 
         {{-- Subscribe us --}}
         <div class="col-md-3">
-          @livewire ('ecomm-website.subscribe-us', ['introMessage' => 'Please enter your email address to get latest updates on our activities.',])
+          @livewire ('ecomm-website.subscribe-us', ['introMessage' => __('Please enter your email address to get latest updates on our activities.'),])
         </div>
       </div>
     </div>
@@ -180,7 +180,7 @@
   <hr />
   <div class="text-center pb-2 px-3">
     <div>
-      &copy; {{ date('Y') }} | {{ $company->name }} | All rights reserved
+      &copy; {{ date('Y') }} | {{ $company->name }} | {{ __('All rights reserved') }}
     </div>
     <div>
       {{ __('Powered by') }}

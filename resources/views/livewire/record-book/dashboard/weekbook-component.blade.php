@@ -14,9 +14,9 @@
         </div>
         <div class="mr-3 o-heading pt-1">
           <i class="fas fa-calendar mr-2"></i>
-          {{ Carbon\Carbon::parse($startDay)->format('j F') }}
+          {{ \App\Support\UiLabels::date(Carbon\Carbon::parse($startDay), 'j F') }}
           -
-          {{ Carbon\Carbon::parse($startDay)->addDays(6)->format('j F') }}
+          {{ \App\Support\UiLabels::date(Carbon\Carbon::parse($startDay)->addDays(6), 'j F') }}
         </div>
         <div class="mr-3" wire:click="goToNextWeek" role="button">
           <i class="fas fa-arrow-alt-circle-right fa-2x text-primary"></i>
@@ -106,12 +106,12 @@
 
                   @else
                     <span class="text-secondary">
-                      {{ $weekBook[$i]['day']->format('Y F d') }}
+                      {{ \App\Support\UiLabels::date($weekBook[$i]['day'], 'Y F d') }}
                     </span>
                   @endif
                 </td>
                 <td>
-                  {{ $weekBook[$i]['day']->format('l') }}
+                  {{ \App\Support\UiLabels::date($weekBook[$i]['day'], 'l') }}
                 </td>
                 <td>
                   <span class="badge-pill mr-3 text-primary px-3 py-1" style="background-color: #e3f2fd;">

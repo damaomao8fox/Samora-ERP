@@ -27,7 +27,7 @@ class TakeawayComponent extends Component
 
     public function render(): View
     {
-        return view('livewire.sale.takeaway-component');
+        return view('livewire.takeaway.takeaway-component');
     }
 
     public function displayTakeaway($takeawayId): void

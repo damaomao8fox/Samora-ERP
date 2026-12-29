@@ -2,7 +2,7 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total post: {{ $totalPostCount }}
+      {{ __('Total post:') }} {{ $totalPostCount }}
     </x-slot>
 
     <x-slot name="listHeadingRow">

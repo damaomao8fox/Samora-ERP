@@ -28,7 +28,7 @@
             <div>
               @foreach ($saleInvoicePaymentTypes as $saleInvoicePaymentType)
                 <span class="badge badge-light badge-pill border p-2 mr-2">
-                  {{ $saleInvoicePaymentType->name }}
+                  {{ \App\Support\UiLabels::display($saleInvoicePaymentType->name) }}
                 </span>
               @endforeach
               <button class="btn btn-light" wire:click="enterMultiMode('createSaleInvoicePaymentType')">
@@ -135,7 +135,7 @@
             <div>
               @foreach ($purchasePaymentTypes as $purchasePaymentType)
                 <span class="badge badge-light badge-pill border p-2 mr-2">
-                  {{ $purchasePaymentType->name }}
+                  {{ \App\Support\UiLabels::display($purchasePaymentType->name) }}
                 </span>
               @endforeach
               <button class="btn btn-light" wire:click="enterMultiMode('createPurchasePaymentType')">
@@ -240,7 +240,7 @@
             <div>
               @foreach ($expensePaymentTypes as $expensePaymentType)
                 <span class="badge badge-light badge-pill border p-2 mr-2">
-                  {{ $expensePaymentType->name }}
+                  {{ \App\Support\UiLabels::display($expensePaymentType->name) }}
                 </span>
               @endforeach
               <button class="btn btn-light" wire:click="enterMultiMode('createExpensePaymentType')">

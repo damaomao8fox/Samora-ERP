@@ -26,12 +26,12 @@
         @include ('partials.cms.top-menu-button', [
           'btnRoute' => 'website-webpage-' . $cmsNavMenuItem->webpage->permalink,
           'iconFaClass' => 'fas fa-building',
-          'btnText' => $cmsNavMenuItem->name,
+          'btnText' => \App\Support\UiLabels::display($cmsNavMenuItem->name),
         ])
       @else
         @include ('partials.cms.top-menu-dropdown', [
           'iconFaClass' => 'fas fa-building',
-          'btnText' => $cmsNavMenuItem->name,
+          'btnText' => \App\Support\UiLabels::display($cmsNavMenuItem->name),
         ])
       @endif
     @endforeach

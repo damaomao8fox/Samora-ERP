@@ -1,4 +1,4 @@
 @extends('layouts.app')
 @section ('content')
-  @livewire('vat-return')
+  @livewire('misc.vat-return')
 @endsection

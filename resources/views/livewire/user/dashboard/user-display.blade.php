@@ -101,7 +101,7 @@
           {{ __('Admin') }}
         </span>
       @else
-        {{ $user->role }}
+        {{ \App\Support\UiLabels::display($user->role) }}
       @endif
     </div>
   </div>

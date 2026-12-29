@@ -10,7 +10,7 @@
       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
       onMouseOver="this.style.background='@if ($cmsTheme){{ $cmsTheme->nav_menu_bg_color }} @endif'; this.style.color='@if ($cmsTheme){{ $cmsTheme->nav_menu_text_color }} @endif'"
   >
-    {{ strtoupper($cmsNavMenuItem->name) }}
+    {{ strtoupper(\App\Support\UiLabels::display($cmsNavMenuItem->name)) }}
   </button>
   <div class="dropdown-menu p-0" aria-labelledby="dropdownMenuButton-{{ $cmsNavMenuItem->cms_nav_menu_item_id }}">
     @foreach ($cmsNavMenuItem->cmsNavMenuDropdownItems as $cmsNavMenuDropdownItem)
@@ -23,7 +23,7 @@
           @endif
           "
       >
-        {{ strtoupper($cmsNavMenuDropdownItem->name) }}
+        {{ strtoupper(\App\Support\UiLabels::display($cmsNavMenuDropdownItem->name)) }}
       </a>
     @endforeach
   </div>

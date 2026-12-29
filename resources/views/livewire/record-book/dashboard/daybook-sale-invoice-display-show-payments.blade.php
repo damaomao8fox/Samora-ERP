@@ -47,7 +47,7 @@
           </td>
           <td>
             @if ($payment->saleInvoicePaymentType)
-              {{ $payment->saleInvoicePaymentType->name }}
+              {{ \App\Support\UiLabels::display($payment->saleInvoicePaymentType->name) }}
             @else
             @endif
           </td>

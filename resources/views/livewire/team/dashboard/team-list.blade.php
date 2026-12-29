@@ -22,7 +22,7 @@
               <img src="{{ asset('storage/' . $team->image_path) }}" class="img-fluid" style="height: 50px;">
             @endif
             <span>
-              {{ $team->name }}
+              {{ \App\Support\UiLabels::display($team->name) }}
             </span>
           </x-table-cell>
           <td class="text-right">

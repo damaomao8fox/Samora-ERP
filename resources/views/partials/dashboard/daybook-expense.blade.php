@@ -87,7 +87,7 @@
             <tr class="table-primary">
               @foreach ($expensePaymentByType as $key => $val)
                 <th class="o-heading">
-                  {{ $key }}
+                  {{ \App\Support\UiLabels::display($key) }}
                 </th>
               @endforeach
               <th class="o-heading">

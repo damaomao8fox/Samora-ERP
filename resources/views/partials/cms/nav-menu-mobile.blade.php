@@ -87,17 +87,17 @@
               <li class="nav-item px-2 py-1 bg-transparent border-bottom">
                 <a class="nav-link h6 text-reset mb-0"
                     href="{{ route('website-webpage-' . $cmsNavMenuItem->webpage->permalink) }}">
-                  {{ $cmsNavMenuItem->name }}
+                  {{ \App\Support\UiLabels::display($cmsNavMenuItem->name) }}
                 </a>
               </li>
             @else
               <li class="nav-item dropdown px-2 pt-1 border-bottom">
                 <a class="nav-link dropdown-toggle h6 mb-0 text-reset mb-1" href="#"
-                    id="navbarDropdown-{{ $cmsNavMenuItem->name }}"
+                    id="navbarDropdown-{{ \App\Support\UiLabels::display($cmsNavMenuItem->name) }}"
                     role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                  {{ $cmsNavMenuItem->name }}
+                  {{ \App\Support\UiLabels::display($cmsNavMenuItem->name) }}
                 </a>
-                <div class="dropdown-menu p-0 bg-transparent border-0" aria-labelledby="navbarDropdown-{{ $cmsNavMenuItem->name }}">
+                <div class="dropdown-menu p-0 bg-transparent border-0" aria-labelledby="navbarDropdown-{{ \App\Support\UiLabels::display($cmsNavMenuItem->name) }}">
                   @if ($cmsNavMenuItem->cmsNavMenuDropdownItems)
                     @foreach ($cmsNavMenuItem->cmsNavMenuDropdownItems as $cmsNavMenuDropdownItem)
                       <a class="dropdown-item border-bottom text-decoration-none py-2"
@@ -113,7 +113,7 @@
                           href="{{ route('website-webpage-' . $cmsNavMenuDropdownItem->webpage->permalink) }}"
                           onMouseOver="this.style.background='@if ($cmsTheme){{ $cmsTheme->top_header_bg_color }} @endif'; this.style.color='@if ($cmsTheme){{ $cmsTheme->top_header_text_color }} @endif'"
                       >
-                        {{ $cmsNavMenuDropdownItem->name }}
+                        {{ \App\Support\UiLabels::display($cmsNavMenuDropdownItem->name) }}
                       </a>
                     @endforeach
                   @endif

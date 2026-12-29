@@ -73,7 +73,7 @@
                   </span>
                   @else
                   <span class="badge badge-pill badge-secondary">
-                    {{ $purchase->payment_status }}
+                    {{ \App\Support\UiLabels::display($purchase->payment_status) }}
                   </span>
                   @endif
                 </td>
@@ -110,7 +110,7 @@
             <tr class="table-primary">
               @foreach ($purchasePaymentByType as $key => $val)
                 <th class="o-heading">
-                  {{ $key }}
+                  {{ \App\Support\UiLabels::display($key) }}
                 </th>
               @endforeach
               <th class="o-heading">

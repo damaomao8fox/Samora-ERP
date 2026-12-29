@@ -5,20 +5,25 @@ namespace App\Livewire\Takeaway;
 use Livewire\Component;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use App\Models\Takeaway\Takeaway;
 use App\Models\SaleInvoice\SaleInvoice;
 
 class TakeawayCreate extends Component
 {
-    public function render(): View
-    {
-        $takeaway = $this->startTakeaway();
+    public $takeaway;
 
-        return view('livewire.sale.takeaway-create')
-            ->with('takeaway', $takeaway);
+    public function mount(): void
+    {
+        $this->takeaway = DB::transaction(fn () => $this->startTakeaway());
     }
 
-    public function startTakeaway(): void
+    public function render(): View
+    {
+        return view('livewire.takeaway.takeaway-create');
+    }
+
+    protected function startTakeaway(): Takeaway
     {
         $takeaway = new Takeaway;
         $takeaway->status = 'open';

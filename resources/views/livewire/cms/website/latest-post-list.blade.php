@@ -11,7 +11,7 @@
       <tr>
         <td>
           <a href="{{ route('website-webpage-' . $webpage->permalink) }}" class="text-reset text-decoration-none">
-            {{ $webpage->name }}
+            {{ \App\Support\UiLabels::display($webpage->name) }}
           </a>
         </td>
       </tr>

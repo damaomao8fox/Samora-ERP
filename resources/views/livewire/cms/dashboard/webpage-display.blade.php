@@ -12,7 +12,7 @@
   {{-- Basic info --}}
   <div class="py-5 mb-2 text-center o-linear-gradient o-border-radius">
     <div class="h2 o-heading o-linear-gradient-text-color">
-      {{ $webpage->name }}
+      {{ \App\Support\UiLabels::display($webpage->name) }}
     </div>
   </div>
 
@@ -30,7 +30,7 @@
         {{ __('Webpage') }}
       @endif
       <i class="fas fa-angle-right mx-2"></i>
-      {{ $webpage->name }}
+      {{ \App\Support\UiLabels::display($webpage->name) }}
     </x-slot>
     <x-slot name="toolbarButtons">
       @include ('partials.dashboard.spinner-button')
@@ -52,7 +52,7 @@
         --}}
         <div class="mt-3">
           <h2 class="h5 font-weight-bold">
-            {{ $webpage->name }}
+            {{ \App\Support\UiLabels::display($webpage->name) }}
           </h2>
         </div>
 
@@ -215,7 +215,7 @@
                             @if (count($webpage->webpageCategories) > 0)
                               @foreach ($webpage->webpageCategories as $category)
                                 <span class="badge badge-primary">
-                                  {{ $category->name }}
+                                  {{ \App\Support\UiLabels::display($category->name) }}
                                 </span>
                                 <i class="fas fa-times-circle text-danger mr-3" wire:click="removePostCategory({{ $category }}, {{ $webpage}})"
                                 role="button"></i>
@@ -295,7 +295,7 @@
                     @if (count($webpage->webpageCategoriesPostpage) > 0)
                       @foreach ($webpage->webpageCategoriesPostpage as $category)
                         <span class="badge badge-primary mr-3">
-                          {{ $category->name }}
+                          {{ \App\Support\UiLabels::display($category->name) }}
                         </span>
                       @endforeach
                     @else
@@ -324,7 +324,7 @@
                     @if (count($webpage->webpageTeams) > 0)
                       @foreach ($webpage->webpageTeams as $team)
                         <span class="badge badge-primary mr-3">
-                          {{ $team->name }}
+                          {{ \App\Support\UiLabels::display($team->name) }}
                         </span>
                       @endforeach
                     @else

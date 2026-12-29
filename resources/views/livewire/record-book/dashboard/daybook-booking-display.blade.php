@@ -1,98 +1,35 @@
 <div>
-
-  {{-- Main Info --}}
-  <div class="card mb-3 shadow-sm">
-    <div class="card-body p-0">
+  @php($invoice = $seatTableBooking?->saleInvoice)
+  @if ($invoice)
+    <div class="card mb-3 shadow-sm">
       <div class="table-responsive">
         <table class="table">
           <tbody>
-            <tr class="bg-success text-white">
-              <th class="pl-3">
-                {{ __('Customer') }}
-              </th>
-              <td style="font-weight: bold;">
-                @if ($customer)
-                {{ __('self') }}
-              </td>
-            </tr>
-            <tr class="text-secondary">
-              <th class="pl-3">
-                {{ __('Bill ID') }}
-              </th>
-              <td style="font-weight: bold;">
-                90{{ $seatTableBooking->seat_table_booking_id }}
-              </td>
-            </tr>
-            <tr class="text-secondary">
-              <th class="pl-3">
-                {{ __('Total') }}
-              </th>
-              <td class="text-danger" style="font-weight: bold;">
-                <i class="fas fa-rupee-sign mr-3"></i>
-                @php echo number_format( $seatTableBooking->getTotalAmount() ); @endphp
-              </td>
-            </tr>
-            <tr class="text-secondary">
-              <th class="pl-3">
-                {{ __('Payment Status') }}
-              </th>
-              <td style="font-weight: bold;">
-                <span class="badge badge-success">
-                  {{ __('Paid') }}
-                </span>
-              </td>
-            </tr>
+            <tr><th>{{ __('Customer') }}</th><td>{{ $invoice->customer?->name ?? __('None') }}</td></tr>
+            <tr><th>{{ __('Bill ID') }}</th><td>{{ $invoice->sale_invoice_id }}</td></tr>
+            <tr><th>{{ __('Total') }}</th><td>{{ number_format($invoice->getTotalAmount()) }}</td></tr>
+            <tr><th>{{ __('Payment Status') }}</th><td>{{ \App\Support\UiLabels::display($invoice->payment_status) }}</td></tr>
           </tbody>
         </table>
       </div>
     </div>
-  </div>
-
-  {{-- Items List --}}
-  <div class="table-responsive">
-    <table class="table table-bordered table-hover border-dark shadow-sm">
-      <thead>
-        <tr class="bg-success text-white">
-          <th>#</th>
-          <th>{{ __('Item') }}</th>
-          <th>{{ __('Price') }}</th>
-          <th>{{ __('Quantity') }}</th>
-          <th>{{ __('Amount') }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        @foreach ($seatTableBooking->seatTableBookingItems as $item)
-        <tr class="font-weight-bold">
-          <td class="text-secondary"> {{ $loop->iteration }} </td>
-          <td>
-            <img src="{{ asset('storage/' . $item->product->image_path) }}" class="mr-3" style="width: 40px; height: 40px;">
-            {{ $item->product->name }}
-          </td>
-          <td>
-            @php echo number_format( $item->product->selling_price ); @endphp
-          </td>
-          <td>
-            <span class="badge badge-success">
-              {{ $item->quantity }}
-            </span>
-          </td>
-          <td>
-            @php echo number_format( $item->getTotalAmount() ); @endphp
-          </td>
-        </tr>
-        @endforeach
-      </tbody>
-      <tfoot>
-        <td colspan="4" class="font-weight-bold text-right">
-          <strong>
-          {{ __('TOTAL') }}
-          </strong>
-        </td>
-        <td class="font-weight-bold">
-          @php echo number_format( $seatTableBooking->getTotalAmount() ); @endphp
-        </td>
-      </tfoot>
-    </table>
-  </div>
-
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead><tr><th>#</th><th>{{ __('Item') }}</th><th>{{ __('Price') }}</th><th>{{ __('Quantity') }}</th><th>{{ __('Amount') }}</th></tr></thead>
+        <tbody>
+          @foreach ($invoice->saleInvoiceItems as $item)
+            <tr>
+              <td>{{ $loop->iteration }}</td>
+              <td>{{ $item->product?->name ?? __('Unknown') }}</td>
+              <td>{{ number_format($item->price_per_unit) }}</td>
+              <td>{{ $item->quantity }}</td>
+              <td>{{ number_format($item->getTotalAmount()) }}</td>
+            </tr>
+          @endforeach
+        </tbody>
+      </table>
+    </div>
+  @else
+    <p class="text-muted p-3">{{ __('No associated invoice.') }}</p>
+  @endif
 </div>
