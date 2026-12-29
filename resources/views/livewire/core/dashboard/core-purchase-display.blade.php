@@ -99,7 +99,7 @@
             </span>
             @else
             <span class="badge badge-pill badge-secondary">
-              {{ $purchase->payment_status }}
+              {{ \App\Support\UiLabels::display($purchase->payment_status) }}
             </span>
             @endif
         </div>
@@ -120,7 +120,7 @@
                   {{ config('app.transaction_currency_symbol') }}
                   @php echo number_format( $purchasePayment->amount, 2 ); @endphp
                   <span class="badge badge-pill ml-3">
-                  {{ $purchasePayment->purchasePaymentType->name }}
+                  {{ \App\Support\UiLabels::display($purchasePayment->purchasePaymentType->name) }}
                   </span>
                   <span class="badge badge-pill ml-3">
                   {{ $purchasePayment->payment_date }}

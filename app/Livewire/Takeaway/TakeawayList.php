@@ -7,6 +7,7 @@ use Illuminate\View\View;
 use Livewire\WithPagination;
 use App\Traits\ModesTrait;
 use App\Models\Takeaway\Takeaway;
+use App\Models\SaleInvoice\SaleInvoiceAdditionHeading;
 
 class TakeawayList extends Component
 {
@@ -44,8 +45,8 @@ class TakeawayList extends Component
         $this->hasVat = SaleInvoiceAdditionHeading::where('name', 'vat')->exists();
 
         if ($this->modes['showAllMode']) {
-            $takeaways = Takeaway::orderBy('takeaway_id', 'desc')->paginate(5);
-            $this->totalTakeawayCount = Takeaway::count();
+            $takeaways = Takeaway::has('saleInvoice')->orderBy('takeaway_id', 'desc')->paginate(5);
+            $this->totalTakeawayCount = Takeaway::has('saleInvoice')->count();
         } else if ($this->modes['showOnlyPendingMode']) {
 
             $takeaways = Takeaway::whereHas('saleInvoice', function ($query) {
@@ -73,7 +74,7 @@ class TakeawayList extends Component
 
         $this->todayTakeawayCount = Takeaway::whereDate('created_at', date('Y-m-d'))->count();
 
-        return view('livewire.sale.takeaway-list')
+        return view('livewire.takeaway.takeaway-list')
             ->with('takeaways', $takeaways);
     }
 
@@ -92,7 +93,7 @@ class TakeawayList extends Component
 
     public function ackTakeawayDeleted(): void
     {
-        $this->deletingExpense = null;
+        $this->deletingTakeaway = null;
         $this->exitMode('confirmDelete');
 
         $this->render();

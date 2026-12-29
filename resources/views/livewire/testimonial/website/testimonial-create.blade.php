@@ -16,7 +16,7 @@
     </div>
 
     <div class="form-group">
-      <label class="m-0">Testimonial *</label>
+      <label class="m-0">{{ __('Testimonial *') }}</label>
       <textarea rows="5" class="form-control" wire:model="body" ></textarea>
     </div>
 

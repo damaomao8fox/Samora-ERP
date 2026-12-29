@@ -1,4 +1,4 @@
 @extends('layouts.app')
 @section ('content')
-  @livewire('sale.takeaway-component')
+  @livewire('takeaway.takeaway-component')
 @endsection

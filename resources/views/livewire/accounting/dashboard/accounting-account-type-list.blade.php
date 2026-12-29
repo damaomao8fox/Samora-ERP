@@ -29,7 +29,7 @@
               {{ $abAccountType->ab_account_type_id }}
             </td>
             <td>
-              {{ $abAccountType->name }}
+              {{ \App\Support\UiLabels::display($abAccountType->name) }}
             </td>
           </tr>
         @endforeach

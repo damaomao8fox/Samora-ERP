@@ -6,7 +6,7 @@ use Livewire\Component;
 use Illuminate\View\View;
 use Livewire\WithPagination;
 use App\Traits\ModesTrait;
-use App\UserGroup;
+use App\Models\User\UserGroup;
 
 class UserGroupList extends Component
 {

@@ -102,7 +102,7 @@
                             @endif
                         </div>
                         <h3 class="h5 font-weight-bold mb-4 text-center text-md-left text-white">{{ __('Subscribe') }}</h3>
-                        @livewire('ecomm-website.subscribe-us', ['introMessage' => 'Please enter your email address to get latest updates on our activities.'])
+                        @livewire('ecomm-website.subscribe-us', ['introMessage' => __('Please enter your email address to get latest updates on our activities.')])
                     </div>
                 </div>
             </div>
@@ -115,7 +115,7 @@
     <hr class="border-light">
     <div class="container-fluid text-center py-4">
         <div class="mb-2 text-white">
-            © {{ date('Y') }} | {{ $company->name }} | All rights reserved
+            © {{ date('Y') }} | {{ $company->name }} | {{ __('All rights reserved') }}
         </div>
         <div class="text-white">
             {{ __('Powered by') }}

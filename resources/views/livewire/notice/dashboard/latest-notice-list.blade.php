@@ -29,7 +29,7 @@
                 </div>
                 <div class="text-muted" style="@if ($cmsTheme) color: {{ $cmsTheme->ascent_bg_color }} @else color: #888; @endif;">
                   <i class="fas fa-calendar mr-1"></i>
-                  {{ \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($notice->created_at->toDateString(), 'english')  }}
+                  {{ \App\Support\UiLabels::nepaliDate((string) \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($notice->created_at->toDateString(), 'english')) }}
                   2082
                 </div>
               </div>

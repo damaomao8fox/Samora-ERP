@@ -68,10 +68,10 @@
                       @endif
                       ;
               ">
-              {{ \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($day['day']->toDateString(), 'english')  }}
+              {{ \App\Support\UiLabels::nepaliDate((string) \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($day['day']->toDateString(), 'english')) }}
               </div>
               <div>
-              {{ $day['day']->format('l') }}
+              {{ \App\Support\UiLabels::date($day['day'], 'l') }}
               </div>
             </div>
           </div>

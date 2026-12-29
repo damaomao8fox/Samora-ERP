@@ -2,7 +2,7 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total vendors: {{ $totalVendorCount }}
+      {{ __('Total vendors:') }} {{ $totalVendorCount }}
     </x-slot>
 
     <x-slot name="listHeadingRow">

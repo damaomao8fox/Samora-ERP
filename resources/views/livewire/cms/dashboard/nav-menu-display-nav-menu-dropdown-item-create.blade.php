@@ -16,7 +16,7 @@
       <select class="custom-select" wire:model="webpage_id">
         <option>---</option>
         @foreach($webpages as $webpage)
-          <option value="{{ $webpage->webpage_id }}">{{ $webpage->name }}</option>
+          <option value="{{ $webpage->webpage_id }}">{{ \App\Support\UiLabels::display($webpage->name) }}</option>
         @endforeach
       </select>
       @error('webpage_id') <span class="text-danger">{{ $message }}</span>@enderror

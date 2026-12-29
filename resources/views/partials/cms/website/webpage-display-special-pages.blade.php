@@ -250,18 +250,18 @@
   @livewire ('cms.website.contact-component')
 
   {{-- Show quick contacts team if needed --}}
-  @if (count(\App\Models\Team\Team::where('name', 'Quick Contacts')->first()->teamMembers) > 0)
+  @if (count(\App\Models\Team\Team::whereRaw('LOWER(name) = LOWER(?)', ['Quick Contacts'])->first()?->teamMembers ?? []) > 0)
     <div class="container-fluid px-3 py-2 border-top" style="background-color: #fff;">
       <div class="container p-0">
-        @if (\App\Models\Team\Team::where('name', 'Quick Contacts')->first())
-          @include ('partials.team.team-display-fe', ['team' => \App\Models\Team\Team::where('name', 'Quick Contacts')->first(),])
+        @if (\App\Models\Team\Team::whereRaw('LOWER(name) = LOWER(?)', ['Quick Contacts'])->first())
+          @include ('partials.team.team-display-fe', ['team' => \App\Models\Team\Team::whereRaw('LOWER(name) = LOWER(?)', ['Quick Contacts'])->first(),])
         @endif
       </div>
     </div>
   @endif
 
   {{-- Show google map share link if needed --}}
-  @if (\App\Models\Company\Company::first()->google_map_share_link)
+  @if (\App\Models\Company\Company::first()?->google_map_share_link)
     <div class="container-fluid mb-5-rm px-3 py-2 border-top" style="background-color: #eee;">
       <div class="container my-5">
         <h2 class="h4 font-weight-bold mb-3">
@@ -272,7 +272,7 @@
           {{ __('You can view our location in google map.') }}
         </p>
 
-        <a href="{{ \App\Models\Company\Company::first()->google_map_share_link }}" target="_blank">{{ __('View in google map') }}</a>
+        <a href="{{ \App\Models\Company\Company::first()?->google_map_share_link }}" target="_blank">{{ __('View in google map') }}</a>
       </div>
     </div>
   @endif

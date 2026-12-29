@@ -15,13 +15,13 @@
               </div>
               <div class="col-md-4 text-left text-md-right py-3-rm p-0 pt-3 pt-md-0">
                 <span class="bg-light text-dark py-1 px-3 badge-pill" style="border: 2px solid #aaa;">
-                  {{ \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($post->created_at->toDateString(), 'english')  }}
+                  {{ \App\Support\UiLabels::nepaliDate((string) \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($post->created_at->toDateString(), 'english')) }}
                   2082
                 </span>
               </div>
             </div>
             <div class="mt-4 text-muted">
-              Category: &nbsp;&nbsp;
+              {{ __('Category:') }} &nbsp;&nbsp;
               @foreach ($post->webpageCategories as $category)
                 <span class="badge badge-pill badge-light mr-1 p-2" style="border: 2px solid #aaa;">
                   {{ ucfirst($category->name) }}

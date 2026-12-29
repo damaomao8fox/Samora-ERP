@@ -86,7 +86,7 @@
       </div>
       <div class="col-md-4 py-4">
         @livewire ('ecomm-website.subscribe-us', [
-            'introMessage' => 'Please enter your email address to get latest updates on our activities.',
+            'introMessage' => __('Please enter your email address to get latest updates on our activities.'),
             'headingTextColor' => config('app.website_footer_heading_color'),
         ])
       </div>
@@ -96,6 +96,6 @@
   </div>
 
   <div class="container pt-4 text-center" style="border-top: 1px solid #345;">
-    &copy 2025 | {{ $company->name }} | All rights reserved
+    &copy 2025 | {{ $company->name }} | {{ __('All rights reserved') }}
   </div>
 </div>

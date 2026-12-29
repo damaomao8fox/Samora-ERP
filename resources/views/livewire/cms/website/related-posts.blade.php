@@ -14,7 +14,7 @@
                     {{ $post->name }}
                   </h2>
                   <div class="text-secondary">
-                    {{ \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($post->created_at->toDateString(), 'english')  }}
+                    {{ \App\Support\UiLabels::nepaliDate((string) \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($post->created_at->toDateString(), 'english')) }}
                     <br/>
                     {{ $post->created_at->toDateString() }}
                   </div>

@@ -43,11 +43,11 @@
           <td>
             @if ($user->role == 'admin')
               <span class="badge badge-pill badge-primary shadow">
-                {{ $user->role }}
+                {{ \App\Support\UiLabels::display($user->role) }}
               </span>
             @else
               <span class="badge badge-pill badge-light shadow">
-                {{ $user->role }}
+                {{ \App\Support\UiLabels::display($user->role) }}
               </span>
             @endif
           </td>

@@ -92,7 +92,7 @@
         {{ $payment_date }}
         <br />
         <span class="badge badge-pill badge-secondary">
-          {{ Carbon\Carbon::parse($payment_date)->format('l') }}
+          {{ \App\Support\UiLabels::date(Carbon\Carbon::parse($payment_date), 'l') }}
         <span>
       </div>
     </div>
@@ -123,7 +123,7 @@
           <option>---</option>
           @foreach ($purchasePaymentTypes as $purchasePaymentType)
             <option value="{{ $purchasePaymentType->purchase_payment_type_id }}">
-              {{ $purchasePaymentType->name }}
+              {{ \App\Support\UiLabels::display($purchasePaymentType->name) }}
             </option>
           @endforeach
         </select>

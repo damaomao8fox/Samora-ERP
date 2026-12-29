@@ -20,7 +20,7 @@
         <div class="col-md-6 d-flex flex-column justify-content-center">
           <div class="p-3 py-1">
             <h1 class="h2 font-weight-bold" style="{{--font-family: Mono;--}}">
-              {{ strtoupper($webpage->name) }}
+              {{ strtoupper(\App\Support\UiLabels::display($webpage->name)) }}
             </h1>
           </div>
     
@@ -31,7 +31,7 @@
             @if (config('app.date_type') == 'standard')
               {{ $webpage->created_at->toDateString() }}
             @else
-              {{ \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($webpage->created_at->toDateString(), 'english')  }}
+              {{ \App\Support\UiLabels::nepaliDate((string) \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($webpage->created_at->toDateString(), 'english')) }}
               2081
             @endif
           </div>
@@ -70,7 +70,7 @@
           @endif
         </div>
         <div class="col-md-6 py-4 justify-content-end">
-          <img class="img-fluid" src="{{ asset('storage/' . $webpage->featured_image_path) }}" alt="{{ $webpage->name }}">
+          <img class="img-fluid" src="{{ asset('storage/' . $webpage->featured_image_path) }}" alt="{{ \App\Support\UiLabels::display($webpage->name) }}">
         </div>
       </div>
     </div>
@@ -88,7 +88,7 @@
       <div class="col-md-6 d-flex flex-column justify-content-center">
         <div class="p-3 py-1">
           <h1 class="h2 font-weight-bold">
-            {{ strtoupper($webpage->name) }}
+            {{ strtoupper(\App\Support\UiLabels::display($webpage->name)) }}
           </h1>
         </div>
   
@@ -99,7 +99,7 @@
           @if (config('app.date_type') == 'standard')
             {{ $webpage->created_at->toDateString() }}
           @else
-            {{ \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($webpage->created_at->toDateString(), 'english')  }}
+            {{ \App\Support\UiLabels::nepaliDate((string) \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($webpage->created_at->toDateString(), 'english')) }}
             2081
           @endif
         </div>
@@ -138,7 +138,7 @@
         @endif
       </div>
       <div class="col-md-6 py-4 justify-content-end">
-        <img class="img-fluid" src="{{ asset('storage/' . $webpage->featured_image_path) }}" alt="{{ $webpage->name }}"
+        <img class="img-fluid" src="{{ asset('storage/' . $webpage->featured_image_path) }}" alt="{{ \App\Support\UiLabels::display($webpage->name) }}"
         style="{{--max-height: 200px;width: 1200px;--}}">
       </div>
     </div>

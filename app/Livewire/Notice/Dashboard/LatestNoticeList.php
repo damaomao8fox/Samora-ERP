@@ -12,8 +12,8 @@ class LatestNoticeList extends Component
 
     public function render(): View
     {
-        if (WebpageCategory::where('name', 'notice')->first()) {
-            $this->notices = WebpageCategory::where('name', 'notice')->first()->webPages()
+        if (WebpageCategory::whereRaw('LOWER(name) = LOWER(?)', ['notice'])->first()) {
+            $this->notices = WebpageCategory::whereRaw('LOWER(name) = LOWER(?)', ['notice'])->first()->webPages()
                 ->where('visibility', 'public')
                 ->orderBy('webpage_id', 'desc')->limit(3)->get();
         } else {

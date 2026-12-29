@@ -35,9 +35,9 @@
               </span>
             @else
               <span>
-                {{ Carbon\Carbon::parse($calendarDate)->format('Y F d') }}
+                {{ \App\Support\UiLabels::date(Carbon\Carbon::parse($calendarDate), 'Y F d') }}
                 &nbsp;&nbsp;
-                {{ Carbon\Carbon::parse($calendarDate)->format('l') }}
+                {{ \App\Support\UiLabels::date(Carbon\Carbon::parse($calendarDate), 'l') }}
               </span>
             @endif
           </span>

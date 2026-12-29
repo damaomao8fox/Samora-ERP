@@ -5,7 +5,7 @@ namespace App\Livewire\User\Website;
 use Livewire\Component;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Hash;
-use App\User;
+use App\Models\User\User;
 
 class Signup extends Component
 {

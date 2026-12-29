@@ -17,7 +17,7 @@
           @foreach ($cmsNavMenus as $cmsNavMenu)
             <x-table-row-component wire:click="$dispatch('displayCmsNavMenu', {cmsNavMenuId: {{ $cmsNavMenu->cms_nav_menu_id }} })" role="button">
               <td>
-                {{ $cmsNavMenu->name }}
+                {{ \App\Support\UiLabels::display($cmsNavMenu->name) }}
               </td>
               <td>
                 <i class="fas fa-pencil-alt"></i>

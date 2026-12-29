@@ -70,7 +70,7 @@
           @if ($displayMonthName)
             <div>
               <h2 class="h2 pb-3 text-center mb-0 o-heading">
-                {{ $displayMonthName }}
+                {{ \App\Support\UiLabels::nepaliDate((string) $displayMonthName) }}
               </h2>
             </div>
           @endif
@@ -99,11 +99,11 @@
                   >
                     <td class="font-weight-bold">
                       <span class="mr-3">
-                        {{ $displayMonthName }}
+                        {{ \App\Support\UiLabels::nepaliDate((string) $displayMonthName) }}
                         {{ $loop->iteration }}
                       </span>
                       <span class="text-secondary">
-                        {{ $day['day']->format('Y F d') }}
+                        {{ \App\Support\UiLabels::date($day['day'], 'Y F d') }}
                       </span>
                       @if (\Carbon\Carbon::today() == $day['day'])
                         <span class="badge badge-pill badge-success ml-3">
@@ -112,7 +112,7 @@
                       @endif
                     </td>
                     <td class="font-weight-bold">
-                      {{ $day['day']->format('l') }}
+                      {{ \App\Support\UiLabels::date($day['day'], 'l') }}
                     </td>
                     <td>
                       @if ($day['day']->format('l') == 'Saturday')

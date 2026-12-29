@@ -2,7 +2,7 @@
 
   <x-list-component>
     <x-slot name="listInfo">
-      Total galleries: {{ $totalGalleryCount }}
+      {{ __('Total galleries:') }} {{ $totalGalleryCount }}
     </x-slot>
 
     <x-slot name="listHeadingRow">

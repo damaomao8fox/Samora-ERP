@@ -4,7 +4,7 @@ namespace App\Livewire\UserGroup\Dashboard;
 
 use Livewire\Component;
 use Illuminate\View\View;
-use App\UserGroup;
+use App\Models\User\UserGroup;
 
 class UserGroupCreate extends Component
 {

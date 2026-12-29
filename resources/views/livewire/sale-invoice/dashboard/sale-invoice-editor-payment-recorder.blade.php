@@ -278,7 +278,7 @@
                 @foreach ($saleInvoicePaymentTypes as $saleInvoicePaymentType)
                   <option value="{{ $saleInvoicePaymentType->sale_invoice_payment_type_id }}"
                       wire:key="{{ $saleInvoicePaymentType->sale_invoice_payment_type_id }}">
-                    {{ $saleInvoicePaymentType->name }}
+                    {{ \App\Support\UiLabels::display($saleInvoicePaymentType->name) }}
                   </option>
                 @endforeach
               </select>

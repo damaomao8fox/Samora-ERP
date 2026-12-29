@@ -63,7 +63,7 @@
                     </span>
                     @else
                     <span class="badge badge-pill badge-secondary">
-                      {{ $saleInvoice->payment_status }}
+                      {{ \App\Support\UiLabels::display($saleInvoice->payment_status) }}
                     </span>
                     @endif
 
@@ -95,7 +95,7 @@
                               </div>
                               <div>
                                 <span>
-                                  {{ $saleInvoicePayment->saleInvoicePaymentType->name }}
+                                  {{ \App\Support\UiLabels::display($saleInvoicePayment->saleInvoicePaymentType->name) }}
                                 </span>
                               </div>
                               <div>

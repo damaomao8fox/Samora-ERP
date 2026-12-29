@@ -8,9 +8,9 @@
       </br>
       </br>
       <span class="h4 font-weight-bold">
-        {{ \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($today['day']->toDateString(), 'english')  }}
+        {{ \App\Support\UiLabels::nepaliDate((string) \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($today['day']->toDateString(), 'english')) }}
         2081,
-        {{ $today['day']->format('l') }}
+        {{ \App\Support\UiLabels::date($today['day'], 'l') }}
       </span>
     </div>
     <div class="px-3">

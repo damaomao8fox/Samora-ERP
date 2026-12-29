@@ -31,7 +31,7 @@
 
     <div class="d-flex justify-content-center">
       <strong>
-        {{ $displayMonthName }}
+        {{ \App\Support\UiLabels::nepaliDate((string) $displayMonthName) }}
       </strong>
     </div>
 

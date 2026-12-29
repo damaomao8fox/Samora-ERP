@@ -225,7 +225,7 @@
   </div>
 
   @if ($modes['confirmDelete'])
-    @livewire ('takeaway-list-confirm-delete', ['takeaway' => $deletingTakeaway,])
+    @livewire ('takeaway.takeaway-list-confirm-delete', ['takeaway' => $deletingTakeaway,])
   @endif
 
 </div>

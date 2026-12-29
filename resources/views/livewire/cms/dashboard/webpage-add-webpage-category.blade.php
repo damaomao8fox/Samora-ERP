@@ -3,7 +3,7 @@
     <select class="form-control" wire:model="webpage_category_id">
       <option value="---">---</option>
       @foreach ($webpageCategories as $category)
-        <option value="{{ $category->webpage_category_id }}">{{ $category->name }}</option>
+        <option value="{{ $category->webpage_category_id }}">{{ \App\Support\UiLabels::display($category->name) }}</option>
       @endforeach
     </select>
     @error ('webpage_category_id')

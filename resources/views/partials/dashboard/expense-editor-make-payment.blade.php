@@ -106,7 +106,7 @@
                     @foreach ($expensePaymentTypes as $expensePaymentType)
                       <option value="{{ $expensePaymentType->expense_payment_type_id }}"
                           wire:key="{{ $expensePaymentType->expense_payment_type_id }}">
-                        {{ $expensePaymentType->name }}
+                        {{ \App\Support\UiLabels::display($expensePaymentType->name) }}
                       </option>
                     @endforeach
                   </select>

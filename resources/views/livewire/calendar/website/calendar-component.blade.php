@@ -27,9 +27,9 @@
         {{ __('Today') }}
       </div>
       <div class="h4 o-heading mb-0" style="color: @if ($cmsTheme) {{ $cmsTheme->ascent_text_color }} @else black @endif;">
-        {{ \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($today['day'], 'english') }}
+        {{ \App\Support\UiLabels::nepaliDate((string) \App\Traits\NepaliDateTrait::convertEnglishToNepaliDate($today['day'], 'english')) }}
         ,
-        {{ $today['day']->format('l') }}
+        {{ \App\Support\UiLabels::date($today['day'], 'l') }}
       </div>
     </div>
 
@@ -57,12 +57,12 @@
       <div class="d-flex flex-column flex-md-row justify-content-between border-left border-right py-3" style="background-color: #eee;">
         <h3 class="h4 o-heading text-center py-4 mb-0 pl-3" >
           <span class="mr-2">
-            {{ $displayMonthName }}
+            {{ \App\Support\UiLabels::nepaliDate((string) $displayMonthName) }}
           </span>
           <span class="text-muted mr-2">
-            {{ $monthBook[0]['day']->format('F') }}
+            {{ \App\Support\UiLabels::date($monthBook[0]['day'], 'F') }}
             /
-            {{ \Carbon\Carbon::create($monthBook[0]['day']->copy()->addMonth())->format('F') }}
+            {{ \App\Support\UiLabels::date(\Carbon\Carbon::create($monthBook[0]['day']->copy()->addMonth()), 'F') }}
         </h3>
         <div class="d-flex flex-column justify-content-center pb-4 pb-md-0">
           <div class="d-flex justify-content-center justify-content-md-start">

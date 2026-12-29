@@ -27,8 +27,8 @@
   @if ($company)
     <meta property="og:url"                content="{{ Request::url() }}" />
     <meta property="og:type"               content="article" />
-    <meta property="og:title"              content="Home page of {{ $company->name }}" />
-    <meta property="og:description"        content="All details of {{ $company->name }}" />
+    <meta property="og:title"              content="{{ __('Home page of :company', ['company' => $company->name]) }}" />
+    <meta property="og:description"        content="{{ __('All details of :company', ['company' => $company->name]) }}" />
     <meta property="og:image"              content="{{ asset('storage/' . $company->logo_image_path) }}"/>
   @endif
 @endsection
@@ -198,7 +198,7 @@
                     <div class="o-overlay h-100 d-flex flex-column justify-content-end">
                       <div class="p-3" style="background-color: rgba(0, 0, 0, 0.5);">
                         <h2 class="text-white h4 font-weight-bold">
-                          {{ $webpage->name }}
+                          {{ \App\Support\UiLabels::display($webpage->name) }}
                         </h2>
                       </div>
                     </div>

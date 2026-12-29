@@ -24,7 +24,7 @@ class NoticeGlanceComponent extends Component
     {
         $total = 0;
 
-        $noticeCategory = WebpageCategory::where('name', 'notice')->first();
+        $noticeCategory = WebpageCategory::whereRaw('LOWER(name) = LOWER(?)', ['notice'])->first();
 
         if ($noticeCategory) {
             $total = count($noticeCategory->webPages()->where('is_post', 'yes')->get());
@@ -37,7 +37,7 @@ class NoticeGlanceComponent extends Component
     {
         $total = 0;
 
-        $noticeCategory = WebpageCategory::where('name', 'notice')->first();
+        $noticeCategory = WebpageCategory::whereRaw('LOWER(name) = LOWER(?)', ['notice'])->first();
 
         if ($noticeCategory) {
             $total = count($noticeCategory->webPages()->where('is_post', 'yes')->whereDate('webpage.created_at', '=', date('Y-m-d'))->get());

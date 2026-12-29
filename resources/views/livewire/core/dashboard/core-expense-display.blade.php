@@ -101,7 +101,7 @@
             </span>
             @else
             <span class="badge badge-pill badge-secondary">
-              {{ $expense->payment_status }}
+              {{ \App\Support\UiLabels::display($expense->payment_status) }}
             </span>
             @endif
         </div>
@@ -121,7 +121,7 @@
                   {{ config('app.transaction_currency_symbol') }}
                   @php echo number_format( $expensePayment->amount, 2 ); @endphp
                   <span class="badge badge-pill ml-3">
-                  {{ $expensePayment->expensePaymentType->name }}
+                  {{ \App\Support\UiLabels::display($expensePayment->expensePaymentType->name) }}
                   </span>
                   <span class="badge badge-pill ml-3">
                   {{ $expensePayment->payment_date }}

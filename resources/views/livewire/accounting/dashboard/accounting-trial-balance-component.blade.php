@@ -8,7 +8,7 @@
       {{ $company->name }}
     </h2>
     <h2 class="h6">
-      {{ \Carbon\Carbon::now()->format('d F Y') }}
+      {{ \App\Support\UiLabels::date(\Carbon\Carbon::now(), 'd F Y') }}
     </h2>
   </div>
 

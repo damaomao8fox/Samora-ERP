@@ -75,7 +75,7 @@
           </h2>
         </div>
         {{ $startDate->toDateString() }}
-        {{ $startDate->format('l') }}
+        {{ \App\Support\UiLabels::date($startDate, 'l') }}
       @elseif ($modes['weekbook'])
         <div class="mb-2">
           <div style="color: orange">
@@ -83,7 +83,7 @@
               {{ __('Start Date') }}
             </h2>
           </div>
-          {{ $startDate->toDateString() }} {{ $startDate->format('l') }}
+          {{ $startDate->toDateString() }} {{ \App\Support\UiLabels::date($startDate, 'l') }}
         </div>
         <div>
           <div style="color: orange">
@@ -91,12 +91,12 @@
               {{ __('End Date') }}
             </h2>
           </div>
-          {{ $endDate->toDateString() }} {{ $endDate->format('l') }}
+          {{ $endDate->toDateString() }} {{ \App\Support\UiLabels::date($endDate, 'l') }}
         </div>
       @elseif ($modes['monthbook'])
-        Month: {{ $startDate->format('F') }} {{ $startDate->format('Y') }}
+        {{ __('Month:') }} {{ \App\Support\UiLabels::date($startDate, 'F') }} {{ $startDate->format('Y') }}
       @elseif ($modes['yearbook'])
-        Year: {{ $startDate->format('Y') }}
+        {{ __('Year:') }} {{ $startDate->format('Y') }}
       @else
       @endif
     </div>
@@ -140,7 +140,7 @@
               </td>
               @if ($modes['weekbook'] || $modes['monthbook'])
                 <th>
-                  {{ $line['unit']->format('l') }}
+                  {{ \App\Support\UiLabels::date($line['unit'], 'l') }}
                 </th>
               @endif
               <td>

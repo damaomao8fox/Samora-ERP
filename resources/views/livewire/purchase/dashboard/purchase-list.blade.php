@@ -57,7 +57,7 @@
                   {{ __('Paid') }}
                 </span>
               @else
-                {{ $purchase->payment_status }}
+                {{ \App\Support\UiLabels::display($purchase->payment_status) }}
               @endif
             @endif
           </td>

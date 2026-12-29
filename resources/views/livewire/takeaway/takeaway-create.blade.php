@@ -1,3 +1,3 @@
 <div>
-  @livewire ('sale.sale-invoice-work', ['saleInvoice' => $takeaway->saleInvoice,])
+  @livewire ('sale-invoice.dashboard.sale-invoice-editor', ['saleInvoice' => $takeaway->saleInvoice,])
 </div>

@@ -138,7 +138,7 @@
               </span>
             @else
               <span class="badge badge-pill badge-secondary">
-                {{ $purchase->payment_status }}
+                {{ \App\Support\UiLabels::display($purchase->payment_status) }}
               </span>
             @endif
           </x-slot>

@@ -21,7 +21,7 @@ class Checkout extends Component
     {
         $cartItemsProduct = array();
 
-        if (session('cart')) {
+        if (session('cart') && is_array($this->cartItems) && count($this->cartItems) > 0) {
             foreach ($this->cartItems as $key => $val) {
                 $product = Product::findOrFail('' . $key);
 
@@ -38,7 +38,8 @@ class Checkout extends Component
             return view('livewire.ecomm-website.checkout')
                 ->with('cartItemsProduct' , $cartItemsProduct);
         } else {
-            return view('');
+            $this->cartTotalAmount = 0;
+            return view('livewire.ecomm-website.checkout')->with('cartItemsProduct', []);
         }
     }
 
