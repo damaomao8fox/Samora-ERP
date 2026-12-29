@@ -1,8 +1,10 @@
 # Samarium - Business Management System
 
+[简体中文](README.md) | English
+
 <div align="center">
 
-[![Version: 0.9.6](https://img.shields.io/badge/Version-0.9.6-green.svg)](https://github.com/oitcode/samarium)
+[![Version: 0.9.6-zh2](https://img.shields.io/badge/Version-0.9.6--zh2-green.svg)](https://github.com/damaomao8fox/samarium/releases/tag/v0.9.6-zh2)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![PHP](https://img.shields.io/badge/PHP->=8.2-777BB4?logo=php&logoColor=white)](https://php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-Framework-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
@@ -18,6 +20,10 @@
 </div>
 
 ---
+
+## Chinese maintenance release
+
+Version 0.9.6-zh2 fixes several HTTP 500 errors and improves the Simplified Chinese localization. The tested Windows x64 local desktop installer is available on the [release page](https://github.com/damaomao8fox/samarium/releases/tag/v0.9.6-zh2). See the [Chinese README](README.md) for installation, test coverage, and limitations. The original English screenshot is retained for reference.
 
 ## About Samarium
 

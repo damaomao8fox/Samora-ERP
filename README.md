@@ -4,7 +4,7 @@
 
 <div align="center">
 
-[![版本: 0.9.6](https://img.shields.io/badge/Version-0.9.6-green.svg)](https://github.com/damaomao8fox/samarium)
+[![版本: 0.9.6-zh2](https://img.shields.io/badge/Version-0.9.6--zh2-green.svg)](https://github.com/damaomao8fox/samarium/releases/tag/v0.9.6-zh2)
 [![开源协议: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![PHP](https://img.shields.io/badge/PHP->=8.2-777BB4?logo=php&logoColor=white)](https://php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-Framework-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
@@ -13,9 +13,11 @@
 
 **面向小型企业的轻量级 ERP 系统，正在持续开发与完善。**
 
-[快速开始](#快速开始) • [现有功能](#现有功能) • [安装](#安装) • [参与贡献](#参与贡献)
+[Windows 安装包](#windows-x64-安装包) • [快速开始](#快速开始) • [现有功能](#现有功能) • [安装](#安装) • [参与贡献](#参与贡献)
 
-![原版仪表盘截图](screenshots/dashboard-screenshot-1.png)
+![简体中文工作台截图](screenshots/dashboard-zh_CN.png)
+
+*0.9.6-zh2 真实中文工作台（独立演示数据库，无真实业务数据）。*
 
 </div>
 
@@ -26,6 +28,25 @@
 Samarium 是一套仍在开发中的企业经营管理系统，旨在帮助小型企业在同一个平台处理开票、库存和客户管理等基础经营事务。许多功能仍在完善，但对于简单的业务需求，已经具备一定实用性。
 
 项目最初是一个学习练习，后来逐渐发展为可帮助有基础经营管理需求、又不想承担企业级解决方案复杂度和成本的用户的工具。本仓库保留 [原项目](https://github.com/shyamsitaula/samarium) 的 MIT 协议和历史，并提供简体中文本地化。
+
+## 最新版本：0.9.6-zh2
+
+[查看发布说明并下载安装包](https://github.com/damaomao8fox/samarium/releases/tag/v0.9.6-zh2)
+
+- 修复公告、联系、空购物车、外带、用户组、增值税和团队等页面的 HTTP 500 错误。
+- 进一步补全简体中文菜单、系统标签、日期与付款方式等内容，累计 1,299 个中文词条。
+- 验证中英文共 118 个页面路由、584 个 Blade 模板语法；Windows x64 安装包通过 59 个中文页面、重启及卸载保留数据的隔离测试。
+- 外带搜索等原项目尚未实现的功能仍在开发中；以上测试结果不代表全部业务操作已经验证。
+
+## Windows x64 安装包
+
+1. 从 [v0.9.6-zh2 Release](https://github.com/damaomao8fox/samarium/releases/tag/v0.9.6-zh2) 下载 **Samarium-ZH-0.9.6-zh2-Windows-x86_64-Setup.exe**。
+2. 如已安装旧版中文桌面程序，请先卸载；若需要保留账号和业务数据，卸载时选择保留数据。
+3. 双击安装包，按提示完成安装。首次启动时创建管理员账号，程序会在本机浏览器中打开中文界面。
+
+安装包包含 PHP 8.3 x64、应用及 SQLite 所需组件，无须单独配置 PHP、Node.js 或 MySQL。应用仅监听本机回环地址，适用于本地体验与二次开发测试，不建议直接作为公网生产服务。桌面版数据独立保存在用户的本地应用数据目录中（`%LOCALAPPDATA%\SamariumERP\ChineseDesktop`）；升级前建议备份。安装包未做代码签名，请从此仓库的 Release 下载并核对 SHA-256 校验值。
+
+源代码构建基于修复提交 `59574af`；发布标签包含相同应用代码以及随后更新的文档与截图。
 
 ## 现有功能
 
@@ -191,7 +212,7 @@ APP_LOCALE=zh_CN
 
 - **后端**：Laravel（PHP）、Livewire
 - **前端**：Bootstrap、Livewire
-- **数据库**：MySQL
+- **数据库**：MySQL（Web 部署）、SQLite（Windows 桌面版）
 - **容器化**：支持 Docker
 
 ## 开源协议
