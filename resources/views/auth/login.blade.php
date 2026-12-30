@@ -161,6 +161,7 @@
                 </div>
 
             </form>
+            <p class="mt-3 mb-1 text-center">还没有账户？<a href="{{ route('register') }}">注册账户</a></p>
           </div>
         </div>
 

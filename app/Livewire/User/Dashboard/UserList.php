@@ -2,7 +2,7 @@
 
 namespace App\Livewire\User\Dashboard;
 
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
 use Illuminate\View\View;
 use Livewire\WithPagination;
@@ -120,6 +120,9 @@ class UserList extends Component
      */
     public function deleteUser(UserService $userService): void
     {
+        Gate::authorize('is-verified-admin');
+        abort_unless($this->deletingUser && $userService->canDeleteUser($this->deletingUser->id), 403);
+
         try {
             $userService->deleteUser($this->deletingUser->id);
             session()->flash('success', "SUCCESS! User: {$this->deletingUser?->name} deleted successfully.");

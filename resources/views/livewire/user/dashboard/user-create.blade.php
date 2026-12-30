@@ -32,7 +32,7 @@
     <div class="form-group">
       <label>{{ __('Confirm Password') }}</label>
       <input type="password" class="form-control" wire:model="password_confirm">
-      @error('password') <span class="text-danger">{{ $message }}</span> @enderror
+      @error('password_confirm') <span class="text-danger">{{ $message }}</span> @enderror
     </div>
     
     <div class="py-3">

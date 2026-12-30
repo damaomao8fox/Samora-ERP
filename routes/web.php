@@ -17,7 +17,13 @@ use App\Helpers\RouteHelper;
 */
 
 /* Authorization routes: Provide by laravel/ui package. */
-Auth::routes(['verify' => true,]);
+Auth::routes(['verify' => true, 'register' => false]);
+Route::get('/register', 'Auth\RegisterController@showRegistrationForm')->name('register');
+Route::post('/register', 'Auth\RegisterController@register')->middleware('throttle:10,1,registration:')->name('register.store');
+Route::middleware(['auth', 'verified', 'isAdmin'])->group(function () {
+    Route::get('/dashboard/admin-invitations', 'AdminInvitationController@index')->name('admin-invitations.index');
+    Route::post('/dashboard/admin-invitations', 'AdminInvitationController@store')->middleware('throttle:10,1,admin-invite:')->name('admin-invitations.store');
+});
 
 /*
  * Dashboard routes: Routes for the dashboard side of this application.
@@ -96,5 +102,5 @@ Route::get('/write-testimonial', 'WebsiteController@writeTestimonial')->name('we
 Route::get('/o/table/{id}/{name}', 'WebsiteController@seatTableView')->name('website-seat-table-view');
 Route::get('/book-appointment/{id}', 'WebsiteController@bookAppointment')->name('website-book-appointment');
 Route::get('/vacancy/{id}/{name}', 'WebsiteController@vacancyView')->name('website-vacancy-view');
-Route::get('/user/signup', 'WebsiteController@userSignup')->name('website-user-signup');
+Route::redirect('/user/signup', '/register')->name('website-user-signup');
 Route::get('/document/file/display/{id}', 'WebsiteController@pdfDisplayFile')->name('website-document-file-pdf-display');

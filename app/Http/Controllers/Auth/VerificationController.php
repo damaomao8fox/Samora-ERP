@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\VerifiesEmails;
 
 class VerificationController extends Controller
@@ -21,12 +20,11 @@ class VerificationController extends Controller
 
     use VerifiesEmails;
 
-    /**
-     * Where to redirect users after verification.
-     *
-     * @var string
-     */
-    protected $redirectTo = RouteServiceProvider::HOME;
+    /** Send verified users to the landing page for their role. */
+    protected function redirectTo(): string
+    {
+        return route(auth()->user()->role === 'admin' ? 'dashboard' : 'website-user-profile');
+    }
 
     /**
      * Create a new controller instance.

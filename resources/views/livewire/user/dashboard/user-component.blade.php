@@ -9,6 +9,9 @@
   <x-toolbar-classic toolbarTitle="{{ __('Users') }}">
     @include ('partials.dashboard.spinner-button')
     @if (! array_search(true, $modes) || $modes['listUserMode'])
+      <a class="btn btn-outline-primary align-self-center mr-2" href="{{ route('admin-invitations.index') }}">
+        {{ __('admin_invites.title') }}
+      </a>
       @include ('partials.dashboard.tool-bar-button-pill', [
           'btnClickMethod' => "enterMode('createUserMode')",
           'btnIconFaClass' => 'fas fa-plus-circle',

@@ -4,7 +4,7 @@ namespace App\Livewire\User\Dashboard;
 
 use Livewire\Component;
 use Illuminate\View\View;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use App\Models\User\UserGroup;
 use App\Models\User\UserUserGroup;
 
@@ -25,8 +25,10 @@ class AddUserToGroup extends Component
 
     public function store(): void
     {
+        Gate::authorize('is-verified-admin');
+
         $validatedData = $this->validate([
-            'user_group_id' => 'required|integer',
+            'user_group_id' => 'required|integer|exists:user_group,user_group_id',
         ]);
 
         $validatedData['user_id'] = $this->user->id;

@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
+use App\Models\User\User;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -28,6 +29,10 @@ class AuthServiceProvider extends ServiceProvider
         /* Authorization gates. */
         Gate::define('is-admin', function ($user) {
             return $user->role === 'admin';
+        });
+
+        Gate::define('is-verified-admin', function (User $user) {
+            return $user->role === 'admin' && $user->hasVerifiedEmail();
         });
 
         Gate::define('view-document-file', function ($user, $documentFile) {

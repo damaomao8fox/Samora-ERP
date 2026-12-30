@@ -44,9 +44,12 @@ class UserService
     {
         $user = User::find($user_id);
 
-        // Todo
-
-        return true;
+        // The existing account-deletion policy protects administrator accounts.
+        // Never allow a user to delete their own account or remove the last admin.
+        return $user !== null
+            && $user->role !== 'admin'
+            && (int) auth()->id() !== (int) $user_id
+            && \Illuminate\Support\Facades\Gate::allows('is-verified-admin');
     }
 
     /**
