@@ -128,8 +128,8 @@ internal sealed class Host:IDisposable {
     void Append(string text){try{lock(this){File.AppendAllText(Log,DateTime.Now.ToString("s")+" "+text+"\r\n");}}catch(IOException){}}
     public void Smoke(string password){
         using(var c=new Client()){
-            foreach(var path in new[]{"/","/home","/products","/checkout","/user/signup","/login"}){string page=c.DownloadString(Url+path);if(path=="/checkout"&&!page.Contains("购物车为空"))throw new Exception("Empty checkout translation missing");}
-            foreach(var path in new[]{"/about-us","/calendar","/noticeboard","/gallery","/contact-us","/write-testimonial"}) Expect404(c,path);
+            foreach(var path in new[]{"/","/products","/checkout","/user/signup","/login"}){string page=GetPage(c,path);if(path=="/checkout"&&!page.Contains("购物车为空"))throw new Exception("Empty checkout translation missing");}
+            foreach(var path in new[]{"/home","/about-us","/calendar","/noticeboard","/gallery","/contact-us","/write-testimonial"}) Expect404(c,path);
             if(!c.DownloadString(Url+"/storage/samora-erp.svg").Contains("<svg"))throw new Exception("Bundled brand logo missing");
             string login=c.DownloadString(Url+"/login");
             if(!c.HasCookie(new Uri(Url),"samora_erp_session"))throw new Exception("Isolated session cookie missing");
@@ -141,9 +141,9 @@ internal sealed class Host:IDisposable {
             string result=c.UploadString(Url+"/login",form);
             if(!result.Contains("工作台"))throw new Exception("Login failed");
             foreach(var item in new[]{new[]{"dashboard","工作台"},new[]{"dashboard/product","商品"},new[]{"dashboard/china-accounting","会计"},new[]{"dashboard/purchase","采购"},new[]{"dashboard/customer","客户"}}){
-                var page=c.DownloadString(Url+"/"+item[0]);if(!page.Contains(item[1])||page.Contains("请输入密码"))throw new Exception("Page failed "+item[0]);
+                var page=GetPage(c,"/"+item[0]);if(!page.Contains(item[1])||page.Contains("请输入密码"))throw new Exception("Page failed "+item[0]);
             }
-            foreach(var path in new[]{"/dashboard","/dashboard/product-category","/dashboard/product","/dashboard/sale","/dashboard/sale-quotation","/dashboard/expense","/dashboard/purchase","/dashboard/customer","/dashboard/vendor","/dashboard/daybook","/dashboard/weekbook","/dashboard/product-vendor","/dashboard/product-question","/dashboard/onlineorder","/dashboard/settings","/dashboard/company","/dashboard/report","/dashboard/changePassword","/dashboard/inventory","/dashboard/help","/dashboard/users","/dashboard/user-group","/dashboard/own-profile","/dashboard/modules","/dashboard/china-accounting","/dashboard/china-vat","/dashboard/positions","/dashboard/inventory/warehouses","/dashboard/inventory/returns"}){string page=c.DownloadString(Url+path);if(page.Contains("请输入密码")&&!page.Contains("工作台"))throw new Exception("Unexpected login redirect: "+path);}
+            foreach(var path in new[]{"/dashboard","/dashboard/product-category","/dashboard/product","/dashboard/sale","/dashboard/sale-quotation","/dashboard/expense","/dashboard/purchase","/dashboard/customer","/dashboard/vendor","/dashboard/daybook","/dashboard/weekbook","/dashboard/product-vendor","/dashboard/product-question","/dashboard/onlineorder","/dashboard/settings","/dashboard/company","/dashboard/report","/dashboard/changePassword","/dashboard/inventory","/dashboard/help","/dashboard/users","/dashboard/user-group","/dashboard/own-profile","/dashboard/modules","/dashboard/china-accounting","/dashboard/china-vat","/dashboard/positions","/dashboard/inventory/warehouses","/dashboard/inventory/returns"}){string page=GetPage(c,path);if(page.Contains("请输入密码")&&!page.Contains("工作台"))throw new Exception("Unexpected login redirect: "+path);}
             foreach(var path in new[]{"/dashboard/takeaway","/dashboard/cafesale","/dashboard/accounting","/dashboard/vat","/dashboard/todo","/dashboard/team","/dashboard/contact-form","/dashboard/appointment","/dashboard/vacancy","/dashboard/testimonial","/dashboard/document/url-link","/dashboard/document/file","/dashboard/educ/institution","/dashboard/calendar/calendar","/dashboard/calendar/calendar-group","/dashboard/quick-contacts","/dashboard/sponsors","/dashboard/organizing-committee","/dashboard/newsletter-subscription","/cms/webpage","/cms/post","/cms/navMenu","/cms/theme","/cms/gallery"}) Expect404(c,path);
             SetModule(c,"collaboration",true);
             if(string.IsNullOrEmpty(c.DownloadString(Url+"/dashboard/todo")))throw new Exception("Enabled module unavailable");
@@ -154,6 +154,10 @@ internal sealed class Host:IDisposable {
             File.WriteAllText(Path.Combine(Storage,"app","public","test-asset.txt"),"synthetic test");
             if(c.DownloadString(Url+"/storage/test-asset.txt")!="synthetic test")throw new Exception("Persistent public storage failed");
         }
+    }
+    string GetPage(Client c,string path){
+        try {return c.DownloadString(Url+path);}
+        catch(WebException e){throw new Exception("Core page failed: "+path,e);}
     }
     void Expect404(Client c,string path){
         try { c.DownloadString(Url+path); throw new Exception("Disabled module returned a successful response: "+path); }
