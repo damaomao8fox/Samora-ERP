@@ -1,0 +1,5447 @@
+{
+  "format": 1,
+  "reference_date": "2026-12-30",
+  "source_admin_id": 1,
+  "tables": {
+    "ab_account_type": {
+      "primary_key": "ab_account_type_id",
+      "rows": [
+        {
+          "ab_account_type_id": 1,
+          "name": "Asset",
+          "parent_ab_account_type_id": null,
+          "created_at": "2026-12-30 06:55:13",
+          "updated_at": "2026-12-30 06:55:13"
+        },
+        {
+          "ab_account_type_id": 2,
+          "name": "Liabilities",
+          "parent_ab_account_type_id": null,
+          "created_at": "2026-12-30 06:55:13",
+          "updated_at": "2026-12-30 06:55:13"
+        },
+        {
+          "ab_account_type_id": 3,
+          "name": "Equity",
+          "parent_ab_account_type_id": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "ab_account_type_id": 4,
+          "name": "Revenue",
+          "parent_ab_account_type_id": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "ab_account_type_id": 5,
+          "name": "Expense",
+          "parent_ab_account_type_id": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        }
+      ]
+    },
+    "sale_invoice_payment_type": {
+      "primary_key": "sale_invoice_payment_type_id",
+      "rows": [
+        {
+          "sale_invoice_payment_type_id": 1,
+          "name": "Cash",
+          "created_at": "2026-12-30 06:55:13",
+          "updated_at": "2026-12-30 06:55:13"
+        },
+        {
+          "sale_invoice_payment_type_id": 2,
+          "name": "Bank Transfer",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "sale_invoice_payment_type_id": 3,
+          "name": "Mobile Payment",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        }
+      ]
+    },
+    "purchase_payment_type": {
+      "primary_key": "purchase_payment_type_id",
+      "rows": [
+        {
+          "purchase_payment_type_id": 1,
+          "name": "Cash",
+          "created_at": "2026-12-30 06:55:13",
+          "updated_at": "2026-12-30 06:55:13"
+        },
+        {
+          "purchase_payment_type_id": 2,
+          "name": "Bank Transfer",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "purchase_payment_type_id": 3,
+          "name": "Mobile Payment",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        }
+      ]
+    },
+    "expense_payment_type": {
+      "primary_key": "expense_payment_type_id",
+      "rows": [
+        {
+          "expense_payment_type_id": 1,
+          "name": "Cash",
+          "created_at": "2026-12-30 06:55:13",
+          "updated_at": "2026-12-30 06:55:13"
+        },
+        {
+          "expense_payment_type_id": 2,
+          "name": "Bank Transfer",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "expense_payment_type_id": 3,
+          "name": "Mobile Payment",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        }
+      ]
+    },
+    "webpage_category": {
+      "primary_key": "webpage_category_id",
+      "rows": [
+        {
+          "webpage_category_id": 1,
+          "name": "Notice",
+          "created_at": "2026-12-30 06:55:13",
+          "updated_at": "2026-12-30 06:55:13"
+        }
+      ]
+    },
+    "ab_account": {
+      "primary_key": "ab_account_id",
+      "rows": [
+        {
+          "ab_account_id": 1,
+          "name": "cash",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "increase_type": "debit",
+          "ab_account_type_id": 1
+        },
+        {
+          "ab_account_id": 2,
+          "name": "应收账款",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "increase_type": "debit",
+          "ab_account_type_id": 1
+        },
+        {
+          "ab_account_id": 3,
+          "name": "应付账款",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "increase_type": "credit",
+          "ab_account_type_id": 2
+        },
+        {
+          "ab_account_id": 4,
+          "name": "实收资本",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "increase_type": "credit",
+          "ab_account_type_id": 3
+        },
+        {
+          "ab_account_id": 5,
+          "name": "sales",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "increase_type": "credit",
+          "ab_account_type_id": 4
+        },
+        {
+          "ab_account_id": 6,
+          "name": "purchase",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "increase_type": "debit",
+          "ab_account_type_id": 5
+        },
+        {
+          "ab_account_id": 7,
+          "name": "expense",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "increase_type": "debit",
+          "ab_account_type_id": 5
+        }
+      ]
+    },
+    "product_category": {
+      "primary_key": "product_category_id",
+      "rows": [
+        {
+          "product_category_id": 1,
+          "name": "咖啡茶饮",
+          "image_path": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "comment": "面试演示分类",
+          "does_sell": "yes",
+          "parent_product_category_id": null
+        },
+        {
+          "product_category_id": 2,
+          "name": "零食食品",
+          "image_path": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "comment": "面试演示分类",
+          "does_sell": "yes",
+          "parent_product_category_id": null
+        },
+        {
+          "product_category_id": 3,
+          "name": "生活用品",
+          "image_path": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "comment": "面试演示分类",
+          "does_sell": "yes",
+          "parent_product_category_id": null
+        },
+        {
+          "product_category_id": 4,
+          "name": "文创礼品",
+          "image_path": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "comment": "面试演示分类",
+          "does_sell": "yes",
+          "parent_product_category_id": null
+        }
+      ]
+    },
+    "product_vendor": {
+      "primary_key": "product_vendor_id",
+      "rows": [
+        {
+          "product_vendor_id": 1,
+          "name": "晨曦食品供应商（演示）",
+          "phone": null,
+          "email": "vendor1@example.invalid",
+          "address": "虚构示范园区",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "product_vendor_id": 2,
+          "name": "青禾饮品供应商（演示）",
+          "phone": null,
+          "email": "vendor2@example.invalid",
+          "address": "虚构示范园区",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "product_vendor_id": 3,
+          "name": "绿洲日用品供应商（演示）",
+          "phone": null,
+          "email": "vendor3@example.invalid",
+          "address": "虚构示范园区",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "product_vendor_id": 4,
+          "name": "晴空文创供应商（演示）",
+          "phone": null,
+          "email": "vendor4@example.invalid",
+          "address": "虚构示范园区",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        }
+      ]
+    },
+    "product": {
+      "primary_key": "product_id",
+      "rows": [
+        {
+          "product_id": 1,
+          "name": "冷萃咖啡",
+          "product_category_id": 1,
+          "description": "虚拟企业面试演示商品：冷萃咖啡",
+          "selling_price": 28,
+          "image_path": null,
+          "stock_count": 80,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00",
+          "stock_applicable": "yes",
+          "base_product_id": null,
+          "inventory_unit": "pcs",
+          "inventory_unit_consumption": 1,
+          "is_active": 1,
+          "is_base_product": 0,
+          "stock_notification_count": 20,
+          "opening_stock_count": 55,
+          "opening_stock_timestamp": "2026-11-20 10:00:00",
+          "show_in_front_end": "yes",
+          "gallery_id": null,
+          "video_link": null,
+          "website_views": 0,
+          "featured_product": "yes",
+          "product_vendor_id": 1,
+          "selling_price_unit": "pcs"
+        },
+        {
+          "product_id": 2,
+          "name": "茉莉绿茶",
+          "product_category_id": 1,
+          "description": "虚拟企业面试演示商品：茉莉绿茶",
+          "selling_price": 18,
+          "image_path": null,
+          "stock_count": 95,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00",
+          "stock_applicable": "yes",
+          "base_product_id": null,
+          "inventory_unit": "pcs",
+          "inventory_unit_consumption": 1,
+          "is_active": 1,
+          "is_base_product": 0,
+          "stock_notification_count": 20,
+          "opening_stock_count": 59,
+          "opening_stock_timestamp": "2026-11-20 10:00:00",
+          "show_in_front_end": "yes",
+          "gallery_id": null,
+          "video_link": null,
+          "website_views": 0,
+          "featured_product": "no",
+          "product_vendor_id": 1,
+          "selling_price_unit": "pcs"
+        },
+        {
+          "product_id": 3,
+          "name": "精品咖啡豆",
+          "product_category_id": 1,
+          "description": "虚拟企业面试演示商品：精品咖啡豆",
+          "selling_price": 88,
+          "image_path": null,
+          "stock_count": 88,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00",
+          "stock_applicable": "yes",
+          "base_product_id": null,
+          "inventory_unit": "pcs",
+          "inventory_unit_consumption": 1,
+          "is_active": 1,
+          "is_base_product": 0,
+          "stock_notification_count": 20,
+          "opening_stock_count": 63,
+          "opening_stock_timestamp": "2026-11-20 10:00:00",
+          "show_in_front_end": "yes",
+          "gallery_id": null,
+          "video_link": null,
+          "website_views": 0,
+          "featured_product": "yes",
+          "product_vendor_id": 1,
+          "selling_price_unit": "pcs"
+        },
+        {
+          "product_id": 4,
+          "name": "燕麦曲奇",
+          "product_category_id": 2,
+          "description": "虚拟企业面试演示商品：燕麦曲奇",
+          "selling_price": 25,
+          "image_path": null,
+          "stock_count": 99,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00",
+          "stock_applicable": "yes",
+          "base_product_id": null,
+          "inventory_unit": "pcs",
+          "inventory_unit_consumption": 1,
+          "is_active": 1,
+          "is_base_product": 0,
+          "stock_notification_count": 20,
+          "opening_stock_count": 67,
+          "opening_stock_timestamp": "2026-11-20 10:00:00",
+          "show_in_front_end": "yes",
+          "gallery_id": null,
+          "video_link": null,
+          "website_views": 0,
+          "featured_product": "no",
+          "product_vendor_id": 2,
+          "selling_price_unit": "pcs"
+        },
+        {
+          "product_id": 5,
+          "name": "每日坚果",
+          "product_category_id": 2,
+          "description": "虚拟企业面试演示商品：每日坚果",
+          "selling_price": 36,
+          "image_path": null,
+          "stock_count": 105,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00",
+          "stock_applicable": "yes",
+          "base_product_id": null,
+          "inventory_unit": "pcs",
+          "inventory_unit_consumption": 1,
+          "is_active": 1,
+          "is_base_product": 0,
+          "stock_notification_count": 20,
+          "opening_stock_count": 71,
+          "opening_stock_timestamp": "2026-11-20 10:00:00",
+          "show_in_front_end": "yes",
+          "gallery_id": null,
+          "video_link": null,
+          "website_views": 0,
+          "featured_product": "no",
+          "product_vendor_id": 2,
+          "selling_price_unit": "pcs"
+        },
+        {
+          "product_id": 6,
+          "name": "海盐苏打饼",
+          "product_category_id": 2,
+          "description": "虚拟企业面试演示商品：海盐苏打饼",
+          "selling_price": 15,
+          "image_path": null,
+          "stock_count": 113,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00",
+          "stock_applicable": "yes",
+          "base_product_id": null,
+          "inventory_unit": "pcs",
+          "inventory_unit_consumption": 1,
+          "is_active": 1,
+          "is_base_product": 0,
+          "stock_notification_count": 20,
+          "opening_stock_count": 75,
+          "opening_stock_timestamp": "2026-11-20 10:00:00",
+          "show_in_front_end": "yes",
+          "gallery_id": null,
+          "video_link": null,
+          "website_views": 0,
+          "featured_product": "no",
+          "product_vendor_id": 2,
+          "selling_price_unit": "pcs"
+        },
+        {
+          "product_id": 7,
+          "name": "环保帆布袋",
+          "product_category_id": 3,
+          "description": "虚拟企业面试演示商品：环保帆布袋",
+          "selling_price": 39,
+          "image_path": null,
+          "stock_count": 126,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00",
+          "stock_applicable": "yes",
+          "base_product_id": null,
+          "inventory_unit": "pcs",
+          "inventory_unit_consumption": 1,
+          "is_active": 1,
+          "is_base_product": 0,
+          "stock_notification_count": 20,
+          "opening_stock_count": 79,
+          "opening_stock_timestamp": "2026-11-20 10:00:00",
+          "show_in_front_end": "yes",
+          "gallery_id": null,
+          "video_link": null,
+          "website_views": 0,
+          "featured_product": "no",
+          "product_vendor_id": 3,
+          "selling_price_unit": "pcs"
+        },
+        {
+          "product_id": 8,
+          "name": "不锈钢保温杯",
+          "product_category_id": 3,
+          "description": "虚拟企业面试演示商品：不锈钢保温杯",
+          "selling_price": 89,
+          "image_path": null,
+          "stock_count": 111,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00",
+          "stock_applicable": "yes",
+          "base_product_id": null,
+          "inventory_unit": "pcs",
+          "inventory_unit_consumption": 1,
+          "is_active": 1,
+          "is_base_product": 0,
+          "stock_notification_count": 20,
+          "opening_stock_count": 83,
+          "opening_stock_timestamp": "2026-11-20 10:00:00",
+          "show_in_front_end": "yes",
+          "gallery_id": null,
+          "video_link": null,
+          "website_views": 0,
+          "featured_product": "yes",
+          "product_vendor_id": 3,
+          "selling_price_unit": "pcs"
+        },
+        {
+          "product_id": 9,
+          "name": "香氛洗手液",
+          "product_category_id": 3,
+          "description": "虚拟企业面试演示商品：香氛洗手液",
+          "selling_price": 35,
+          "image_path": null,
+          "stock_count": 106,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00",
+          "stock_applicable": "yes",
+          "base_product_id": null,
+          "inventory_unit": "pcs",
+          "inventory_unit_consumption": 1,
+          "is_active": 1,
+          "is_base_product": 0,
+          "stock_notification_count": 20,
+          "opening_stock_count": 87,
+          "opening_stock_timestamp": "2026-11-20 10:00:00",
+          "show_in_front_end": "yes",
+          "gallery_id": null,
+          "video_link": null,
+          "website_views": 0,
+          "featured_product": "no",
+          "product_vendor_id": 3,
+          "selling_price_unit": "pcs"
+        },
+        {
+          "product_id": 10,
+          "name": "手账本",
+          "product_category_id": 4,
+          "description": "虚拟企业面试演示商品：手账本",
+          "selling_price": 32,
+          "image_path": null,
+          "stock_count": 91,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00",
+          "stock_applicable": "yes",
+          "base_product_id": null,
+          "inventory_unit": "pcs",
+          "inventory_unit_consumption": 1,
+          "is_active": 1,
+          "is_base_product": 0,
+          "stock_notification_count": 20,
+          "opening_stock_count": 91,
+          "opening_stock_timestamp": "2026-11-20 10:00:00",
+          "show_in_front_end": "yes",
+          "gallery_id": null,
+          "video_link": null,
+          "website_views": 0,
+          "featured_product": "no",
+          "product_vendor_id": 4,
+          "selling_price_unit": "pcs"
+        },
+        {
+          "product_id": 11,
+          "name": "城市明信片套装",
+          "product_category_id": 4,
+          "description": "虚拟企业面试演示商品：城市明信片套装",
+          "selling_price": 19,
+          "image_path": null,
+          "stock_count": 4,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00",
+          "stock_applicable": "yes",
+          "base_product_id": null,
+          "inventory_unit": "pcs",
+          "inventory_unit_consumption": 1,
+          "is_active": 1,
+          "is_base_product": 0,
+          "stock_notification_count": 20,
+          "opening_stock_count": 15,
+          "opening_stock_timestamp": "2026-11-20 10:00:00",
+          "show_in_front_end": "yes",
+          "gallery_id": null,
+          "video_link": null,
+          "website_views": 0,
+          "featured_product": "no",
+          "product_vendor_id": 4,
+          "selling_price_unit": "pcs"
+        },
+        {
+          "product_id": 12,
+          "name": "礼品套装",
+          "product_category_id": 4,
+          "description": "虚拟企业面试演示商品：礼品套装",
+          "selling_price": 129,
+          "image_path": null,
+          "stock_count": 135,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00",
+          "stock_applicable": "yes",
+          "base_product_id": null,
+          "inventory_unit": "pcs",
+          "inventory_unit_consumption": 1,
+          "is_active": 1,
+          "is_base_product": 0,
+          "stock_notification_count": 20,
+          "opening_stock_count": 99,
+          "opening_stock_timestamp": "2026-11-20 10:00:00",
+          "show_in_front_end": "yes",
+          "gallery_id": null,
+          "video_link": null,
+          "website_views": 0,
+          "featured_product": "yes",
+          "product_vendor_id": 4,
+          "selling_price_unit": "pcs"
+        }
+      ]
+    },
+    "vendor": {
+      "primary_key": "vendor_id",
+      "rows": [
+        {
+          "vendor_id": 1,
+          "name": "晨曦食品供应商（演示）",
+          "phone": null,
+          "email": "vendor1@example.invalid",
+          "address": "虚构示范园区",
+          "pan_num": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "ab_account_id": null
+        },
+        {
+          "vendor_id": 2,
+          "name": "青禾饮品供应商（演示）",
+          "phone": null,
+          "email": "vendor2@example.invalid",
+          "address": "虚构示范园区",
+          "pan_num": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "ab_account_id": null
+        },
+        {
+          "vendor_id": 3,
+          "name": "绿洲日用品供应商（演示）",
+          "phone": null,
+          "email": "vendor3@example.invalid",
+          "address": "虚构示范园区",
+          "pan_num": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "ab_account_id": null
+        },
+        {
+          "vendor_id": 4,
+          "name": "晴空文创供应商（演示）",
+          "phone": null,
+          "email": "vendor4@example.invalid",
+          "address": "虚构示范园区",
+          "pan_num": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "ab_account_id": null
+        }
+      ]
+    },
+    "customer": {
+      "primary_key": "customer_id",
+      "rows": [
+        {
+          "customer_id": 1,
+          "name": "云栖工作室（演示）",
+          "phone": null,
+          "email": "customer1@example.invalid",
+          "address": "虚构演示地址",
+          "pan_num": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "ab_account_id": null
+        },
+        {
+          "customer_id": 2,
+          "name": "星桥科技（演示）",
+          "phone": null,
+          "email": "customer2@example.invalid",
+          "address": "虚构演示地址",
+          "pan_num": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "ab_account_id": null
+        },
+        {
+          "customer_id": 3,
+          "name": "蓝海设计（演示）",
+          "phone": null,
+          "email": "customer3@example.invalid",
+          "address": "虚构演示地址",
+          "pan_num": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "ab_account_id": null
+        },
+        {
+          "customer_id": 4,
+          "name": "木棉书店（演示）",
+          "phone": null,
+          "email": "customer4@example.invalid",
+          "address": "虚构演示地址",
+          "pan_num": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "ab_account_id": null
+        },
+        {
+          "customer_id": 5,
+          "name": "小满咖啡馆（演示）",
+          "phone": null,
+          "email": "customer5@example.invalid",
+          "address": "虚构演示地址",
+          "pan_num": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "ab_account_id": null
+        },
+        {
+          "customer_id": 6,
+          "name": "晨光零售（演示）",
+          "phone": null,
+          "email": "customer6@example.invalid",
+          "address": "虚构演示地址",
+          "pan_num": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "ab_account_id": null
+        },
+        {
+          "customer_id": 7,
+          "name": "散客体验账号（演示）",
+          "phone": null,
+          "email": "customer7@example.invalid",
+          "address": "虚构演示地址",
+          "pan_num": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "ab_account_id": null
+        },
+        {
+          "customer_id": 8,
+          "name": "拾光花店（演示）",
+          "phone": null,
+          "email": "customer8@example.invalid",
+          "address": "虚构演示地址",
+          "pan_num": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "ab_account_id": null
+        }
+      ]
+    },
+    "expense_category": {
+      "primary_key": "expense_category_id",
+      "rows": [
+        {
+          "expense_category_id": 1,
+          "name": "场地租金",
+          "comment": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "expense_category_id": 2,
+          "name": "物流运费",
+          "comment": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "expense_category_id": 3,
+          "name": "营销推广",
+          "comment": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "expense_category_id": 4,
+          "name": "办公耗材",
+          "comment": null,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        }
+      ]
+    },
+    "purchase": {
+      "primary_key": "purchase_id",
+      "rows": [
+        {
+          "purchase_id": 1,
+          "vendor_id": 1,
+          "created_at": "2026-11-25 10:00:00",
+          "updated_at": "2026-11-25 10:00:00",
+          "payment_status": "paid",
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "purchase_date": "2026-11-25"
+        },
+        {
+          "purchase_id": 2,
+          "vendor_id": 2,
+          "created_at": "2026-11-29 10:00:00",
+          "updated_at": "2026-11-29 10:00:00",
+          "payment_status": "paid",
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "purchase_date": "2026-11-29"
+        },
+        {
+          "purchase_id": 3,
+          "vendor_id": 3,
+          "created_at": "2026-12-03 10:00:00",
+          "updated_at": "2026-12-03 10:00:00",
+          "payment_status": "paid",
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "purchase_date": "2026-12-03"
+        },
+        {
+          "purchase_id": 4,
+          "vendor_id": 4,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00",
+          "payment_status": "paid",
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "purchase_date": "2026-12-07"
+        },
+        {
+          "purchase_id": 5,
+          "vendor_id": 1,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00",
+          "payment_status": "paid",
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "purchase_date": "2026-12-11"
+        },
+        {
+          "purchase_id": 6,
+          "vendor_id": 2,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00",
+          "payment_status": "paid",
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "purchase_date": "2026-12-15"
+        },
+        {
+          "purchase_id": 7,
+          "vendor_id": 3,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00",
+          "payment_status": "partially_paid",
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "purchase_date": "2026-12-19"
+        },
+        {
+          "purchase_id": 8,
+          "vendor_id": 4,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00",
+          "payment_status": "pending",
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "purchase_date": "2026-12-23"
+        }
+      ]
+    },
+    "purchase_item": {
+      "primary_key": "purchase_item_id",
+      "rows": [
+        {
+          "purchase_item_id": 1,
+          "purchase_id": 1,
+          "product_id": 1,
+          "quantity": 22,
+          "unit": "pcs",
+          "purchase_price_per_unit": 13,
+          "purchase_price_total": 286,
+          "deleted_at": null,
+          "created_at": "2026-11-25 10:00:00",
+          "updated_at": "2026-11-25 10:00:00"
+        },
+        {
+          "purchase_item_id": 2,
+          "purchase_id": 1,
+          "product_id": 2,
+          "quantity": 23,
+          "unit": "pcs",
+          "purchase_price_per_unit": 7,
+          "purchase_price_total": 161,
+          "deleted_at": null,
+          "created_at": "2026-11-25 10:00:00",
+          "updated_at": "2026-11-25 10:00:00"
+        },
+        {
+          "purchase_item_id": 3,
+          "purchase_id": 1,
+          "product_id": 3,
+          "quantity": 26,
+          "unit": "pcs",
+          "purchase_price_per_unit": 46,
+          "purchase_price_total": 1196,
+          "deleted_at": null,
+          "created_at": "2026-11-25 10:00:00",
+          "updated_at": "2026-11-25 10:00:00"
+        },
+        {
+          "purchase_item_id": 4,
+          "purchase_id": 2,
+          "product_id": 4,
+          "quantity": 18,
+          "unit": "pcs",
+          "purchase_price_per_unit": 12,
+          "purchase_price_total": 216,
+          "deleted_at": null,
+          "created_at": "2026-11-29 10:00:00",
+          "updated_at": "2026-11-29 10:00:00"
+        },
+        {
+          "purchase_item_id": 5,
+          "purchase_id": 2,
+          "product_id": 5,
+          "quantity": 24,
+          "unit": "pcs",
+          "purchase_price_per_unit": 18,
+          "purchase_price_total": 432,
+          "deleted_at": null,
+          "created_at": "2026-11-29 10:00:00",
+          "updated_at": "2026-11-29 10:00:00"
+        },
+        {
+          "purchase_item_id": 6,
+          "purchase_id": 2,
+          "product_id": 6,
+          "quantity": 29,
+          "unit": "pcs",
+          "purchase_price_per_unit": 6,
+          "purchase_price_total": 174,
+          "deleted_at": null,
+          "created_at": "2026-11-29 10:00:00",
+          "updated_at": "2026-11-29 10:00:00"
+        },
+        {
+          "purchase_item_id": 7,
+          "purchase_id": 3,
+          "product_id": 7,
+          "quantity": 28,
+          "unit": "pcs",
+          "purchase_price_per_unit": 15,
+          "purchase_price_total": 420,
+          "deleted_at": null,
+          "created_at": "2026-12-03 10:00:00",
+          "updated_at": "2026-12-03 10:00:00"
+        },
+        {
+          "purchase_item_id": 8,
+          "purchase_id": 3,
+          "product_id": 8,
+          "quantity": 15,
+          "unit": "pcs",
+          "purchase_price_per_unit": 48,
+          "purchase_price_total": 720,
+          "deleted_at": null,
+          "created_at": "2026-12-03 10:00:00",
+          "updated_at": "2026-12-03 10:00:00"
+        },
+        {
+          "purchase_item_id": 9,
+          "purchase_id": 3,
+          "product_id": 9,
+          "quantity": 29,
+          "unit": "pcs",
+          "purchase_price_per_unit": 16,
+          "purchase_price_total": 464,
+          "deleted_at": null,
+          "created_at": "2026-12-03 10:00:00",
+          "updated_at": "2026-12-03 10:00:00"
+        },
+        {
+          "purchase_item_id": 10,
+          "purchase_id": 4,
+          "product_id": 10,
+          "quantity": 12,
+          "unit": "pcs",
+          "purchase_price_per_unit": 12,
+          "purchase_price_total": 144,
+          "deleted_at": null,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "purchase_item_id": 11,
+          "purchase_id": 4,
+          "product_id": 12,
+          "quantity": 22,
+          "unit": "pcs",
+          "purchase_price_per_unit": 65,
+          "purchase_price_total": 1430,
+          "deleted_at": null,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "purchase_item_id": 12,
+          "purchase_id": 5,
+          "product_id": 1,
+          "quantity": 12,
+          "unit": "pcs",
+          "purchase_price_per_unit": 13,
+          "purchase_price_total": 156,
+          "deleted_at": null,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00"
+        },
+        {
+          "purchase_item_id": 13,
+          "purchase_id": 5,
+          "product_id": 2,
+          "quantity": 15,
+          "unit": "pcs",
+          "purchase_price_per_unit": 7,
+          "purchase_price_total": 105,
+          "deleted_at": null,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00"
+        },
+        {
+          "purchase_item_id": 14,
+          "purchase_id": 5,
+          "product_id": 3,
+          "quantity": 14,
+          "unit": "pcs",
+          "purchase_price_per_unit": 46,
+          "purchase_price_total": 644,
+          "deleted_at": null,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00"
+        },
+        {
+          "purchase_item_id": 15,
+          "purchase_id": 6,
+          "product_id": 4,
+          "quantity": 23,
+          "unit": "pcs",
+          "purchase_price_per_unit": 12,
+          "purchase_price_total": 276,
+          "deleted_at": null,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "purchase_item_id": 16,
+          "purchase_id": 6,
+          "product_id": 5,
+          "quantity": 23,
+          "unit": "pcs",
+          "purchase_price_per_unit": 18,
+          "purchase_price_total": 414,
+          "deleted_at": null,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "purchase_item_id": 17,
+          "purchase_id": 6,
+          "product_id": 6,
+          "quantity": 20,
+          "unit": "pcs",
+          "purchase_price_per_unit": 6,
+          "purchase_price_total": 120,
+          "deleted_at": null,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "purchase_item_id": 18,
+          "purchase_id": 7,
+          "product_id": 7,
+          "quantity": 24,
+          "unit": "pcs",
+          "purchase_price_per_unit": 15,
+          "purchase_price_total": 360,
+          "deleted_at": null,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "purchase_item_id": 19,
+          "purchase_id": 7,
+          "product_id": 8,
+          "quantity": 23,
+          "unit": "pcs",
+          "purchase_price_per_unit": 48,
+          "purchase_price_total": 1104,
+          "deleted_at": null,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "purchase_item_id": 20,
+          "purchase_id": 7,
+          "product_id": 9,
+          "quantity": 14,
+          "unit": "pcs",
+          "purchase_price_per_unit": 16,
+          "purchase_price_total": 224,
+          "deleted_at": null,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "purchase_item_id": 21,
+          "purchase_id": 8,
+          "product_id": 10,
+          "quantity": 17,
+          "unit": "pcs",
+          "purchase_price_per_unit": 12,
+          "purchase_price_total": 204,
+          "deleted_at": null,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00"
+        },
+        {
+          "purchase_item_id": 22,
+          "purchase_id": 8,
+          "product_id": 12,
+          "quantity": 24,
+          "unit": "pcs",
+          "purchase_price_per_unit": 65,
+          "purchase_price_total": 1560,
+          "deleted_at": null,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00"
+        }
+      ]
+    },
+    "purchase_payment": {
+      "primary_key": "purchase_payment_id",
+      "rows": [
+        {
+          "purchase_payment_id": 1,
+          "payment_date": "2026-11-25",
+          "purchase_id": 1,
+          "purchase_payment_type_id": 1,
+          "amount": 1643,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-11-25 10:00:00",
+          "updated_at": "2026-11-25 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "purchase_payment_id": 2,
+          "payment_date": "2026-11-29",
+          "purchase_id": 2,
+          "purchase_payment_type_id": 2,
+          "amount": 822,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-11-29 10:00:00",
+          "updated_at": "2026-11-29 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "purchase_payment_id": 3,
+          "payment_date": "2026-12-03",
+          "purchase_id": 3,
+          "purchase_payment_type_id": 3,
+          "amount": 1604,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-03 10:00:00",
+          "updated_at": "2026-12-03 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "purchase_payment_id": 4,
+          "payment_date": "2026-12-07",
+          "purchase_id": 4,
+          "purchase_payment_type_id": 1,
+          "amount": 1574,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "purchase_payment_id": 5,
+          "payment_date": "2026-12-11",
+          "purchase_id": 5,
+          "purchase_payment_type_id": 2,
+          "amount": 905,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "purchase_payment_id": 6,
+          "payment_date": "2026-12-15",
+          "purchase_id": 6,
+          "purchase_payment_type_id": 3,
+          "amount": 810,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "purchase_payment_id": 7,
+          "payment_date": "2026-12-19",
+          "purchase_id": 7,
+          "purchase_payment_type_id": 1,
+          "amount": 844,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        }
+      ]
+    },
+    "sale_invoice": {
+      "primary_key": "sale_invoice_id",
+      "rows": [
+        {
+          "sale_invoice_id": 1,
+          "sale_invoice_date": "2026-12-07",
+          "customer_id": 1,
+          "seat_table_booking_id": null,
+          "total_amount": 265,
+          "payment_status": "paid",
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 2,
+          "sale_invoice_date": "2026-12-08",
+          "customer_id": 2,
+          "seat_table_booking_id": null,
+          "total_amount": 113,
+          "payment_status": "paid",
+          "created_at": "2026-12-08 10:00:00",
+          "updated_at": "2026-12-08 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 3,
+          "sale_invoice_date": "2026-12-09",
+          "customer_id": 3,
+          "seat_table_booking_id": null,
+          "total_amount": 460,
+          "payment_status": "paid",
+          "created_at": "2026-12-09 10:00:00",
+          "updated_at": "2026-12-09 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 4,
+          "sale_invoice_date": "2026-12-10",
+          "customer_id": 4,
+          "seat_table_booking_id": null,
+          "total_amount": 155,
+          "payment_status": "partially_paid",
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 5,
+          "sale_invoice_date": "2026-12-11",
+          "customer_id": 5,
+          "seat_table_booking_id": null,
+          "total_amount": 685,
+          "payment_status": "pending",
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 6,
+          "sale_invoice_date": "2026-12-12",
+          "customer_id": 6,
+          "seat_table_booking_id": null,
+          "total_amount": 236,
+          "payment_status": "paid",
+          "created_at": "2026-12-12 10:00:00",
+          "updated_at": "2026-12-12 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 7,
+          "sale_invoice_date": "2026-12-13",
+          "customer_id": 7,
+          "seat_table_booking_id": null,
+          "total_amount": 163,
+          "payment_status": "paid",
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 8,
+          "sale_invoice_date": "2026-12-14",
+          "customer_id": 8,
+          "seat_table_booking_id": null,
+          "total_amount": 57,
+          "payment_status": "paid",
+          "created_at": "2026-12-14 10:00:00",
+          "updated_at": "2026-12-14 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 9,
+          "sale_invoice_date": "2026-12-15",
+          "customer_id": 1,
+          "seat_table_booking_id": null,
+          "total_amount": 120,
+          "payment_status": "partially_paid",
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 10,
+          "sale_invoice_date": "2026-12-16",
+          "customer_id": 2,
+          "seat_table_booking_id": null,
+          "total_amount": 268,
+          "payment_status": "pending",
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 11,
+          "sale_invoice_date": "2026-12-17",
+          "customer_id": 3,
+          "seat_table_booking_id": null,
+          "total_amount": 496,
+          "payment_status": "paid",
+          "created_at": "2026-12-17 10:00:00",
+          "updated_at": "2026-12-17 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 12,
+          "sale_invoice_date": "2026-12-18",
+          "customer_id": 4,
+          "seat_table_booking_id": null,
+          "total_amount": 115,
+          "payment_status": "paid",
+          "created_at": "2026-12-18 10:00:00",
+          "updated_at": "2026-12-18 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 13,
+          "sale_invoice_date": "2026-12-19",
+          "customer_id": 5,
+          "seat_table_booking_id": null,
+          "total_amount": 323,
+          "payment_status": "paid",
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 14,
+          "sale_invoice_date": "2026-12-20",
+          "customer_id": 6,
+          "seat_table_booking_id": null,
+          "total_amount": 299,
+          "payment_status": "partially_paid",
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 15,
+          "sale_invoice_date": "2026-12-21",
+          "customer_id": 7,
+          "seat_table_booking_id": null,
+          "total_amount": 257,
+          "payment_status": "pending",
+          "created_at": "2026-12-21 10:00:00",
+          "updated_at": "2026-12-21 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 16,
+          "sale_invoice_date": "2026-12-22",
+          "customer_id": 8,
+          "seat_table_booking_id": null,
+          "total_amount": 120,
+          "payment_status": "paid",
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 17,
+          "sale_invoice_date": "2026-12-23",
+          "customer_id": 1,
+          "seat_table_booking_id": null,
+          "total_amount": 643,
+          "payment_status": "paid",
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 18,
+          "sale_invoice_date": "2026-12-24",
+          "customer_id": 2,
+          "seat_table_booking_id": null,
+          "total_amount": 374,
+          "payment_status": "paid",
+          "created_at": "2026-12-24 10:00:00",
+          "updated_at": "2026-12-24 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 19,
+          "sale_invoice_date": "2026-12-25",
+          "customer_id": 3,
+          "seat_table_booking_id": null,
+          "total_amount": 244,
+          "payment_status": "partially_paid",
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 20,
+          "sale_invoice_date": "2026-12-26",
+          "customer_id": 4,
+          "seat_table_booking_id": null,
+          "total_amount": 111,
+          "payment_status": "pending",
+          "created_at": "2026-12-26 10:00:00",
+          "updated_at": "2026-12-26 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 21,
+          "sale_invoice_date": "2026-12-27",
+          "customer_id": 5,
+          "seat_table_booking_id": null,
+          "total_amount": 213,
+          "payment_status": "paid",
+          "created_at": "2026-12-27 10:00:00",
+          "updated_at": "2026-12-27 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 22,
+          "sale_invoice_date": "2026-12-28",
+          "customer_id": 6,
+          "seat_table_booking_id": null,
+          "total_amount": 785,
+          "payment_status": "paid",
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 23,
+          "sale_invoice_date": "2026-12-29",
+          "customer_id": 7,
+          "seat_table_booking_id": null,
+          "total_amount": 201,
+          "payment_status": "paid",
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        },
+        {
+          "sale_invoice_id": 24,
+          "sale_invoice_date": "2026-12-30",
+          "customer_id": 8,
+          "seat_table_booking_id": null,
+          "total_amount": 115,
+          "payment_status": "partially_paid",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "takeaway_id": null,
+          "deleted_at": null,
+          "delete_reason": null,
+          "creator_id": 1,
+          "creation_status": "closed"
+        }
+      ]
+    },
+    "sale_invoice_item": {
+      "primary_key": "sale_invoice_item_id",
+      "rows": [
+        {
+          "sale_invoice_item_id": 1,
+          "sale_invoice_id": 1,
+          "product_id": 7,
+          "quantity": 3,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 39,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 2,
+          "sale_invoice_id": 1,
+          "product_id": 1,
+          "quantity": 3,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 28,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 3,
+          "sale_invoice_id": 1,
+          "product_id": 10,
+          "quantity": 2,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 32,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 4,
+          "sale_invoice_id": 2,
+          "product_id": 2,
+          "quantity": 1,
+          "created_at": "2026-12-08 10:00:00",
+          "updated_at": "2026-12-08 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 18,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 5,
+          "sale_invoice_id": 2,
+          "product_id": 11,
+          "quantity": 5,
+          "created_at": "2026-12-08 10:00:00",
+          "updated_at": "2026-12-08 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 19,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 6,
+          "sale_invoice_id": 3,
+          "product_id": 6,
+          "quantity": 1,
+          "created_at": "2026-12-09 10:00:00",
+          "updated_at": "2026-12-09 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 15,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 7,
+          "sale_invoice_id": 3,
+          "product_id": 8,
+          "quantity": 5,
+          "created_at": "2026-12-09 10:00:00",
+          "updated_at": "2026-12-09 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 89,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 8,
+          "sale_invoice_id": 4,
+          "product_id": 6,
+          "quantity": 1,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 15,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 9,
+          "sale_invoice_id": 4,
+          "product_id": 9,
+          "quantity": 4,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 35,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 10,
+          "sale_invoice_id": 5,
+          "product_id": 12,
+          "quantity": 4,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 129,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 11,
+          "sale_invoice_id": 5,
+          "product_id": 10,
+          "quantity": 2,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 32,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 12,
+          "sale_invoice_id": 5,
+          "product_id": 9,
+          "quantity": 3,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 35,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 13,
+          "sale_invoice_id": 6,
+          "product_id": 5,
+          "quantity": 3,
+          "created_at": "2026-12-12 10:00:00",
+          "updated_at": "2026-12-12 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 36,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 14,
+          "sale_invoice_id": 6,
+          "product_id": 10,
+          "quantity": 4,
+          "created_at": "2026-12-12 10:00:00",
+          "updated_at": "2026-12-12 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 32,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 15,
+          "sale_invoice_id": 7,
+          "product_id": 9,
+          "quantity": 1,
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 35,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 16,
+          "sale_invoice_id": 7,
+          "product_id": 10,
+          "quantity": 4,
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 32,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 17,
+          "sale_invoice_id": 8,
+          "product_id": 4,
+          "quantity": 1,
+          "created_at": "2026-12-14 10:00:00",
+          "updated_at": "2026-12-14 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 25,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 18,
+          "sale_invoice_id": 8,
+          "product_id": 10,
+          "quantity": 1,
+          "created_at": "2026-12-14 10:00:00",
+          "updated_at": "2026-12-14 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 32,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 19,
+          "sale_invoice_id": 9,
+          "product_id": 10,
+          "quantity": 1,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 32,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 20,
+          "sale_invoice_id": 9,
+          "product_id": 11,
+          "quantity": 2,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 19,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 21,
+          "sale_invoice_id": 9,
+          "product_id": 4,
+          "quantity": 2,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 25,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 22,
+          "sale_invoice_id": 10,
+          "product_id": 10,
+          "quantity": 4,
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 32,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 23,
+          "sale_invoice_id": 10,
+          "product_id": 9,
+          "quantity": 4,
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 35,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 24,
+          "sale_invoice_id": 11,
+          "product_id": 3,
+          "quantity": 5,
+          "created_at": "2026-12-17 10:00:00",
+          "updated_at": "2026-12-17 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 88,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 25,
+          "sale_invoice_id": 11,
+          "product_id": 1,
+          "quantity": 2,
+          "created_at": "2026-12-17 10:00:00",
+          "updated_at": "2026-12-17 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 28,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 26,
+          "sale_invoice_id": 12,
+          "product_id": 9,
+          "quantity": 2,
+          "created_at": "2026-12-18 10:00:00",
+          "updated_at": "2026-12-18 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 35,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 27,
+          "sale_invoice_id": 12,
+          "product_id": 6,
+          "quantity": 3,
+          "created_at": "2026-12-18 10:00:00",
+          "updated_at": "2026-12-18 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 15,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 28,
+          "sale_invoice_id": 13,
+          "product_id": 5,
+          "quantity": 3,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 36,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 29,
+          "sale_invoice_id": 13,
+          "product_id": 7,
+          "quantity": 1,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 39,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 30,
+          "sale_invoice_id": 13,
+          "product_id": 3,
+          "quantity": 2,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 88,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 31,
+          "sale_invoice_id": 14,
+          "product_id": 9,
+          "quantity": 1,
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 35,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 32,
+          "sale_invoice_id": 14,
+          "product_id": 3,
+          "quantity": 3,
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 88,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 33,
+          "sale_invoice_id": 15,
+          "product_id": 10,
+          "quantity": 4,
+          "created_at": "2026-12-21 10:00:00",
+          "updated_at": "2026-12-21 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 32,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 34,
+          "sale_invoice_id": 15,
+          "product_id": 12,
+          "quantity": 1,
+          "created_at": "2026-12-21 10:00:00",
+          "updated_at": "2026-12-21 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 129,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 35,
+          "sale_invoice_id": 16,
+          "product_id": 9,
+          "quantity": 2,
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 35,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 36,
+          "sale_invoice_id": 16,
+          "product_id": 4,
+          "quantity": 2,
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 25,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 37,
+          "sale_invoice_id": 17,
+          "product_id": 6,
+          "quantity": 5,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 15,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 38,
+          "sale_invoice_id": 17,
+          "product_id": 10,
+          "quantity": 4,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 32,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 39,
+          "sale_invoice_id": 17,
+          "product_id": 3,
+          "quantity": 5,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 88,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 40,
+          "sale_invoice_id": 18,
+          "product_id": 8,
+          "quantity": 4,
+          "created_at": "2026-12-24 10:00:00",
+          "updated_at": "2026-12-24 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 89,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 41,
+          "sale_invoice_id": 18,
+          "product_id": 2,
+          "quantity": 1,
+          "created_at": "2026-12-24 10:00:00",
+          "updated_at": "2026-12-24 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 18,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 42,
+          "sale_invoice_id": 19,
+          "product_id": 5,
+          "quantity": 5,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 36,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 43,
+          "sale_invoice_id": 19,
+          "product_id": 10,
+          "quantity": 2,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 32,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 44,
+          "sale_invoice_id": 20,
+          "product_id": 5,
+          "quantity": 2,
+          "created_at": "2026-12-26 10:00:00",
+          "updated_at": "2026-12-26 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 36,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 45,
+          "sale_invoice_id": 20,
+          "product_id": 7,
+          "quantity": 1,
+          "created_at": "2026-12-26 10:00:00",
+          "updated_at": "2026-12-26 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 39,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 46,
+          "sale_invoice_id": 21,
+          "product_id": 9,
+          "quantity": 3,
+          "created_at": "2026-12-27 10:00:00",
+          "updated_at": "2026-12-27 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 35,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 47,
+          "sale_invoice_id": 21,
+          "product_id": 10,
+          "quantity": 1,
+          "created_at": "2026-12-27 10:00:00",
+          "updated_at": "2026-12-27 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 32,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 48,
+          "sale_invoice_id": 21,
+          "product_id": 11,
+          "quantity": 4,
+          "created_at": "2026-12-27 10:00:00",
+          "updated_at": "2026-12-27 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 19,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 49,
+          "sale_invoice_id": 22,
+          "product_id": 12,
+          "quantity": 5,
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 129,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 50,
+          "sale_invoice_id": 22,
+          "product_id": 9,
+          "quantity": 4,
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 35,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 51,
+          "sale_invoice_id": 23,
+          "product_id": 8,
+          "quantity": 1,
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 89,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 52,
+          "sale_invoice_id": 23,
+          "product_id": 1,
+          "quantity": 4,
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 28,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 53,
+          "sale_invoice_id": 24,
+          "product_id": 6,
+          "quantity": 1,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 15,
+          "unit": "pcs"
+        },
+        {
+          "sale_invoice_item_id": 54,
+          "sale_invoice_id": 24,
+          "product_id": 4,
+          "quantity": 4,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null,
+          "price_per_unit": 25,
+          "unit": "pcs"
+        }
+      ]
+    },
+    "sale_invoice_payment": {
+      "primary_key": "sale_invoice_payment_id",
+      "rows": [
+        {
+          "sale_invoice_payment_id": 1,
+          "payment_date": "2026-12-07",
+          "sale_invoice_id": 1,
+          "amount": 265,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00",
+          "sale_invoice_payment_type_id": 1,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 2,
+          "payment_date": "2026-12-08",
+          "sale_invoice_id": 2,
+          "amount": 113,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-08 10:00:00",
+          "updated_at": "2026-12-08 10:00:00",
+          "sale_invoice_payment_type_id": 2,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 3,
+          "payment_date": "2026-12-09",
+          "sale_invoice_id": 3,
+          "amount": 460,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-09 10:00:00",
+          "updated_at": "2026-12-09 10:00:00",
+          "sale_invoice_payment_type_id": 3,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 4,
+          "payment_date": "2026-12-10",
+          "sale_invoice_id": 4,
+          "amount": 77,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00",
+          "sale_invoice_payment_type_id": 1,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 5,
+          "payment_date": "2026-12-12",
+          "sale_invoice_id": 6,
+          "amount": 236,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-12 10:00:00",
+          "updated_at": "2026-12-12 10:00:00",
+          "sale_invoice_payment_type_id": 3,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 6,
+          "payment_date": "2026-12-13",
+          "sale_invoice_id": 7,
+          "amount": 163,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00",
+          "sale_invoice_payment_type_id": 1,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 7,
+          "payment_date": "2026-12-14",
+          "sale_invoice_id": 8,
+          "amount": 57,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-14 10:00:00",
+          "updated_at": "2026-12-14 10:00:00",
+          "sale_invoice_payment_type_id": 2,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 8,
+          "payment_date": "2026-12-15",
+          "sale_invoice_id": 9,
+          "amount": 60,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00",
+          "sale_invoice_payment_type_id": 3,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 9,
+          "payment_date": "2026-12-17",
+          "sale_invoice_id": 11,
+          "amount": 496,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-17 10:00:00",
+          "updated_at": "2026-12-17 10:00:00",
+          "sale_invoice_payment_type_id": 2,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 10,
+          "payment_date": "2026-12-18",
+          "sale_invoice_id": 12,
+          "amount": 115,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-18 10:00:00",
+          "updated_at": "2026-12-18 10:00:00",
+          "sale_invoice_payment_type_id": 3,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 11,
+          "payment_date": "2026-12-19",
+          "sale_invoice_id": 13,
+          "amount": 323,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00",
+          "sale_invoice_payment_type_id": 1,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 12,
+          "payment_date": "2026-12-20",
+          "sale_invoice_id": 14,
+          "amount": 149,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00",
+          "sale_invoice_payment_type_id": 2,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 13,
+          "payment_date": "2026-12-22",
+          "sale_invoice_id": 16,
+          "amount": 120,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00",
+          "sale_invoice_payment_type_id": 1,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 14,
+          "payment_date": "2026-12-23",
+          "sale_invoice_id": 17,
+          "amount": 643,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00",
+          "sale_invoice_payment_type_id": 2,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 15,
+          "payment_date": "2026-12-24",
+          "sale_invoice_id": 18,
+          "amount": 374,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-24 10:00:00",
+          "updated_at": "2026-12-24 10:00:00",
+          "sale_invoice_payment_type_id": 3,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 16,
+          "payment_date": "2026-12-25",
+          "sale_invoice_id": 19,
+          "amount": 122,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00",
+          "sale_invoice_payment_type_id": 1,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 17,
+          "payment_date": "2026-12-27",
+          "sale_invoice_id": 21,
+          "amount": 213,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-27 10:00:00",
+          "updated_at": "2026-12-27 10:00:00",
+          "sale_invoice_payment_type_id": 3,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 18,
+          "payment_date": "2026-12-28",
+          "sale_invoice_id": 22,
+          "amount": 785,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00",
+          "sale_invoice_payment_type_id": 1,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 19,
+          "payment_date": "2026-12-29",
+          "sale_invoice_id": 23,
+          "amount": 201,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00",
+          "sale_invoice_payment_type_id": 2,
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "sale_invoice_payment_id": 20,
+          "payment_date": "2026-12-30",
+          "sale_invoice_id": 24,
+          "amount": 57,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "sale_invoice_payment_type_id": 3,
+          "deleted_at": null,
+          "delete_reason": null
+        }
+      ]
+    },
+    "expense": {
+      "primary_key": "expense_id",
+      "rows": [
+        {
+          "expense_id": 1,
+          "date": "2026-12-04",
+          "amount": 1800,
+          "created_at": "2026-12-04 10:00:00",
+          "updated_at": "2026-12-04 10:00:00",
+          "comment": "月度门店租金",
+          "payment_status": "paid",
+          "vendor_id": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_id": 2,
+          "date": "2026-12-07",
+          "amount": 260,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00",
+          "comment": "仓储运输",
+          "payment_status": "paid",
+          "vendor_id": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_id": 3,
+          "date": "2026-12-10",
+          "amount": 320,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00",
+          "comment": "商品促销物料",
+          "payment_status": "paid",
+          "vendor_id": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_id": 4,
+          "date": "2026-12-13",
+          "amount": 95,
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00",
+          "comment": "打印纸与标签",
+          "payment_status": "paid",
+          "vendor_id": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_id": 5,
+          "date": "2026-12-16",
+          "amount": 180,
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00",
+          "comment": "同城配送",
+          "payment_status": "paid",
+          "vendor_id": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_id": 6,
+          "date": "2026-12-19",
+          "amount": 420,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00",
+          "comment": "会员活动",
+          "payment_status": "paid",
+          "vendor_id": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_id": 7,
+          "date": "2026-12-22",
+          "amount": 120,
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00",
+          "comment": "快递包材",
+          "payment_status": "paid",
+          "vendor_id": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_id": 8,
+          "date": "2026-12-25",
+          "amount": 160,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00",
+          "comment": "办公网络",
+          "payment_status": "pending",
+          "vendor_id": null,
+          "creator_id": 1,
+          "creation_status": "created",
+          "deleted_at": null,
+          "delete_reason": null
+        }
+      ]
+    },
+    "expense_item": {
+      "primary_key": "expense_item_id",
+      "rows": [
+        {
+          "expense_item_id": 1,
+          "expense_id": 1,
+          "expense_category_id": 1,
+          "name": "月度门店租金",
+          "amount": 1800,
+          "created_at": "2026-12-04 10:00:00",
+          "updated_at": "2026-12-04 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_item_id": 2,
+          "expense_id": 2,
+          "expense_category_id": 2,
+          "name": "仓储运输",
+          "amount": 260,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_item_id": 3,
+          "expense_id": 3,
+          "expense_category_id": 3,
+          "name": "商品促销物料",
+          "amount": 320,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_item_id": 4,
+          "expense_id": 4,
+          "expense_category_id": 4,
+          "name": "打印纸与标签",
+          "amount": 95,
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_item_id": 5,
+          "expense_id": 5,
+          "expense_category_id": 1,
+          "name": "同城配送",
+          "amount": 180,
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_item_id": 6,
+          "expense_id": 6,
+          "expense_category_id": 2,
+          "name": "会员活动",
+          "amount": 420,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_item_id": 7,
+          "expense_id": 7,
+          "expense_category_id": 3,
+          "name": "快递包材",
+          "amount": 120,
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_item_id": 8,
+          "expense_id": 8,
+          "expense_category_id": 4,
+          "name": "办公网络",
+          "amount": 160,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        }
+      ]
+    },
+    "expense_payment": {
+      "primary_key": "expense_payment_id",
+      "rows": [
+        {
+          "expense_payment_id": 1,
+          "payment_date": "2026-12-04",
+          "expense_id": 1,
+          "expense_payment_type_id": 1,
+          "amount": 1800,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-04 10:00:00",
+          "updated_at": "2026-12-04 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_payment_id": 2,
+          "payment_date": "2026-12-07",
+          "expense_id": 2,
+          "expense_payment_type_id": 2,
+          "amount": 260,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_payment_id": 3,
+          "payment_date": "2026-12-10",
+          "expense_id": 3,
+          "expense_payment_type_id": 3,
+          "amount": 320,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_payment_id": 4,
+          "payment_date": "2026-12-13",
+          "expense_id": 4,
+          "expense_payment_type_id": 1,
+          "amount": 95,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_payment_id": 5,
+          "payment_date": "2026-12-16",
+          "expense_id": 5,
+          "expense_payment_type_id": 2,
+          "amount": 180,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_payment_id": 6,
+          "payment_date": "2026-12-19",
+          "expense_id": 6,
+          "expense_payment_type_id": 3,
+          "amount": 420,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        },
+        {
+          "expense_payment_id": 7,
+          "payment_date": "2026-12-22",
+          "expense_id": 7,
+          "expense_payment_type_id": 1,
+          "amount": 120,
+          "deposited_by": "演示管理员",
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00",
+          "deleted_at": null,
+          "delete_reason": null
+        }
+      ]
+    },
+    "website_order": {
+      "primary_key": "website_order_id",
+      "rows": [
+        {
+          "website_order_id": 1,
+          "product_id": null,
+          "phone": "DEMO-100",
+          "address": "虚构配送点 1",
+          "status": "new",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "website_order_id": 2,
+          "product_id": null,
+          "phone": "DEMO-101",
+          "address": "虚构配送点 2",
+          "status": "new",
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00"
+        },
+        {
+          "website_order_id": 3,
+          "product_id": null,
+          "phone": "DEMO-102",
+          "address": "虚构配送点 3",
+          "status": "open",
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00"
+        },
+        {
+          "website_order_id": 4,
+          "product_id": null,
+          "phone": "DEMO-103",
+          "address": "虚构配送点 4",
+          "status": "open",
+          "created_at": "2026-12-27 10:00:00",
+          "updated_at": "2026-12-27 10:00:00"
+        },
+        {
+          "website_order_id": 5,
+          "product_id": null,
+          "phone": "DEMO-104",
+          "address": "虚构配送点 5",
+          "status": "delivered",
+          "created_at": "2026-12-26 10:00:00",
+          "updated_at": "2026-12-26 10:00:00"
+        },
+        {
+          "website_order_id": 6,
+          "product_id": null,
+          "phone": "DEMO-105",
+          "address": "虚构配送点 6",
+          "status": "rejected",
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        }
+      ]
+    },
+    "website_order_item": {
+      "primary_key": "website_order_item_id",
+      "rows": [
+        {
+          "website_order_item_id": 1,
+          "website_order_id": 1,
+          "product_id": 9,
+          "quantity": 3,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "website_order_item_id": 2,
+          "website_order_id": 1,
+          "product_id": 3,
+          "quantity": 1,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "website_order_item_id": 3,
+          "website_order_id": 2,
+          "product_id": 8,
+          "quantity": 2,
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00"
+        },
+        {
+          "website_order_item_id": 4,
+          "website_order_id": 2,
+          "product_id": 6,
+          "quantity": 3,
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00"
+        },
+        {
+          "website_order_item_id": 5,
+          "website_order_id": 3,
+          "product_id": 1,
+          "quantity": 1,
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00"
+        },
+        {
+          "website_order_item_id": 6,
+          "website_order_id": 3,
+          "product_id": 6,
+          "quantity": 1,
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00"
+        },
+        {
+          "website_order_item_id": 7,
+          "website_order_id": 4,
+          "product_id": 2,
+          "quantity": 2,
+          "created_at": "2026-12-27 10:00:00",
+          "updated_at": "2026-12-27 10:00:00"
+        },
+        {
+          "website_order_item_id": 8,
+          "website_order_id": 4,
+          "product_id": 9,
+          "quantity": 2,
+          "created_at": "2026-12-27 10:00:00",
+          "updated_at": "2026-12-27 10:00:00"
+        },
+        {
+          "website_order_item_id": 9,
+          "website_order_id": 5,
+          "product_id": 2,
+          "quantity": 3,
+          "created_at": "2026-12-26 10:00:00",
+          "updated_at": "2026-12-26 10:00:00"
+        },
+        {
+          "website_order_item_id": 10,
+          "website_order_id": 5,
+          "product_id": 5,
+          "quantity": 2,
+          "created_at": "2026-12-26 10:00:00",
+          "updated_at": "2026-12-26 10:00:00"
+        },
+        {
+          "website_order_item_id": 11,
+          "website_order_id": 6,
+          "product_id": 7,
+          "quantity": 3,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        },
+        {
+          "website_order_item_id": 12,
+          "website_order_id": 6,
+          "product_id": 1,
+          "quantity": 1,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        }
+      ]
+    },
+    "todo": {
+      "primary_key": "todo_id",
+      "rows": [
+        {
+          "todo_id": 1,
+          "title": "复核待收款销售单",
+          "description": "星禾优选虚拟企业演示任务",
+          "status": "pending",
+          "creator_id": 1,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "due_date": "2026-12-31",
+          "priority": "high",
+          "assigned_to_id": 1
+        },
+        {
+          "todo_id": 2,
+          "title": "低库存商品补货",
+          "description": "星禾优选虚拟企业演示任务",
+          "status": "progress",
+          "creator_id": 1,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "due_date": "2027-01-01",
+          "priority": "high",
+          "assigned_to_id": 1
+        },
+        {
+          "todo_id": 3,
+          "title": "核对供应商采购余额",
+          "description": "星禾优选虚拟企业演示任务",
+          "status": "pending",
+          "creator_id": 1,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "due_date": "2027-01-02",
+          "priority": "medium",
+          "assigned_to_id": 1
+        },
+        {
+          "todo_id": 4,
+          "title": "维护线上商品信息",
+          "description": "星禾优选虚拟企业演示任务",
+          "status": "progress",
+          "creator_id": 1,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "due_date": "2027-01-03",
+          "priority": "medium",
+          "assigned_to_id": 1
+        },
+        {
+          "todo_id": 5,
+          "title": "准备月度运营汇报",
+          "description": "星禾优选虚拟企业演示任务",
+          "status": "done",
+          "creator_id": 1,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "due_date": "2027-01-04",
+          "priority": "low",
+          "assigned_to_id": 1
+        }
+      ]
+    },
+    "contact_message": {
+      "primary_key": "contact_message_id",
+      "rows": [
+        {
+          "contact_message_id": 1,
+          "sender_name": "演示访客甲",
+          "sender_email": "visitor1@example.invalid",
+          "sender_phone": "DEMO-200",
+          "message": "想了解礼品套装的采购折扣",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "status": "new"
+        },
+        {
+          "contact_message_id": 2,
+          "sender_name": "演示访客乙",
+          "sender_email": "visitor2@example.invalid",
+          "sender_phone": "DEMO-201",
+          "message": "请问咖啡豆什么时候补货？",
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00",
+          "status": "progress"
+        },
+        {
+          "contact_message_id": 3,
+          "sender_name": "演示访客丙",
+          "sender_email": "visitor3@example.invalid",
+          "sender_phone": "DEMO-202",
+          "message": "感谢本次配送服务",
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00",
+          "status": "done"
+        }
+      ]
+    },
+    "webpage": {
+      "primary_key": "webpage_id",
+      "rows": [
+        {
+          "webpage_id": 8,
+          "permalink": "/demo-notice-1",
+          "name": "年末会员优惠活动公告",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00",
+          "is_post": "yes",
+          "featured_image_path": null,
+          "visibility": "public",
+          "creator_id": 1,
+          "website_views": 0,
+          "featured_webpage": "no"
+        },
+        {
+          "webpage_id": 9,
+          "permalink": "/demo-notice-2",
+          "name": "元旦期间配送时间调整",
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00",
+          "is_post": "yes",
+          "featured_image_path": null,
+          "visibility": "public",
+          "creator_id": 1,
+          "website_views": 0,
+          "featured_webpage": "no"
+        },
+        {
+          "webpage_id": 10,
+          "permalink": "/demo-notice-3",
+          "name": "低库存补货提醒",
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00",
+          "is_post": "yes",
+          "featured_image_path": null,
+          "visibility": "public",
+          "creator_id": 1,
+          "website_views": 0,
+          "featured_webpage": "no"
+        }
+      ]
+    },
+    "webpage__webpage_category": {
+      "primary_key": "webpage__webpage_category_id",
+      "rows": [
+        {
+          "webpage__webpage_category_id": 1,
+          "webpage_id": 8,
+          "webpage_category_id": 1,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "webpage__webpage_category_id": 2,
+          "webpage_id": 9,
+          "webpage_category_id": 1,
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00"
+        },
+        {
+          "webpage__webpage_category_id": 3,
+          "webpage_id": 10,
+          "webpage_category_id": 1,
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00"
+        }
+      ]
+    },
+    "journal_entry": {
+      "primary_key": "journal_entry_id",
+      "rows": [
+        {
+          "journal_entry_id": 1,
+          "date": "2026-11-20",
+          "notes": "演示企业初始投入",
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00"
+        },
+        {
+          "journal_entry_id": 2,
+          "date": "2026-11-25",
+          "notes": "采购单 #1 已付款",
+          "created_at": "2026-11-25 10:00:00",
+          "updated_at": "2026-11-25 10:00:00"
+        },
+        {
+          "journal_entry_id": 3,
+          "date": "2026-11-29",
+          "notes": "采购单 #2 已付款",
+          "created_at": "2026-11-29 10:00:00",
+          "updated_at": "2026-11-29 10:00:00"
+        },
+        {
+          "journal_entry_id": 4,
+          "date": "2026-12-03",
+          "notes": "采购单 #3 已付款",
+          "created_at": "2026-12-03 10:00:00",
+          "updated_at": "2026-12-03 10:00:00"
+        },
+        {
+          "journal_entry_id": 5,
+          "date": "2026-12-07",
+          "notes": "采购单 #4 已付款",
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "journal_entry_id": 6,
+          "date": "2026-12-11",
+          "notes": "采购单 #5 已付款",
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00"
+        },
+        {
+          "journal_entry_id": 7,
+          "date": "2026-12-15",
+          "notes": "采购单 #6 已付款",
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "journal_entry_id": 8,
+          "date": "2026-12-19",
+          "notes": "采购单 #7 已付款",
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "journal_entry_id": 9,
+          "date": "2026-12-19",
+          "notes": "采购单 #7 待付款",
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "journal_entry_id": 10,
+          "date": "2026-12-23",
+          "notes": "采购单 #8 待付款",
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00"
+        },
+        {
+          "journal_entry_id": 11,
+          "date": "2026-12-07",
+          "notes": "销售单 #1 已收款",
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "journal_entry_id": 12,
+          "date": "2026-12-08",
+          "notes": "销售单 #2 已收款",
+          "created_at": "2026-12-08 10:00:00",
+          "updated_at": "2026-12-08 10:00:00"
+        },
+        {
+          "journal_entry_id": 13,
+          "date": "2026-12-09",
+          "notes": "销售单 #3 已收款",
+          "created_at": "2026-12-09 10:00:00",
+          "updated_at": "2026-12-09 10:00:00"
+        },
+        {
+          "journal_entry_id": 14,
+          "date": "2026-12-10",
+          "notes": "销售单 #4 已收款",
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "journal_entry_id": 15,
+          "date": "2026-12-10",
+          "notes": "销售单 #4 待收款",
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "journal_entry_id": 16,
+          "date": "2026-12-11",
+          "notes": "销售单 #5 待收款",
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00"
+        },
+        {
+          "journal_entry_id": 17,
+          "date": "2026-12-12",
+          "notes": "销售单 #6 已收款",
+          "created_at": "2026-12-12 10:00:00",
+          "updated_at": "2026-12-12 10:00:00"
+        },
+        {
+          "journal_entry_id": 18,
+          "date": "2026-12-13",
+          "notes": "销售单 #7 已收款",
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00"
+        },
+        {
+          "journal_entry_id": 19,
+          "date": "2026-12-14",
+          "notes": "销售单 #8 已收款",
+          "created_at": "2026-12-14 10:00:00",
+          "updated_at": "2026-12-14 10:00:00"
+        },
+        {
+          "journal_entry_id": 20,
+          "date": "2026-12-15",
+          "notes": "销售单 #9 已收款",
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "journal_entry_id": 21,
+          "date": "2026-12-15",
+          "notes": "销售单 #9 待收款",
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "journal_entry_id": 22,
+          "date": "2026-12-16",
+          "notes": "销售单 #10 待收款",
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00"
+        },
+        {
+          "journal_entry_id": 23,
+          "date": "2026-12-17",
+          "notes": "销售单 #11 已收款",
+          "created_at": "2026-12-17 10:00:00",
+          "updated_at": "2026-12-17 10:00:00"
+        },
+        {
+          "journal_entry_id": 24,
+          "date": "2026-12-18",
+          "notes": "销售单 #12 已收款",
+          "created_at": "2026-12-18 10:00:00",
+          "updated_at": "2026-12-18 10:00:00"
+        },
+        {
+          "journal_entry_id": 25,
+          "date": "2026-12-19",
+          "notes": "销售单 #13 已收款",
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "journal_entry_id": 26,
+          "date": "2026-12-20",
+          "notes": "销售单 #14 已收款",
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00"
+        },
+        {
+          "journal_entry_id": 27,
+          "date": "2026-12-20",
+          "notes": "销售单 #14 待收款",
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00"
+        },
+        {
+          "journal_entry_id": 28,
+          "date": "2026-12-21",
+          "notes": "销售单 #15 待收款",
+          "created_at": "2026-12-21 10:00:00",
+          "updated_at": "2026-12-21 10:00:00"
+        },
+        {
+          "journal_entry_id": 29,
+          "date": "2026-12-22",
+          "notes": "销售单 #16 已收款",
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00"
+        },
+        {
+          "journal_entry_id": 30,
+          "date": "2026-12-23",
+          "notes": "销售单 #17 已收款",
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00"
+        },
+        {
+          "journal_entry_id": 31,
+          "date": "2026-12-24",
+          "notes": "销售单 #18 已收款",
+          "created_at": "2026-12-24 10:00:00",
+          "updated_at": "2026-12-24 10:00:00"
+        },
+        {
+          "journal_entry_id": 32,
+          "date": "2026-12-25",
+          "notes": "销售单 #19 已收款",
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        },
+        {
+          "journal_entry_id": 33,
+          "date": "2026-12-25",
+          "notes": "销售单 #19 待收款",
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        },
+        {
+          "journal_entry_id": 34,
+          "date": "2026-12-26",
+          "notes": "销售单 #20 待收款",
+          "created_at": "2026-12-26 10:00:00",
+          "updated_at": "2026-12-26 10:00:00"
+        },
+        {
+          "journal_entry_id": 35,
+          "date": "2026-12-27",
+          "notes": "销售单 #21 已收款",
+          "created_at": "2026-12-27 10:00:00",
+          "updated_at": "2026-12-27 10:00:00"
+        },
+        {
+          "journal_entry_id": 36,
+          "date": "2026-12-28",
+          "notes": "销售单 #22 已收款",
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00"
+        },
+        {
+          "journal_entry_id": 37,
+          "date": "2026-12-29",
+          "notes": "销售单 #23 已收款",
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00"
+        },
+        {
+          "journal_entry_id": 38,
+          "date": "2026-12-30",
+          "notes": "销售单 #24 已收款",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "journal_entry_id": 39,
+          "date": "2026-12-30",
+          "notes": "销售单 #24 待收款",
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "journal_entry_id": 40,
+          "date": "2026-12-04",
+          "notes": "费用单 #1",
+          "created_at": "2026-12-04 10:00:00",
+          "updated_at": "2026-12-04 10:00:00"
+        },
+        {
+          "journal_entry_id": 41,
+          "date": "2026-12-07",
+          "notes": "费用单 #2",
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "journal_entry_id": 42,
+          "date": "2026-12-10",
+          "notes": "费用单 #3",
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "journal_entry_id": 43,
+          "date": "2026-12-13",
+          "notes": "费用单 #4",
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00"
+        },
+        {
+          "journal_entry_id": 44,
+          "date": "2026-12-16",
+          "notes": "费用单 #5",
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00"
+        },
+        {
+          "journal_entry_id": 45,
+          "date": "2026-12-19",
+          "notes": "费用单 #6",
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "journal_entry_id": 46,
+          "date": "2026-12-22",
+          "notes": "费用单 #7",
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00"
+        },
+        {
+          "journal_entry_id": 47,
+          "date": "2026-12-25",
+          "notes": "费用单 #8",
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        }
+      ]
+    },
+    "journal_entry_item": {
+      "primary_key": "journal_entry_item_id",
+      "rows": [
+        {
+          "journal_entry_item_id": 1,
+          "journal_entry_id": 1,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 15000,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 2,
+          "journal_entry_id": 1,
+          "ab_account_id": 4,
+          "type": "credit",
+          "amount": 15000,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 3,
+          "journal_entry_id": 2,
+          "ab_account_id": 6,
+          "type": "debit",
+          "amount": 1643,
+          "created_at": "2026-11-25 10:00:00",
+          "updated_at": "2026-11-25 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 4,
+          "journal_entry_id": 2,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 1643,
+          "created_at": "2026-11-25 10:00:00",
+          "updated_at": "2026-11-25 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 5,
+          "journal_entry_id": 3,
+          "ab_account_id": 6,
+          "type": "debit",
+          "amount": 822,
+          "created_at": "2026-11-29 10:00:00",
+          "updated_at": "2026-11-29 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 6,
+          "journal_entry_id": 3,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 822,
+          "created_at": "2026-11-29 10:00:00",
+          "updated_at": "2026-11-29 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 7,
+          "journal_entry_id": 4,
+          "ab_account_id": 6,
+          "type": "debit",
+          "amount": 1604,
+          "created_at": "2026-12-03 10:00:00",
+          "updated_at": "2026-12-03 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 8,
+          "journal_entry_id": 4,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 1604,
+          "created_at": "2026-12-03 10:00:00",
+          "updated_at": "2026-12-03 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 9,
+          "journal_entry_id": 5,
+          "ab_account_id": 6,
+          "type": "debit",
+          "amount": 1574,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 10,
+          "journal_entry_id": 5,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 1574,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 11,
+          "journal_entry_id": 6,
+          "ab_account_id": 6,
+          "type": "debit",
+          "amount": 905,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 12,
+          "journal_entry_id": 6,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 905,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 13,
+          "journal_entry_id": 7,
+          "ab_account_id": 6,
+          "type": "debit",
+          "amount": 810,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 14,
+          "journal_entry_id": 7,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 810,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 15,
+          "journal_entry_id": 8,
+          "ab_account_id": 6,
+          "type": "debit",
+          "amount": 844,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 16,
+          "journal_entry_id": 8,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 844,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 17,
+          "journal_entry_id": 9,
+          "ab_account_id": 6,
+          "type": "debit",
+          "amount": 844,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 18,
+          "journal_entry_id": 9,
+          "ab_account_id": 3,
+          "type": "credit",
+          "amount": 844,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 19,
+          "journal_entry_id": 10,
+          "ab_account_id": 6,
+          "type": "debit",
+          "amount": 1764,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 20,
+          "journal_entry_id": 10,
+          "ab_account_id": 3,
+          "type": "credit",
+          "amount": 1764,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 21,
+          "journal_entry_id": 11,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 265,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 22,
+          "journal_entry_id": 11,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 265,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 23,
+          "journal_entry_id": 12,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 113,
+          "created_at": "2026-12-08 10:00:00",
+          "updated_at": "2026-12-08 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 24,
+          "journal_entry_id": 12,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 113,
+          "created_at": "2026-12-08 10:00:00",
+          "updated_at": "2026-12-08 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 25,
+          "journal_entry_id": 13,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 460,
+          "created_at": "2026-12-09 10:00:00",
+          "updated_at": "2026-12-09 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 26,
+          "journal_entry_id": 13,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 460,
+          "created_at": "2026-12-09 10:00:00",
+          "updated_at": "2026-12-09 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 27,
+          "journal_entry_id": 14,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 77,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 28,
+          "journal_entry_id": 14,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 77,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 29,
+          "journal_entry_id": 15,
+          "ab_account_id": 2,
+          "type": "debit",
+          "amount": 78,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 30,
+          "journal_entry_id": 15,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 78,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 31,
+          "journal_entry_id": 16,
+          "ab_account_id": 2,
+          "type": "debit",
+          "amount": 685,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 32,
+          "journal_entry_id": 16,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 685,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 33,
+          "journal_entry_id": 17,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 236,
+          "created_at": "2026-12-12 10:00:00",
+          "updated_at": "2026-12-12 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 34,
+          "journal_entry_id": 17,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 236,
+          "created_at": "2026-12-12 10:00:00",
+          "updated_at": "2026-12-12 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 35,
+          "journal_entry_id": 18,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 163,
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 36,
+          "journal_entry_id": 18,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 163,
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 37,
+          "journal_entry_id": 19,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 57,
+          "created_at": "2026-12-14 10:00:00",
+          "updated_at": "2026-12-14 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 38,
+          "journal_entry_id": 19,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 57,
+          "created_at": "2026-12-14 10:00:00",
+          "updated_at": "2026-12-14 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 39,
+          "journal_entry_id": 20,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 60,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 40,
+          "journal_entry_id": 20,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 60,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 41,
+          "journal_entry_id": 21,
+          "ab_account_id": 2,
+          "type": "debit",
+          "amount": 60,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 42,
+          "journal_entry_id": 21,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 60,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 43,
+          "journal_entry_id": 22,
+          "ab_account_id": 2,
+          "type": "debit",
+          "amount": 268,
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 44,
+          "journal_entry_id": 22,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 268,
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 45,
+          "journal_entry_id": 23,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 496,
+          "created_at": "2026-12-17 10:00:00",
+          "updated_at": "2026-12-17 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 46,
+          "journal_entry_id": 23,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 496,
+          "created_at": "2026-12-17 10:00:00",
+          "updated_at": "2026-12-17 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 47,
+          "journal_entry_id": 24,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 115,
+          "created_at": "2026-12-18 10:00:00",
+          "updated_at": "2026-12-18 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 48,
+          "journal_entry_id": 24,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 115,
+          "created_at": "2026-12-18 10:00:00",
+          "updated_at": "2026-12-18 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 49,
+          "journal_entry_id": 25,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 323,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 50,
+          "journal_entry_id": 25,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 323,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 51,
+          "journal_entry_id": 26,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 149,
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 52,
+          "journal_entry_id": 26,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 149,
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 53,
+          "journal_entry_id": 27,
+          "ab_account_id": 2,
+          "type": "debit",
+          "amount": 150,
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 54,
+          "journal_entry_id": 27,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 150,
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 55,
+          "journal_entry_id": 28,
+          "ab_account_id": 2,
+          "type": "debit",
+          "amount": 257,
+          "created_at": "2026-12-21 10:00:00",
+          "updated_at": "2026-12-21 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 56,
+          "journal_entry_id": 28,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 257,
+          "created_at": "2026-12-21 10:00:00",
+          "updated_at": "2026-12-21 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 57,
+          "journal_entry_id": 29,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 120,
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 58,
+          "journal_entry_id": 29,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 120,
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 59,
+          "journal_entry_id": 30,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 643,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 60,
+          "journal_entry_id": 30,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 643,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 61,
+          "journal_entry_id": 31,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 374,
+          "created_at": "2026-12-24 10:00:00",
+          "updated_at": "2026-12-24 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 62,
+          "journal_entry_id": 31,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 374,
+          "created_at": "2026-12-24 10:00:00",
+          "updated_at": "2026-12-24 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 63,
+          "journal_entry_id": 32,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 122,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 64,
+          "journal_entry_id": 32,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 122,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 65,
+          "journal_entry_id": 33,
+          "ab_account_id": 2,
+          "type": "debit",
+          "amount": 122,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 66,
+          "journal_entry_id": 33,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 122,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 67,
+          "journal_entry_id": 34,
+          "ab_account_id": 2,
+          "type": "debit",
+          "amount": 111,
+          "created_at": "2026-12-26 10:00:00",
+          "updated_at": "2026-12-26 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 68,
+          "journal_entry_id": 34,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 111,
+          "created_at": "2026-12-26 10:00:00",
+          "updated_at": "2026-12-26 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 69,
+          "journal_entry_id": 35,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 213,
+          "created_at": "2026-12-27 10:00:00",
+          "updated_at": "2026-12-27 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 70,
+          "journal_entry_id": 35,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 213,
+          "created_at": "2026-12-27 10:00:00",
+          "updated_at": "2026-12-27 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 71,
+          "journal_entry_id": 36,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 785,
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 72,
+          "journal_entry_id": 36,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 785,
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 73,
+          "journal_entry_id": 37,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 201,
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 74,
+          "journal_entry_id": 37,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 201,
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 75,
+          "journal_entry_id": 38,
+          "ab_account_id": 1,
+          "type": "debit",
+          "amount": 57,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 76,
+          "journal_entry_id": 38,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 57,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 77,
+          "journal_entry_id": 39,
+          "ab_account_id": 2,
+          "type": "debit",
+          "amount": 58,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 78,
+          "journal_entry_id": 39,
+          "ab_account_id": 5,
+          "type": "credit",
+          "amount": 58,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 79,
+          "journal_entry_id": 40,
+          "ab_account_id": 7,
+          "type": "debit",
+          "amount": 1800,
+          "created_at": "2026-12-04 10:00:00",
+          "updated_at": "2026-12-04 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 80,
+          "journal_entry_id": 40,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 1800,
+          "created_at": "2026-12-04 10:00:00",
+          "updated_at": "2026-12-04 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 81,
+          "journal_entry_id": 41,
+          "ab_account_id": 7,
+          "type": "debit",
+          "amount": 260,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 82,
+          "journal_entry_id": 41,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 260,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 83,
+          "journal_entry_id": 42,
+          "ab_account_id": 7,
+          "type": "debit",
+          "amount": 320,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 84,
+          "journal_entry_id": 42,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 320,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 85,
+          "journal_entry_id": 43,
+          "ab_account_id": 7,
+          "type": "debit",
+          "amount": 95,
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 86,
+          "journal_entry_id": 43,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 95,
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 87,
+          "journal_entry_id": 44,
+          "ab_account_id": 7,
+          "type": "debit",
+          "amount": 180,
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 88,
+          "journal_entry_id": 44,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 180,
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 89,
+          "journal_entry_id": 45,
+          "ab_account_id": 7,
+          "type": "debit",
+          "amount": 420,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 90,
+          "journal_entry_id": 45,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 420,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 91,
+          "journal_entry_id": 46,
+          "ab_account_id": 7,
+          "type": "debit",
+          "amount": 120,
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 92,
+          "journal_entry_id": 46,
+          "ab_account_id": 1,
+          "type": "credit",
+          "amount": 120,
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 93,
+          "journal_entry_id": 47,
+          "ab_account_id": 7,
+          "type": "debit",
+          "amount": 160,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        },
+        {
+          "journal_entry_item_id": 94,
+          "journal_entry_id": 47,
+          "ab_account_id": 3,
+          "type": "credit",
+          "amount": 160,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        }
+      ]
+    },
+    "ledger_entry": {
+      "primary_key": "ledger_entry_id",
+      "rows": [
+        {
+          "ledger_entry_id": 1,
+          "ab_account_id": 1,
+          "date": "2026-11-20",
+          "journal_entry_id": 1,
+          "particulars": "演示企业初始投入",
+          "related_ab_account_id": 4,
+          "type": "debit",
+          "amount": 15000,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00"
+        },
+        {
+          "ledger_entry_id": 2,
+          "ab_account_id": 4,
+          "date": "2026-11-20",
+          "journal_entry_id": 1,
+          "particulars": "演示企业初始投入",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 15000,
+          "created_at": "2026-11-20 10:00:00",
+          "updated_at": "2026-11-20 10:00:00"
+        },
+        {
+          "ledger_entry_id": 3,
+          "ab_account_id": 6,
+          "date": "2026-11-25",
+          "journal_entry_id": 2,
+          "particulars": "采购单 #1 已付款",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 1643,
+          "created_at": "2026-11-25 10:00:00",
+          "updated_at": "2026-11-25 10:00:00"
+        },
+        {
+          "ledger_entry_id": 4,
+          "ab_account_id": 1,
+          "date": "2026-11-25",
+          "journal_entry_id": 2,
+          "particulars": "采购单 #1 已付款",
+          "related_ab_account_id": 6,
+          "type": "credit",
+          "amount": 1643,
+          "created_at": "2026-11-25 10:00:00",
+          "updated_at": "2026-11-25 10:00:00"
+        },
+        {
+          "ledger_entry_id": 5,
+          "ab_account_id": 6,
+          "date": "2026-11-29",
+          "journal_entry_id": 3,
+          "particulars": "采购单 #2 已付款",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 822,
+          "created_at": "2026-11-29 10:00:00",
+          "updated_at": "2026-11-29 10:00:00"
+        },
+        {
+          "ledger_entry_id": 6,
+          "ab_account_id": 1,
+          "date": "2026-11-29",
+          "journal_entry_id": 3,
+          "particulars": "采购单 #2 已付款",
+          "related_ab_account_id": 6,
+          "type": "credit",
+          "amount": 822,
+          "created_at": "2026-11-29 10:00:00",
+          "updated_at": "2026-11-29 10:00:00"
+        },
+        {
+          "ledger_entry_id": 7,
+          "ab_account_id": 6,
+          "date": "2026-12-03",
+          "journal_entry_id": 4,
+          "particulars": "采购单 #3 已付款",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 1604,
+          "created_at": "2026-12-03 10:00:00",
+          "updated_at": "2026-12-03 10:00:00"
+        },
+        {
+          "ledger_entry_id": 8,
+          "ab_account_id": 1,
+          "date": "2026-12-03",
+          "journal_entry_id": 4,
+          "particulars": "采购单 #3 已付款",
+          "related_ab_account_id": 6,
+          "type": "credit",
+          "amount": 1604,
+          "created_at": "2026-12-03 10:00:00",
+          "updated_at": "2026-12-03 10:00:00"
+        },
+        {
+          "ledger_entry_id": 9,
+          "ab_account_id": 6,
+          "date": "2026-12-07",
+          "journal_entry_id": 5,
+          "particulars": "采购单 #4 已付款",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 1574,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "ledger_entry_id": 10,
+          "ab_account_id": 1,
+          "date": "2026-12-07",
+          "journal_entry_id": 5,
+          "particulars": "采购单 #4 已付款",
+          "related_ab_account_id": 6,
+          "type": "credit",
+          "amount": 1574,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "ledger_entry_id": 11,
+          "ab_account_id": 6,
+          "date": "2026-12-11",
+          "journal_entry_id": 6,
+          "particulars": "采购单 #5 已付款",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 905,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00"
+        },
+        {
+          "ledger_entry_id": 12,
+          "ab_account_id": 1,
+          "date": "2026-12-11",
+          "journal_entry_id": 6,
+          "particulars": "采购单 #5 已付款",
+          "related_ab_account_id": 6,
+          "type": "credit",
+          "amount": 905,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00"
+        },
+        {
+          "ledger_entry_id": 13,
+          "ab_account_id": 6,
+          "date": "2026-12-15",
+          "journal_entry_id": 7,
+          "particulars": "采购单 #6 已付款",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 810,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "ledger_entry_id": 14,
+          "ab_account_id": 1,
+          "date": "2026-12-15",
+          "journal_entry_id": 7,
+          "particulars": "采购单 #6 已付款",
+          "related_ab_account_id": 6,
+          "type": "credit",
+          "amount": 810,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "ledger_entry_id": 15,
+          "ab_account_id": 6,
+          "date": "2026-12-19",
+          "journal_entry_id": 8,
+          "particulars": "采购单 #7 已付款",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 844,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "ledger_entry_id": 16,
+          "ab_account_id": 1,
+          "date": "2026-12-19",
+          "journal_entry_id": 8,
+          "particulars": "采购单 #7 已付款",
+          "related_ab_account_id": 6,
+          "type": "credit",
+          "amount": 844,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "ledger_entry_id": 17,
+          "ab_account_id": 6,
+          "date": "2026-12-19",
+          "journal_entry_id": 9,
+          "particulars": "采购单 #7 待付款",
+          "related_ab_account_id": 3,
+          "type": "debit",
+          "amount": 844,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "ledger_entry_id": 18,
+          "ab_account_id": 3,
+          "date": "2026-12-19",
+          "journal_entry_id": 9,
+          "particulars": "采购单 #7 待付款",
+          "related_ab_account_id": 6,
+          "type": "credit",
+          "amount": 844,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "ledger_entry_id": 19,
+          "ab_account_id": 6,
+          "date": "2026-12-23",
+          "journal_entry_id": 10,
+          "particulars": "采购单 #8 待付款",
+          "related_ab_account_id": 3,
+          "type": "debit",
+          "amount": 1764,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00"
+        },
+        {
+          "ledger_entry_id": 20,
+          "ab_account_id": 3,
+          "date": "2026-12-23",
+          "journal_entry_id": 10,
+          "particulars": "采购单 #8 待付款",
+          "related_ab_account_id": 6,
+          "type": "credit",
+          "amount": 1764,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00"
+        },
+        {
+          "ledger_entry_id": 21,
+          "ab_account_id": 1,
+          "date": "2026-12-07",
+          "journal_entry_id": 11,
+          "particulars": "销售单 #1 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 265,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "ledger_entry_id": 22,
+          "ab_account_id": 5,
+          "date": "2026-12-07",
+          "journal_entry_id": 11,
+          "particulars": "销售单 #1 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 265,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "ledger_entry_id": 23,
+          "ab_account_id": 1,
+          "date": "2026-12-08",
+          "journal_entry_id": 12,
+          "particulars": "销售单 #2 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 113,
+          "created_at": "2026-12-08 10:00:00",
+          "updated_at": "2026-12-08 10:00:00"
+        },
+        {
+          "ledger_entry_id": 24,
+          "ab_account_id": 5,
+          "date": "2026-12-08",
+          "journal_entry_id": 12,
+          "particulars": "销售单 #2 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 113,
+          "created_at": "2026-12-08 10:00:00",
+          "updated_at": "2026-12-08 10:00:00"
+        },
+        {
+          "ledger_entry_id": 25,
+          "ab_account_id": 1,
+          "date": "2026-12-09",
+          "journal_entry_id": 13,
+          "particulars": "销售单 #3 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 460,
+          "created_at": "2026-12-09 10:00:00",
+          "updated_at": "2026-12-09 10:00:00"
+        },
+        {
+          "ledger_entry_id": 26,
+          "ab_account_id": 5,
+          "date": "2026-12-09",
+          "journal_entry_id": 13,
+          "particulars": "销售单 #3 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 460,
+          "created_at": "2026-12-09 10:00:00",
+          "updated_at": "2026-12-09 10:00:00"
+        },
+        {
+          "ledger_entry_id": 27,
+          "ab_account_id": 1,
+          "date": "2026-12-10",
+          "journal_entry_id": 14,
+          "particulars": "销售单 #4 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 77,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "ledger_entry_id": 28,
+          "ab_account_id": 5,
+          "date": "2026-12-10",
+          "journal_entry_id": 14,
+          "particulars": "销售单 #4 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 77,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "ledger_entry_id": 29,
+          "ab_account_id": 2,
+          "date": "2026-12-10",
+          "journal_entry_id": 15,
+          "particulars": "销售单 #4 待收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 78,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "ledger_entry_id": 30,
+          "ab_account_id": 5,
+          "date": "2026-12-10",
+          "journal_entry_id": 15,
+          "particulars": "销售单 #4 待收款",
+          "related_ab_account_id": 2,
+          "type": "credit",
+          "amount": 78,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "ledger_entry_id": 31,
+          "ab_account_id": 2,
+          "date": "2026-12-11",
+          "journal_entry_id": 16,
+          "particulars": "销售单 #5 待收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 685,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00"
+        },
+        {
+          "ledger_entry_id": 32,
+          "ab_account_id": 5,
+          "date": "2026-12-11",
+          "journal_entry_id": 16,
+          "particulars": "销售单 #5 待收款",
+          "related_ab_account_id": 2,
+          "type": "credit",
+          "amount": 685,
+          "created_at": "2026-12-11 10:00:00",
+          "updated_at": "2026-12-11 10:00:00"
+        },
+        {
+          "ledger_entry_id": 33,
+          "ab_account_id": 1,
+          "date": "2026-12-12",
+          "journal_entry_id": 17,
+          "particulars": "销售单 #6 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 236,
+          "created_at": "2026-12-12 10:00:00",
+          "updated_at": "2026-12-12 10:00:00"
+        },
+        {
+          "ledger_entry_id": 34,
+          "ab_account_id": 5,
+          "date": "2026-12-12",
+          "journal_entry_id": 17,
+          "particulars": "销售单 #6 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 236,
+          "created_at": "2026-12-12 10:00:00",
+          "updated_at": "2026-12-12 10:00:00"
+        },
+        {
+          "ledger_entry_id": 35,
+          "ab_account_id": 1,
+          "date": "2026-12-13",
+          "journal_entry_id": 18,
+          "particulars": "销售单 #7 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 163,
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00"
+        },
+        {
+          "ledger_entry_id": 36,
+          "ab_account_id": 5,
+          "date": "2026-12-13",
+          "journal_entry_id": 18,
+          "particulars": "销售单 #7 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 163,
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00"
+        },
+        {
+          "ledger_entry_id": 37,
+          "ab_account_id": 1,
+          "date": "2026-12-14",
+          "journal_entry_id": 19,
+          "particulars": "销售单 #8 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 57,
+          "created_at": "2026-12-14 10:00:00",
+          "updated_at": "2026-12-14 10:00:00"
+        },
+        {
+          "ledger_entry_id": 38,
+          "ab_account_id": 5,
+          "date": "2026-12-14",
+          "journal_entry_id": 19,
+          "particulars": "销售单 #8 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 57,
+          "created_at": "2026-12-14 10:00:00",
+          "updated_at": "2026-12-14 10:00:00"
+        },
+        {
+          "ledger_entry_id": 39,
+          "ab_account_id": 1,
+          "date": "2026-12-15",
+          "journal_entry_id": 20,
+          "particulars": "销售单 #9 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 60,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "ledger_entry_id": 40,
+          "ab_account_id": 5,
+          "date": "2026-12-15",
+          "journal_entry_id": 20,
+          "particulars": "销售单 #9 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 60,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "ledger_entry_id": 41,
+          "ab_account_id": 2,
+          "date": "2026-12-15",
+          "journal_entry_id": 21,
+          "particulars": "销售单 #9 待收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 60,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "ledger_entry_id": 42,
+          "ab_account_id": 5,
+          "date": "2026-12-15",
+          "journal_entry_id": 21,
+          "particulars": "销售单 #9 待收款",
+          "related_ab_account_id": 2,
+          "type": "credit",
+          "amount": 60,
+          "created_at": "2026-12-15 10:00:00",
+          "updated_at": "2026-12-15 10:00:00"
+        },
+        {
+          "ledger_entry_id": 43,
+          "ab_account_id": 2,
+          "date": "2026-12-16",
+          "journal_entry_id": 22,
+          "particulars": "销售单 #10 待收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 268,
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00"
+        },
+        {
+          "ledger_entry_id": 44,
+          "ab_account_id": 5,
+          "date": "2026-12-16",
+          "journal_entry_id": 22,
+          "particulars": "销售单 #10 待收款",
+          "related_ab_account_id": 2,
+          "type": "credit",
+          "amount": 268,
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00"
+        },
+        {
+          "ledger_entry_id": 45,
+          "ab_account_id": 1,
+          "date": "2026-12-17",
+          "journal_entry_id": 23,
+          "particulars": "销售单 #11 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 496,
+          "created_at": "2026-12-17 10:00:00",
+          "updated_at": "2026-12-17 10:00:00"
+        },
+        {
+          "ledger_entry_id": 46,
+          "ab_account_id": 5,
+          "date": "2026-12-17",
+          "journal_entry_id": 23,
+          "particulars": "销售单 #11 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 496,
+          "created_at": "2026-12-17 10:00:00",
+          "updated_at": "2026-12-17 10:00:00"
+        },
+        {
+          "ledger_entry_id": 47,
+          "ab_account_id": 1,
+          "date": "2026-12-18",
+          "journal_entry_id": 24,
+          "particulars": "销售单 #12 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 115,
+          "created_at": "2026-12-18 10:00:00",
+          "updated_at": "2026-12-18 10:00:00"
+        },
+        {
+          "ledger_entry_id": 48,
+          "ab_account_id": 5,
+          "date": "2026-12-18",
+          "journal_entry_id": 24,
+          "particulars": "销售单 #12 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 115,
+          "created_at": "2026-12-18 10:00:00",
+          "updated_at": "2026-12-18 10:00:00"
+        },
+        {
+          "ledger_entry_id": 49,
+          "ab_account_id": 1,
+          "date": "2026-12-19",
+          "journal_entry_id": 25,
+          "particulars": "销售单 #13 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 323,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "ledger_entry_id": 50,
+          "ab_account_id": 5,
+          "date": "2026-12-19",
+          "journal_entry_id": 25,
+          "particulars": "销售单 #13 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 323,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "ledger_entry_id": 51,
+          "ab_account_id": 1,
+          "date": "2026-12-20",
+          "journal_entry_id": 26,
+          "particulars": "销售单 #14 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 149,
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00"
+        },
+        {
+          "ledger_entry_id": 52,
+          "ab_account_id": 5,
+          "date": "2026-12-20",
+          "journal_entry_id": 26,
+          "particulars": "销售单 #14 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 149,
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00"
+        },
+        {
+          "ledger_entry_id": 53,
+          "ab_account_id": 2,
+          "date": "2026-12-20",
+          "journal_entry_id": 27,
+          "particulars": "销售单 #14 待收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 150,
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00"
+        },
+        {
+          "ledger_entry_id": 54,
+          "ab_account_id": 5,
+          "date": "2026-12-20",
+          "journal_entry_id": 27,
+          "particulars": "销售单 #14 待收款",
+          "related_ab_account_id": 2,
+          "type": "credit",
+          "amount": 150,
+          "created_at": "2026-12-20 10:00:00",
+          "updated_at": "2026-12-20 10:00:00"
+        },
+        {
+          "ledger_entry_id": 55,
+          "ab_account_id": 2,
+          "date": "2026-12-21",
+          "journal_entry_id": 28,
+          "particulars": "销售单 #15 待收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 257,
+          "created_at": "2026-12-21 10:00:00",
+          "updated_at": "2026-12-21 10:00:00"
+        },
+        {
+          "ledger_entry_id": 56,
+          "ab_account_id": 5,
+          "date": "2026-12-21",
+          "journal_entry_id": 28,
+          "particulars": "销售单 #15 待收款",
+          "related_ab_account_id": 2,
+          "type": "credit",
+          "amount": 257,
+          "created_at": "2026-12-21 10:00:00",
+          "updated_at": "2026-12-21 10:00:00"
+        },
+        {
+          "ledger_entry_id": 57,
+          "ab_account_id": 1,
+          "date": "2026-12-22",
+          "journal_entry_id": 29,
+          "particulars": "销售单 #16 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 120,
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00"
+        },
+        {
+          "ledger_entry_id": 58,
+          "ab_account_id": 5,
+          "date": "2026-12-22",
+          "journal_entry_id": 29,
+          "particulars": "销售单 #16 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 120,
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00"
+        },
+        {
+          "ledger_entry_id": 59,
+          "ab_account_id": 1,
+          "date": "2026-12-23",
+          "journal_entry_id": 30,
+          "particulars": "销售单 #17 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 643,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00"
+        },
+        {
+          "ledger_entry_id": 60,
+          "ab_account_id": 5,
+          "date": "2026-12-23",
+          "journal_entry_id": 30,
+          "particulars": "销售单 #17 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 643,
+          "created_at": "2026-12-23 10:00:00",
+          "updated_at": "2026-12-23 10:00:00"
+        },
+        {
+          "ledger_entry_id": 61,
+          "ab_account_id": 1,
+          "date": "2026-12-24",
+          "journal_entry_id": 31,
+          "particulars": "销售单 #18 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 374,
+          "created_at": "2026-12-24 10:00:00",
+          "updated_at": "2026-12-24 10:00:00"
+        },
+        {
+          "ledger_entry_id": 62,
+          "ab_account_id": 5,
+          "date": "2026-12-24",
+          "journal_entry_id": 31,
+          "particulars": "销售单 #18 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 374,
+          "created_at": "2026-12-24 10:00:00",
+          "updated_at": "2026-12-24 10:00:00"
+        },
+        {
+          "ledger_entry_id": 63,
+          "ab_account_id": 1,
+          "date": "2026-12-25",
+          "journal_entry_id": 32,
+          "particulars": "销售单 #19 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 122,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        },
+        {
+          "ledger_entry_id": 64,
+          "ab_account_id": 5,
+          "date": "2026-12-25",
+          "journal_entry_id": 32,
+          "particulars": "销售单 #19 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 122,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        },
+        {
+          "ledger_entry_id": 65,
+          "ab_account_id": 2,
+          "date": "2026-12-25",
+          "journal_entry_id": 33,
+          "particulars": "销售单 #19 待收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 122,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        },
+        {
+          "ledger_entry_id": 66,
+          "ab_account_id": 5,
+          "date": "2026-12-25",
+          "journal_entry_id": 33,
+          "particulars": "销售单 #19 待收款",
+          "related_ab_account_id": 2,
+          "type": "credit",
+          "amount": 122,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        },
+        {
+          "ledger_entry_id": 67,
+          "ab_account_id": 2,
+          "date": "2026-12-26",
+          "journal_entry_id": 34,
+          "particulars": "销售单 #20 待收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 111,
+          "created_at": "2026-12-26 10:00:00",
+          "updated_at": "2026-12-26 10:00:00"
+        },
+        {
+          "ledger_entry_id": 68,
+          "ab_account_id": 5,
+          "date": "2026-12-26",
+          "journal_entry_id": 34,
+          "particulars": "销售单 #20 待收款",
+          "related_ab_account_id": 2,
+          "type": "credit",
+          "amount": 111,
+          "created_at": "2026-12-26 10:00:00",
+          "updated_at": "2026-12-26 10:00:00"
+        },
+        {
+          "ledger_entry_id": 69,
+          "ab_account_id": 1,
+          "date": "2026-12-27",
+          "journal_entry_id": 35,
+          "particulars": "销售单 #21 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 213,
+          "created_at": "2026-12-27 10:00:00",
+          "updated_at": "2026-12-27 10:00:00"
+        },
+        {
+          "ledger_entry_id": 70,
+          "ab_account_id": 5,
+          "date": "2026-12-27",
+          "journal_entry_id": 35,
+          "particulars": "销售单 #21 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 213,
+          "created_at": "2026-12-27 10:00:00",
+          "updated_at": "2026-12-27 10:00:00"
+        },
+        {
+          "ledger_entry_id": 71,
+          "ab_account_id": 1,
+          "date": "2026-12-28",
+          "journal_entry_id": 36,
+          "particulars": "销售单 #22 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 785,
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00"
+        },
+        {
+          "ledger_entry_id": 72,
+          "ab_account_id": 5,
+          "date": "2026-12-28",
+          "journal_entry_id": 36,
+          "particulars": "销售单 #22 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 785,
+          "created_at": "2026-12-28 10:00:00",
+          "updated_at": "2026-12-28 10:00:00"
+        },
+        {
+          "ledger_entry_id": 73,
+          "ab_account_id": 1,
+          "date": "2026-12-29",
+          "journal_entry_id": 37,
+          "particulars": "销售单 #23 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 201,
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00"
+        },
+        {
+          "ledger_entry_id": 74,
+          "ab_account_id": 5,
+          "date": "2026-12-29",
+          "journal_entry_id": 37,
+          "particulars": "销售单 #23 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 201,
+          "created_at": "2026-12-29 10:00:00",
+          "updated_at": "2026-12-29 10:00:00"
+        },
+        {
+          "ledger_entry_id": 75,
+          "ab_account_id": 1,
+          "date": "2026-12-30",
+          "journal_entry_id": 38,
+          "particulars": "销售单 #24 已收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 57,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "ledger_entry_id": 76,
+          "ab_account_id": 5,
+          "date": "2026-12-30",
+          "journal_entry_id": 38,
+          "particulars": "销售单 #24 已收款",
+          "related_ab_account_id": 1,
+          "type": "credit",
+          "amount": 57,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "ledger_entry_id": 77,
+          "ab_account_id": 2,
+          "date": "2026-12-30",
+          "journal_entry_id": 39,
+          "particulars": "销售单 #24 待收款",
+          "related_ab_account_id": 5,
+          "type": "debit",
+          "amount": 58,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "ledger_entry_id": 78,
+          "ab_account_id": 5,
+          "date": "2026-12-30",
+          "journal_entry_id": 39,
+          "particulars": "销售单 #24 待收款",
+          "related_ab_account_id": 2,
+          "type": "credit",
+          "amount": 58,
+          "created_at": "2026-12-30 10:00:00",
+          "updated_at": "2026-12-30 10:00:00"
+        },
+        {
+          "ledger_entry_id": 79,
+          "ab_account_id": 7,
+          "date": "2026-12-04",
+          "journal_entry_id": 40,
+          "particulars": "费用单 #1",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 1800,
+          "created_at": "2026-12-04 10:00:00",
+          "updated_at": "2026-12-04 10:00:00"
+        },
+        {
+          "ledger_entry_id": 80,
+          "ab_account_id": 1,
+          "date": "2026-12-04",
+          "journal_entry_id": 40,
+          "particulars": "费用单 #1",
+          "related_ab_account_id": 7,
+          "type": "credit",
+          "amount": 1800,
+          "created_at": "2026-12-04 10:00:00",
+          "updated_at": "2026-12-04 10:00:00"
+        },
+        {
+          "ledger_entry_id": 81,
+          "ab_account_id": 7,
+          "date": "2026-12-07",
+          "journal_entry_id": 41,
+          "particulars": "费用单 #2",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 260,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "ledger_entry_id": 82,
+          "ab_account_id": 1,
+          "date": "2026-12-07",
+          "journal_entry_id": 41,
+          "particulars": "费用单 #2",
+          "related_ab_account_id": 7,
+          "type": "credit",
+          "amount": 260,
+          "created_at": "2026-12-07 10:00:00",
+          "updated_at": "2026-12-07 10:00:00"
+        },
+        {
+          "ledger_entry_id": 83,
+          "ab_account_id": 7,
+          "date": "2026-12-10",
+          "journal_entry_id": 42,
+          "particulars": "费用单 #3",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 320,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "ledger_entry_id": 84,
+          "ab_account_id": 1,
+          "date": "2026-12-10",
+          "journal_entry_id": 42,
+          "particulars": "费用单 #3",
+          "related_ab_account_id": 7,
+          "type": "credit",
+          "amount": 320,
+          "created_at": "2026-12-10 10:00:00",
+          "updated_at": "2026-12-10 10:00:00"
+        },
+        {
+          "ledger_entry_id": 85,
+          "ab_account_id": 7,
+          "date": "2026-12-13",
+          "journal_entry_id": 43,
+          "particulars": "费用单 #4",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 95,
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00"
+        },
+        {
+          "ledger_entry_id": 86,
+          "ab_account_id": 1,
+          "date": "2026-12-13",
+          "journal_entry_id": 43,
+          "particulars": "费用单 #4",
+          "related_ab_account_id": 7,
+          "type": "credit",
+          "amount": 95,
+          "created_at": "2026-12-13 10:00:00",
+          "updated_at": "2026-12-13 10:00:00"
+        },
+        {
+          "ledger_entry_id": 87,
+          "ab_account_id": 7,
+          "date": "2026-12-16",
+          "journal_entry_id": 44,
+          "particulars": "费用单 #5",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 180,
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00"
+        },
+        {
+          "ledger_entry_id": 88,
+          "ab_account_id": 1,
+          "date": "2026-12-16",
+          "journal_entry_id": 44,
+          "particulars": "费用单 #5",
+          "related_ab_account_id": 7,
+          "type": "credit",
+          "amount": 180,
+          "created_at": "2026-12-16 10:00:00",
+          "updated_at": "2026-12-16 10:00:00"
+        },
+        {
+          "ledger_entry_id": 89,
+          "ab_account_id": 7,
+          "date": "2026-12-19",
+          "journal_entry_id": 45,
+          "particulars": "费用单 #6",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 420,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "ledger_entry_id": 90,
+          "ab_account_id": 1,
+          "date": "2026-12-19",
+          "journal_entry_id": 45,
+          "particulars": "费用单 #6",
+          "related_ab_account_id": 7,
+          "type": "credit",
+          "amount": 420,
+          "created_at": "2026-12-19 10:00:00",
+          "updated_at": "2026-12-19 10:00:00"
+        },
+        {
+          "ledger_entry_id": 91,
+          "ab_account_id": 7,
+          "date": "2026-12-22",
+          "journal_entry_id": 46,
+          "particulars": "费用单 #7",
+          "related_ab_account_id": 1,
+          "type": "debit",
+          "amount": 120,
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00"
+        },
+        {
+          "ledger_entry_id": 92,
+          "ab_account_id": 1,
+          "date": "2026-12-22",
+          "journal_entry_id": 46,
+          "particulars": "费用单 #7",
+          "related_ab_account_id": 7,
+          "type": "credit",
+          "amount": 120,
+          "created_at": "2026-12-22 10:00:00",
+          "updated_at": "2026-12-22 10:00:00"
+        },
+        {
+          "ledger_entry_id": 93,
+          "ab_account_id": 7,
+          "date": "2026-12-25",
+          "journal_entry_id": 47,
+          "particulars": "费用单 #8",
+          "related_ab_account_id": 3,
+          "type": "debit",
+          "amount": 160,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        },
+        {
+          "ledger_entry_id": 94,
+          "ab_account_id": 3,
+          "date": "2026-12-25",
+          "journal_entry_id": 47,
+          "particulars": "费用单 #8",
+          "related_ab_account_id": 7,
+          "type": "credit",
+          "amount": 160,
+          "created_at": "2026-12-25 10:00:00",
+          "updated_at": "2026-12-25 10:00:00"
+        }
+      ]
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 <div align="center">
 
-[![Version: 0.9.6-zh2](https://img.shields.io/badge/Version-0.9.6--zh2-green.svg)](https://github.com/damaomao8fox/samarium/releases/tag/v0.9.6-zh2)
+[![Version: v1.0.0](https://img.shields.io/badge/Version-v1.0.0-green.svg)](https://github.com/damaomao8fox/samarium/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![PHP](https://img.shields.io/badge/PHP->=8.2-777BB4?logo=php&logoColor=white)](https://php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-Framework-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
@@ -15,15 +15,17 @@
 
 [Quick Start](#quick-start) • [Features](#current-features) • [Installation](#installation) • [Contributing](#contributing)
 
-![screenshot](screenshots/dashboard-screenshot-1.png)
+![Simplified Chinese dashboard (historical 0.9.6-zh2 screenshot)](screenshots/dashboard-zh_CN.png)
 
 </div>
 
 ---
 
-## Chinese maintenance release
+## v1.0.0 Chinese desktop development release
 
-Version 0.9.6-zh2 fixes several HTTP 500 errors and improves the Simplified Chinese localization. The tested Windows x64 local desktop installer is available on the [release page](https://github.com/damaomao8fox/samarium/releases/tag/v0.9.6-zh2). See the [Chinese README](README.md) for installation, test coverage, and limitations. The original English screenshot is retained for reference.
+The [v1.0.0 release](https://github.com/damaomao8fox/samarium/releases/tag/v1.0.0) includes a Windows x64 installer, ordinary and invitation-only administrator accounts, multi-warehouse stock movements and returns, scoped position permissions, and separate CNY small-enterprise accounting books with a supplementary VAT register. A fresh install includes synthetic interview data; retaining data when upgrading preserves existing records.
+
+This is a local demonstration and development release, not a certified accounting or tax filing product. Automatic business-to-ledger posting, full statutory financial statements, cash flow reporting, broad security auditing and production deployment validation remain future work. See the [Chinese README](README.md) and [Windows packaging sources](desktop/windows/README.md).
 
 ## About Samarium
 
