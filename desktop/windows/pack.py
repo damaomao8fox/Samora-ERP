@@ -60,11 +60,11 @@ runtime_digest = hashlib.sha256()
 with args.runtime_payload.open('rb') as fp:
     for block in iter(lambda: fp.read(1024*1024), b''):
         runtime_digest.update(block)
-if base == 'b194341fd2cc29e9b469f8bdf033c6ffab67dc8f':
+if base == 'a37e8ed733eb7b0468f16472abcdb41fec3272f3':
     check(runtime_digest.hexdigest() == 'e5de823bbe9b9da5634edb7487f2daa5faedc9c2efb19b3dfce25807b6fe53fb',
           'Runtime archive is not the verified v1.0.0 base payload.')
 
-if base == '3e93d27429d71e55ff66500324d1a68a277a2a05':
+if base == '79a2bfc5ef774e355dfa70cb7e548b60d909e1c6':
     check(runtime_digest.hexdigest() == '4e78c38b311df68c41e45f6575b2949842c8079cc3b1a6bb976225cab0d07ff8',
           'Runtime archive is not the verified Samora 0.1.0-dev payload.')
 
