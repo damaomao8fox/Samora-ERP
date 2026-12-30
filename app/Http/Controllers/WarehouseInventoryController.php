@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Authorization\PositionAccess;
 use App\Services\Inventory\WarehouseInventoryService;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -20,22 +20,41 @@ class WarehouseInventoryController extends Controller
         'transfer_out' => '调拨转出', 'transfer_in' => '调拨转入', 'count' => '实物盘点',
     ];
 
-    public function __construct()
+    private const MENU = 'inventory.warehouses.view';
+    private const MODES = ['receive' => '入库', 'issue' => '出库', 'transfer' => '调拨', 'count' => '盘点'];
+
+    public function __construct(private readonly PositionAccess $access)
     {
-        $this->middleware(['auth', 'verified', 'isAdmin']);
+        $this->middleware(['auth', 'verified']);
     }
 
     public function index(Request $request, WarehouseInventoryService $inventory): View
     {
-        Gate::authorize('is-verified-admin');
-        $warehouses = DB::table('warehouses')->orderByDesc('is_default')->orderBy('code')->get();
-        $warehouseId = $request->filled('warehouse_id') ? $request->integer('warehouse_id') : $inventory->defaultWarehouseId();
+        $user = $request->user();
+        abort_unless($this->access->allows($user, self::MENU), 403);
+        $ids = $this->access->allowedWarehouseIds($user, self::MENU);
+        $warehouses = DB::table('warehouses')->when($ids !== null, fn ($q) => $q->whereIn('id', $ids))
+            ->orderByDesc('is_default')->orderBy('code')->get(['id', 'name', 'code', 'is_default']);
+        $warehouseId = $request->filled('warehouse_id') ? $request->integer('warehouse_id') : (int) $warehouses->first()?->id;
         $warehouse = $warehouses->firstWhere('id', $warehouseId);
-        abort_unless($warehouse, 404, '仓库不存在');
+        abort_unless($warehouse, 404);
+        $admin = $user->role === 'admin';
+        $canManageWarehouse = $this->access->allows($user, [self::MENU, 'inventory.warehouses.create']);
+        $default = $inventory->defaultWarehouseId();
+        $canViewReturns = $this->access->allows($user, 'inventory.returns.view', [$default]);
+        $modes = array_filter(self::MODES,
+            fn ($k) => $this->access->allows($user, [self::MENU, 'inventory.'.$k], [$warehouseId], (int) $user->id), ARRAY_FILTER_USE_KEY);
+        $mode = $request->query('mode');
+        abort_if(is_string($mode) && isset(self::MODES[$mode]) && ! isset($modes[$mode]), 403);
+        $transferIds = isset($modes['transfer'])
+            ? $this->access->allowedWarehouseIds($user, [self::MENU, 'inventory.transfer'], (int) $user->id, [$warehouseId]) : [];
+        $transferTargets = $warehouses->filter(fn ($w) => (int) $w->id !== $warehouseId
+            && ($transferIds === null || in_array((int) $w->id, $transferIds, true)));
         $keyword = mb_substr(trim(is_string($request->query('q')) ? $request->query('q') : ''), 0, 100);
         $type = is_string($request->query('type')) ? $request->query('type') : '';
         $type = array_key_exists($type, self::TYPES) ? $type : '';
-        $productQuery = $this->stockProducts($warehouseId);
+        $visibleIds = $this->access->allowedWarehouseIds($user, self::MENU, null, [$warehouseId]);
+        $productQuery = $this->stockProducts($warehouseId, $admin, $visibleIds, $default);
         $selected = $request->filled('item') ? (clone $productQuery)->where('p.product_id', $request->integer('item'))->first() : null;
         $products = $productQuery->when($keyword !== '', function (Builder $query) use ($keyword) {
             $query->where(function (Builder $q) use ($keyword) {
@@ -59,28 +78,44 @@ class WarehouseInventoryController extends Controller
                     }
                 });
             })
-            ->select('m.*', 'p.name as product_name', 'u.name as actor_name', 'p.inventory_unit')
+            ->select('m.id', 'm.created_at', 'm.warehouse_id', 'm.product_id', 'm.type', 'm.actor_id',
+                'm.before_quantity', 'm.delta', 'm.after_quantity', 'p.name as product_name', 'u.name as actor_name')
+            ->when($admin, fn ($q) => $q->addSelect('m.reason', 'm.reference_type', 'm.reference_id'),
+                fn ($q) => $q->selectRaw('CASE WHEN m.reference_type IS NULL THEN m.reason ELSE NULL END AS reason'));
+        $movements = $this->access->scopeRows($movements, $user, self::MENU, 'm.warehouse_id', 'm.actor_id')
             ->orderByDesc('m.id')->paginate(15, ['*'], 'ledger_page')->withQueryString();
         $types = self::TYPES;
         return view('dashboard.warehouse-inventory', compact(
-            'warehouses', 'warehouse', 'keyword', 'type', 'products', 'movements', 'selected', 'types'
+            'warehouses', 'warehouse', 'keyword', 'type', 'products', 'movements', 'selected', 'types', 'admin', 'modes', 'canManageWarehouse', 'canViewReturns', 'transferTargets'
         ));
     }
 
-    private function stockProducts(int $warehouseId): Builder
+    private function stockProducts(int $warehouseId, bool $admin, ?array $visibleIds, int $default): Builder
     {
         return DB::table('product as p')
             ->leftJoin('warehouse_stocks as s', function ($join) use ($warehouseId) {
                 $join->on('s.product_id', '=', 'p.product_id')->where('s.warehouse_id', '=', $warehouseId);
             })
             ->whereNull('p.base_product_id')->where(fn (Builder $q) => $q->where('p.stock_applicable', 'yes')->orWhereNotNull('p.stock_count'))
-            ->select('p.product_id', 'p.name', 'p.inventory_unit', 'p.stock_count')
+            // SKU masters have no warehouse ID. Show those linked to an authorized stock row.
+            // Uninitialized legacy items post their opening balance to MAIN; require MAIN for them.
+            ->when($visibleIds !== null, function (Builder $q) use ($visibleIds, $default) {
+                $q->where(function (Builder $eligible) use ($visibleIds, $default) {
+                    $stockRows = fn (Builder $s) => $s->selectRaw('1')->from('warehouse_stocks as existing')
+                        ->whereColumn('existing.product_id', 'p.product_id');
+                    $eligible->whereExists(fn ($s) => $stockRows($s)->whereIn('existing.warehouse_id', $visibleIds));
+                    if (in_array($default, $visibleIds, true)) {
+                        $eligible->orWhereNotExists($stockRows);
+                    }
+                });
+            })
+            ->select('p.product_id', 'p.name', 'p.inventory_unit')->when($admin, fn ($q) => $q->addSelect('p.stock_count'))
             ->selectRaw('COALESCE(s.quantity, 0) as warehouse_quantity');
     }
 
     public function storeWarehouse(Request $request): RedirectResponse
     {
-        Gate::authorize('is-verified-admin');
+        abort_unless($this->access->allows($request->user(), [self::MENU, 'inventory.warehouses.create']), 403);
         if (is_string($request->input('code'))) {
             $request->merge(['code' => strtoupper(trim($request->input('code')))]);
         }
@@ -103,8 +138,24 @@ class WarehouseInventoryController extends Controller
 
     public function postMovement(Request $request, WarehouseInventoryService $inventory): RedirectResponse
     {
-        Gate::authorize('is-verified-admin');
+        $user = $request->user();
+        abort_unless($this->access->allows($user, self::MENU), 403);
         $kind = $request->input('kind');
+        if (! is_string($kind) || ! isset(self::MODES[$kind])) {
+            throw ValidationException::withMessages(['kind' => '请选择有效的库存操作。']);
+        }
+        $ids = [$request->integer('warehouse_id')];
+        if ($kind === 'transfer') {
+            $ids[] = $request->integer('to_warehouse_id');
+        }
+        // Require a single effective position for the menu, action and both ends of a transfer.
+        abort_unless($this->access->allows($user, [self::MENU, 'inventory.'.$kind], $ids, (int) $user->id), 403);
+        $productId = $request->integer('product_id');
+        if ($user->role !== 'admin') {
+            $eligibleIds = $this->access->allowedWarehouseIds($user, [self::MENU, 'inventory.'.$kind], (int) $user->id, $ids);
+            abort_unless($this->stockProducts($ids[0], false, $eligibleIds, $inventory->defaultWarehouseId())
+                ->where('p.product_id', $productId)->exists(), 403);
+        }
         $fields = $request->validate([
             'warehouse_id' => ['bail', 'required', 'integer', 'exists:warehouses,id'],
             'product_id' => ['bail', 'required', 'integer', Rule::exists('product', 'product_id')->whereNull('base_product_id')->where(fn (Builder $q) => $q->where(fn (Builder $q) => $q->where('stock_applicable', 'yes')->orWhereNotNull('stock_count')))],

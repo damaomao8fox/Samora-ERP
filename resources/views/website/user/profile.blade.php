@@ -24,6 +24,14 @@
           </div>
         </div>
 
+        @if(count(\App\Http\Controllers\StaffWorkspaceController::accessibleMenu(auth()->user(), app(\App\Services\Authorization\PositionAccess::class))) > 0)
+        <div class="bg-white border my-3 p-3">
+          <h2 class="h5 font-weight-bold">岗位工作台</h2>
+          <p class="text-muted">进入管理员分配的业务菜单及授权数据。</p>
+          <a class="btn btn-primary" href="{{ route('staff.index') }}">进入岗位工作台</a>
+        </div>
+        @endif
+
         {{-- Cart --}}
         <div class="bg-white border my-3 p-3">
           <h2 class="h5 font-weight-bold">

@@ -67,6 +67,10 @@ class LoginController extends Controller
         if (\Auth::user()->role == 'admin') {
             return '/dashboard';
         } else if (\Auth::user()->role == 'standard') {
+            if (count(\App\Http\Controllers\StaffWorkspaceController::accessibleMenu(
+                auth()->user(), app(\App\Services\Authorization\PositionAccess::class))) > 0) {
+                return route('staff.index');
+            }
             return '/user/profile';
         }   
     }

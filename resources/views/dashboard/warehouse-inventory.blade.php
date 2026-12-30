@@ -1,9 +1,8 @@
-@extends('layouts.app')
+@extends(auth()->user()->role === 'admin' ? 'layouts.app' : 'layouts.staff')
 @section('content')
 @php
-    $modes = ['receive'=>'入库', 'issue'=>'出库', 'transfer'=>'调拨', 'count'=>'盘点'];
     $mode = request()->query('mode');
-    $mode = is_string($mode) && isset($modes[$mode]) ? $mode : 'receive';
+    $mode = is_string($mode) && isset($modes[$mode]) ? $mode : array_key_first($modes);
     $url = fn ($params = []) => route('inventory.warehouses', array_merge([
         'warehouse_id' => $warehouse->id, 'q' => $keyword ?: null, 'type' => $type ?: null,
         'stock_page' => $products->currentPage(), 'ledger_page' => $movements->currentPage()
@@ -23,8 +22,8 @@
             <p class="text-muted mb-2">按仓库查看结存，记录商品的每一次流转。</p>
         </div>
         <nav aria-label="库存相关功能" class="mb-2">
-            <a class="btn btn-outline-primary btn-sm" href="{{ route('inventory.returns.index') }}">按原单退货</a>
-            <a class="btn btn-outline-secondary btn-sm" href="{{ route('dashboard-inventory') }}">返回库存总览</a>
+            @if($canViewReturns)<a class="btn btn-outline-primary btn-sm" href="{{ route('inventory.returns.index') }}">按原单退货</a>@endif
+            <a class="btn btn-outline-secondary btn-sm" href="{{ $admin ? route('dashboard-inventory') : route('staff.index') }}">{{ $admin ? '返回库存总览' : '返回岗位工作台' }}</a>
         </nav>
     </header>
     @if (session('inventory_status'))
@@ -64,6 +63,7 @@
                     </div>
                 </div>
             </form>
+            @if($canManageWarehouse)
             <details @if ($errors->has('code') || $errors->has('name')) open @endif>
                 <summary class="text-primary">新建仓库</summary>
                 <form class="mt-3" action="{{ route('inventory.warehouses.store') }}" method="post">
@@ -78,24 +78,25 @@
                     <p class="text-muted small mb-0">新仓初始库存为零。可从其他仓调入，也可按实际收货数量入库。</p>
                 </form>
             </details>
+            @endif
         </div>
     </section>
 
     <section class="card mb-3" aria-labelledby="warehouse-stock-title">
         <div class="card-body pb-2">
             <h2 class="h5" id="warehouse-stock-title">{{ $warehouse->name }} · 商品结存</h2>
-            <p class="small text-muted mb-1">本仓数量按商品的库存单位计量；全仓合计用于和库存总览核对。</p>
+            <p class="small text-muted mb-1">本仓数量按商品的库存单位计量。@if($admin)全仓合计用于和库存总览核对。@endif</p>
         </div>
         <div class="table-responsive">
             <table class="table table-sm table-hover mb-0"><thead class="thead-light">
-                <tr><th scope="col">商品</th><th scope="col">单位</th><th scope="col" class="text-right">本仓结存</th><th scope="col" class="text-right">全仓合计</th><th scope="col" class="text-right pr-3">操作</th></tr>
+                <tr><th scope="col">商品</th><th scope="col">单位</th><th scope="col" class="text-right">本仓结存</th>@if($admin)<th scope="col" class="text-right">全仓合计</th>@endif<th scope="col" class="text-right pr-3">操作</th></tr>
             </thead><tbody>
             @forelse ($products as $p)
                 <tr @if($selected && $selected->product_id == $p->product_id) class="table-active" @endif>
                     <th scope="row"><span class="text-muted small">#{{ $p->product_id }}</span> {{ $p->name }}</th>
                     <td>{{ $p->inventory_unit === 'pcs' ? '件' : $p->inventory_unit }}</td>
-                    <td class="text-right">{{ $qty($p->warehouse_quantity) }}</td><td class="text-right">{{ $qty($p->stock_count) }}</td>
-                    <td class="text-right pr-3"><a href="{{ $url(['item'=>$p->product_id,'mode'=>'receive']) }}#stock-operation" aria-label="对{{ $p->name }}办理库存作业">办理作业</a></td>
+                    <td class="text-right">{{ $qty($p->warehouse_quantity) }}</td>@if($admin)<td class="text-right">{{ $qty($p->stock_count) }}</td>@endif
+                    <td class="text-right pr-3">@if($modes)<a href="{{ $url(['item'=>$p->product_id,'mode'=>array_key_first($modes)]) }}#stock-operation" aria-label="对{{ $p->name }}办理库存作业">办理作业</a>@else 只读 @endif</td>
                 </tr>
             @empty
                 <tr><td colspan="5" class="text-center text-muted py-3">没有符合条件的库存商品。请检查筛选条件，或在商品管理中启用库存跟踪。</td></tr>
@@ -108,7 +109,7 @@
         </div>
     </section>
 
-    @if ($selected)
+    @if ($selected && $modes)
     <section class="card mb-3 border-primary" id="stock-operation" aria-labelledby="stock-operation-title">
         <div class="card-body">
             <h2 id="stock-operation-title" class="h5">{{ $selected->name }} · {{ $warehouse->name }}</h2>
@@ -118,8 +119,8 @@
                     <a href="{{ $url(['item'=>$selected->product_id, 'mode'=>$key]) }}#stock-operation" class="mb-1 btn btn-sm {{ $key === $mode ? 'btn-primary' : 'btn-outline-primary' }}" @if($key === $mode) aria-current="page" @endif>{{ $label }}</a>
                 @endforeach
             </nav>
-            @if ($mode === 'transfer' && count($warehouses) < 2)
-                <p class="alert alert-info mb-0">调拨需要两个不同的仓库。请先在上方「新建仓库」中建立调入仓。</p>
+            @if ($mode === 'transfer' && $transferTargets->isEmpty())
+                <p class="alert alert-info mb-0">没有可调入的仓库。调出仓和调入仓须由同一岗位授权。</p>
             @else
                 <form method="post" action="{{ route('inventory.movements.store') }}">
                     @csrf
@@ -140,9 +141,9 @@
                         <div class="form-group col-md-4"><label for="to-warehouse">调入仓库</label>
                             <select id="to-warehouse" name="to_warehouse_id" class="form-control" required>
                                 <option value="">请选择调入仓</option>
-                                @foreach ($warehouses as $w) @if ($w->id != $warehouse->id)
+                                @foreach ($transferTargets as $w)
                                     <option value="{{ $w->id }}" @selected($oldText('to_warehouse_id') == $w->id)>{{ $w->name }} · {{ $w->code }}</option>
-                                @endif @endforeach
+                                @endforeach
                             </select>
                         </div>
                         @endif
@@ -171,8 +172,8 @@
                     <td class="text-nowrap">{{ $m->created_at }}<br><small class="text-muted">#{{ $m->id }}</small></td>
                     <td>{{ $m->product_name ?? '商品 #'.$m->product_id }}<br><small>{{ $types[$m->type] ?? $m->type }}</small></td>
                     <td class="text-right">{{ $qty($m->before_quantity) }}</td><td class="text-right font-weight-bold">{{ $m->delta > 0 ? '+' : '' }}{{ $qty($m->delta) }}</td><td class="text-right">{{ $qty($m->after_quantity) }}</td>
-                    <td style="overflow-wrap:anywhere">{{ $m->reason }}
-                        @if ($m->reference_type)<br><small class="text-muted">{{ $references[$m->reference_type] ?? '关联业务' }}{{ $m->reference_id ? ' #'.$m->reference_id : '' }}</small>@endif
+                    <td style="overflow-wrap:anywhere">{{ $m->reason ?? '关联业务流水' }}
+                        @if ($admin && $m->reference_type)<br><small class="text-muted">{{ $references[$m->reference_type] ?? '关联业务' }}{{ $m->reference_id ? ' #'.$m->reference_id : '' }}</small>@endif
                     </td><td>{{ $m->actor_name ?? ($m->actor_id ? '用户 #'.$m->actor_id : '系统') }}</td>
                 </tr>
             @empty

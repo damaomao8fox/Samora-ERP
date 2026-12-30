@@ -23,6 +23,10 @@ Route::post('/register', 'Auth\RegisterController@register')->middleware('thrott
 Route::middleware(['auth', 'verified', 'isAdmin'])->group(function () {
     Route::get('/dashboard/admin-invitations', 'AdminInvitationController@index')->name('admin-invitations.index');
     Route::post('/dashboard/admin-invitations', 'AdminInvitationController@store')->middleware('throttle:10,1,admin-invite:')->name('admin-invitations.store');
+    Route::get('/dashboard/positions', 'AdminPositionController@index')->name('positions.index');
+    Route::post('/dashboard/positions', 'AdminPositionController@store')->name('positions.store');
+    Route::post('/dashboard/positions/{position}/update', 'AdminPositionController@update')->whereNumber('position')->name('positions.update');
+    Route::post('/dashboard/positions/assign', 'AdminPositionController@assign')->name('positions.assign');
 });
 
 /*
@@ -51,7 +55,9 @@ Route::get('/dashboard/company', 'CompanyController@index')->name('company');
 Route::get('/dashboard/report', 'ReportController@index')->name('dashboard-report');
 Route::get('/dashboard/changePassword', 'ChangePasswordController@index')->name('dashboard-change-password');
 Route::get('/dashboard/inventory', 'InventoryController@index')->name('dashboard-inventory');
-Route::middleware(['auth', 'verified', 'isAdmin'])->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/staff', 'StaffWorkspaceController@index')->name('staff.index');
+    Route::get('/staff/documents/{kind}', 'StaffWorkspaceController@documents')->whereIn('kind',['sales','purchase','expense'])->name('staff.documents');
     Route::get('/dashboard/inventory/warehouses', 'WarehouseInventoryController@index')->name('inventory.warehouses');
     Route::post('/dashboard/inventory/warehouses', 'WarehouseInventoryController@storeWarehouse')->name('inventory.warehouses.store');
     Route::post('/dashboard/inventory/movements', 'WarehouseInventoryController@postMovement')->name('inventory.movements.store');
