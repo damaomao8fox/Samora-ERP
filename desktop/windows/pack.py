@@ -61,7 +61,7 @@ with args.runtime_payload.open('rb') as fp:
     for block in iter(lambda: fp.read(1024*1024), b''):
         runtime_digest.update(block)
 if base == 'b194341fd2cc29e9b469f8bdf033c6ffab67dc8f':
-    check(runtime_digest.hexdigest() == 'e5de823bbe9b9da5634edb7487f2daa5faeedc9c2efb19b3dfce25807b6fe53fb',
+    check(runtime_digest.hexdigest() == 'e5de823bbe9b9da5634edb7487f2daa5faedc9c2efb19b3dfce25807b6fe53fb',
           'Runtime archive is not the verified v1.0.0 base payload.')
 
 desktop_files = ('desktop-init.php','desktop-upgrade.php','desktop-upgrade-migrations.json',
