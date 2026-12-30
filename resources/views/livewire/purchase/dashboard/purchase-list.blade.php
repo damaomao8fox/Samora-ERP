@@ -1,4 +1,7 @@
 <div>
+  @if ($errors->any())
+    <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
+  @endif
 
   <x-list-component>
     <x-slot name="listInfo">

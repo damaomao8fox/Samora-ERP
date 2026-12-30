@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Services\Inventory\WarehouseInventoryService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\UploadedFile;
@@ -35,7 +36,11 @@ class ProductService
         $data['featured_product'] = 'no';
 
         /* Create the product */
-        $product = Product::create($data);
+        $product = DB::transaction(function () use ($data) {
+            $product = Product::create($data);
+            app(WarehouseInventoryService::class)->initializeProduct($product->getKey());
+            return $product;
+        }, 3);
         
         // For now only create product with minimum info.
         //
@@ -151,7 +156,7 @@ class ProductService
     {
         $product = Product::find($product_id);
 
-        if (count($product->saleInvoiceItems) > 0) {
+        if (DB::table('warehouse_stocks')->where('product_id', $product_id)->exists() || count($product->saleInvoiceItems) > 0) {
             return false;
         } else if (count($product->saleQuotationItems) > 0) {
             return false;
@@ -169,6 +174,10 @@ class ProductService
     public function deleteProduct(int $product_id): void
     {
         $product = Product::find($product_id);
+
+        if (!$this->canDeleteProduct($product_id)) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['product'=>'商品已有关联业务或库存记录，请停用而不要删除。']);
+        }
 
         foreach ($product->productSpecifications as $productSpecification) {
             $productSpecification->delete();

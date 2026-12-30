@@ -2,6 +2,7 @@
 
 namespace App\Services\Shop;
 
+use App\Services\Inventory\TradeStockService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\UploadedFile;
@@ -40,10 +41,7 @@ class PurchaseService
      */
     public function canDeletePurchase(int $purchase_id): bool
     {
-        $purchase = Purchase::find($purchase_id);
-
-        // Todo
-        return true;
+        return app(TradeStockService::class)->canEditDocument('purchase', $purchase_id);
     }
 
     /**
@@ -54,20 +52,6 @@ class PurchaseService
      */
     public function deletePurchase(int $purchase_id): void
     {
-        $purchase = Purchase::find($purchase_id);
-
-        foreach ($purchase->purchasePayments as $purchasePayment) {
-            $purchasePayment->delete();
-        }
-
-        foreach ($purchase->purchaseAdditions as $purchaseAddition) {
-            $purchaseAddition->delete();
-        }
-
-        foreach ($purchase->purchaseItems as $purchaseItem) {
-            $purchaseItem->delete();
-        }
-
-        $purchase->delete();
+        app(TradeStockService::class)->removeDocument('purchase', $purchase_id);
     }
 }

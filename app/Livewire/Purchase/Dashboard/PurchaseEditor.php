@@ -120,7 +120,7 @@ class PurchaseEditor extends Component
 
     public function confirmRemoveItemFromPurchase($purchaseItemId): void
     {
-        $purchaseItem = PurchaseItem::find($purchaseItemId);
+        $purchaseItem = $this->purchase->purchaseItems()->findOrFail($purchaseItemId);
 
         $this->deletingPurchaseItem = $purchaseItem;
         $this->modes['deletingPurchaseItemMode'] = true;

@@ -4,6 +4,8 @@ namespace App\Livewire\Takeaway;
 
 use Livewire\Component;
 use Illuminate\View\View;
+use App\Services\Inventory\TradeStockService;
+use Illuminate\Support\Facades\DB;
 use App\Models\Takeaway\Takeaway;
 
 class TakeawayListConfirmDelete extends Component
@@ -15,46 +17,14 @@ class TakeawayListConfirmDelete extends Component
         return view('livewire.takeaway.takeaway-list-confirm-delete');
     }
 
-    public function deleteTakeaway(Takeaway $takeaway): void
+    public function deleteTakeaway(): void
     {
-        $saleInvoice = $takeaway->saleInvoice;
-
-        /* Delete any payments for this sale invoice */
-        foreach ($saleInvoice->saleInvoicePayments as $saleInvoicePayment) {
-            $saleInvoicePayment->delete();
-        }
-
-        /* Delete sale invoice items. */
-        foreach ($saleInvoice->saleInvoiceItems as $saleInvoiceItem) {
-            $this->updateInventory($saleInvoiceItem);
-            $saleInvoiceItem->delete();
-        }
-
-        /* Delete sale invoice additions. */
-        foreach ($saleInvoice->saleInvoiceAdditions as $saleInvoiceAddition) {
-            $saleInvoiceAddition->delete();
-        }
-
-        $saleInvoice->delete();
-
-        $takeaway->delete();
-
+        DB::transaction(function () {
+            $takeaway = Takeaway::lockForUpdate()->findOrFail($this->takeaway->getKey());
+            app(TradeStockService::class)->removeDocument('sale', $takeaway->saleInvoice->getKey());
+            $takeaway->delete();
+        }, 5);
         $this->dispatch('takeawayDeleted');
     }
 
-    public function updateInventory($saleInvoiceItem): void
-    {
-        $product = $saleInvoiceItem->product;
-
-        if ($product->baseProduct) {
-            $baseProduct = $product->baseProduct;
-
-            $additionQty = $product->inventory_unit_consumption * $saleInvoiceItem->quantity;
-            $baseProduct->stock_count += $additionQty;
-            $baseProduct->save();
-        } else {
-            $product->stock_count += $saleInvoiceItem->quantity; 
-            $product->save();
-        }
-    }
 }

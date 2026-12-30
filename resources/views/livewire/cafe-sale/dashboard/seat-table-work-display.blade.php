@@ -1,4 +1,7 @@
 <div>
+  @if ($errors->any())
+    <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
+  @endif
 
   @if ($seatTable->isBooked())
     @livewire ('sale-invoice.dashboard.sale-invoice-work', ['saleInvoice' => $seatTable->getCurrentBooking()->saleInvoice,])

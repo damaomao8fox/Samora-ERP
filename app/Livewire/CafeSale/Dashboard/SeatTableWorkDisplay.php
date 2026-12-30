@@ -6,6 +6,7 @@ use Livewire\Component;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Services\Inventory\TradeStockService;
 use App\Traits\ModesTrait;
 use App\Models\SeatTable\SeatTable;
 use App\Models\SeatTable\SeatTableBooking;
@@ -18,7 +19,7 @@ class SeatTableWorkDisplay extends Component
 
     public SeatTable $seatTable;
 
-    public ?SaleInvoiceItem $deletingSaleInvoiceItem = null; 
+    public ?SaleInvoiceItem $deletingSaleInvoiceItem = null;
 
     public $modes = [
         'addItem' => true,
@@ -66,6 +67,7 @@ class SeatTableWorkDisplay extends Component
         $saleInvoice->sale_invoice_date = date('Y-m-d');
         $saleInvoice->seat_table_booking_id = $seatTableBooking->seat_table_booking_id;
         $saleInvoice->payment_status = 'pending';
+        $saleInvoice->creation_status = 'progress';
 
         /* User which created this record. */
         $saleInvoice->creator_id = Auth::user()->id;
@@ -119,7 +121,7 @@ class SeatTableWorkDisplay extends Component
 
     public function confirmRemoveItemFromCurrentBooking($saleInvoiceItemId): void
     {
-        $saleInvoiceItem = SaleInvoiceItem::find($saleInvoiceItemId);
+        $saleInvoiceItem = $this->seatTable->getCurrentBooking()->saleInvoice->saleInvoiceItems()->findOrFail($saleInvoiceItemId);
 
         $this->deletingSaleInvoiceItem = $saleInvoiceItem;
         $this->enterMode('confirmRemoveSaleInvoiceItem');
@@ -127,32 +129,11 @@ class SeatTableWorkDisplay extends Component
 
     public function removeItemFromCurrentBooking($saleInvoiceItemId): void
     {
-        $saleInvoiceItem = SaleInvoiceItem::find($saleInvoiceItemId);
-
-        DB::beginTransaction();
-
-        try {
-            $product = $saleInvoiceItem->product;
-            $quantity = $saleInvoiceItem->quantity;
-
-            $saleInvoiceItem->delete_reason = 'Removed by user';
-            $saleInvoiceItem->save();
-            $saleInvoiceItem->delete();
-
-            /* Reverse stock count */
-            $this->updateInventory($product, $quantity, 'in');
-
-            DB::commit();
-
-            $this->dispatch('updatePaymentComponent');
-        } catch (\Exception $e) {
-            DB::rollback();
-            session()->flash('errorDbTransaction', __('Some error in DB transaction.'));
-        }
-
+        $invoice = $this->seatTable->getCurrentBooking()->saleInvoice;
+        app(TradeStockService::class)->removeLine('sale', $invoice->getKey(), (int)$saleInvoiceItemId);
         $this->deletingSaleInvoiceItem = null;
         $this->exitMode('confirmRemoveSaleInvoiceItem');
-        $this->render();
+        $this->dispatch('updatePaymentComponent');
     }
 
     public function exitDeleteSaleInvoiceItem(): void
@@ -164,34 +145,6 @@ class SeatTableWorkDisplay extends Component
     public function enterMultiMode($modeName): void
     {
         $this->modes[$modeName] = true;
-    }
-
-    public function updateInventory($product, $quantity, $direction): void
-    {
-        if ($product->baseProduct) {
-            $baseProduct = $product->baseProduct;
-            $diffQty = $product->inventory_unit_consumption * $quantity;
-
-            if ($direction == 'in') {
-                $baseProduct->stock_count += $diffQty;
-            } else if ($direction == 'out') {
-                $baseProduct->stock_count -= $diffQty;
-            } else {
-                // Todo
-            }
-
-            $baseProduct->save();
-        } else {
-            if ($direction == 'in') {
-                $product->stock_count += $quantity; 
-            } else if ($direction == 'out') {
-                $product->stock_count -= $quantity; 
-            } else {
-                // Todo
-            }
-
-            $product->save();
-        }
     }
 
     public function deleteSeatTable(): void

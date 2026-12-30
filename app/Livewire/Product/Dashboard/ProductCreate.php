@@ -84,6 +84,7 @@ class ProductCreate extends Component
      */
     public function store(ProductService $productService): void
     {
+        \Illuminate\Support\Facades\Gate::authorize('is-verified-admin');
         $validatedData = $this->validate([
             'name' => 'required',
             'product_category_id' => 'required|integer',
@@ -99,7 +100,7 @@ class ProductCreate extends Component
         /* Stock/inventory related validation */
         if ($validatedData['stock_applicable'] == 'yes' && $this->product_type != 'sub') {
             $validatedData += $this->validate([
-                'opening_stock_count' => 'required|integer',
+                'opening_stock_count' => 'required|integer|min:0|max:2147483647',
                 'stock_notification_count' => 'nullable|integer',
                 'inventory_unit' => 'required',
             ]);
@@ -107,7 +108,7 @@ class ProductCreate extends Component
 
         /* Add inventory unit consumption validation for sub-products */
         if (!empty($this->base_product_id) && $this->base_product_id != '---') {
-            $validatedData['inventory_unit_consumption'] = $this->inventory_unit_consumption;
+            $validatedData += $this->validate(['inventory_unit_consumption' => 'required|integer|min:1']);
         }
 
         /* Create product using the service */

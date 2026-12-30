@@ -4,7 +4,8 @@ namespace App\Livewire\SaleInvoice\Dashboard;
 
 use App\Traits\ModesTrait;
 use Illuminate\View\View;
-use App\Traits\InventoryTrait;
+use App\Services\Inventory\TradeStockService;
+use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 use App\Models\Product\Product;
 use App\Models\Product\ProductCategory;
@@ -14,7 +15,6 @@ use App\Models\Takeaway\Takeaway;
 class SaleInvoiceEditorAddItem extends Component
 {
     use ModesTrait;
-    use InventoryTrait;
 
     public $saleInvoice;
 
@@ -38,7 +38,6 @@ class SaleInvoiceEditorAddItem extends Component
         'productSelected' => false,
     ];
 
-
     public function mount(): void
     {
         // $this->products = Product::where('name', 'like', '%'.$this->add_item_name.'%')
@@ -58,59 +57,17 @@ class SaleInvoiceEditorAddItem extends Component
 
     public function addItemToSaleInvoice(): void
     {
-        if (! $this->selectedProduct) {
+        if (!$this->selectedProduct || (int)$this->product_id !== (int)$this->selectedProduct->getKey()) return;
+        try {
+            app(TradeStockService::class)->addSale($this->saleInvoice->getKey(), $this->product_id, $this->quantity);
+        } catch (ValidationException $e) {
+            session()->flash('errorMessage', collect($e->errors())->flatten()->first());
             return;
         }
-
-        /* Check if enough stock/inventory is available. */
-        if ($this->selectedProduct->stock_applicable == 'yes') {
-          if (! $this->stockAvailable($this->selectedProduct, $this->quantity)) {
-              return;
-          }
-        }
-
-        /*
-         * If same product added before just increase the count.
-         * Else, create a new sale invoice item.
-         *
-         */
-
-        $saleInvoiceItem = $this->checkExistingItemsForProduct($this->saleInvoice, $this->product_id);
-
-        if ($saleInvoiceItem) {
-            /* Update existing sale invoice item. */
-            $saleInvoiceItem->quantity += $this->quantity;
-            $saleInvoiceItem->save();
-
-            $this->updateSaleInvoiceTotalAmount($this->saleInvoice, $saleInvoiceItem, $this->quantity);
-        } else {
-            /* Add sale_invoice_item to sale_invoice */
-            $saleInvoiceItem = new SaleInvoiceItem;
-
-            $saleInvoiceItem->sale_invoice_id = $this->saleInvoice->sale_invoice_id;
-            $saleInvoiceItem->product_id = $this->product_id;
-            $saleInvoiceItem->quantity = $this->quantity;
-            $saleInvoiceItem->price_per_unit = Product::find($this->product_id)->selling_price;
-
-            $saleInvoiceItem->save();
-
-            /* Update sale_invoice total amount. */
-            $saleInvoice = $this->saleInvoice;
-            $saleInvoice->total_amount += $saleInvoiceItem->getTotalAmount();
-            $saleInvoice->save();
-        }
-
-        /* Do inventory management */
-        $product = Product::find($this->product_id);
-
-        $this->doInventoryUpdate($product, $this->quantity, 'out');
-
+        $this->saleInvoice->refresh();
         $this->resetInputFields();
         $this->dispatch('itemAddedToSaleInvoice');
-
-        if ($this->modes['showMobForm']) {
-            $this->exitMode('showMobForm');
-        }
+        if ($this->modes['showMobForm']) $this->exitMode('showMobForm');
     }
 
     public function updateProductList(): void
@@ -168,25 +125,6 @@ class SaleInvoiceEditorAddItem extends Component
                 ->products()->where('is_base_product', false)
                 ->orderBy('name', 'ASC')
                 ->get();
-    }
-
-    public function checkExistingItemsForProduct($saleInvoice, $productId): SaleInvoiceItem|null
-    {
-        foreach ($saleInvoice->saleInvoiceItems as $saleInvoiceItem) {
-            if ($saleInvoiceItem->product_id == $productId) {
-                return $saleInvoiceItem;
-            }
-        }
-
-        return null;
-    }
-
-    public function updateSaleInvoiceTotalAmount($saleInvoice, $saleInvoiceItem, $quantity): void
-    {
-        $product = $saleInvoiceItem->product;
-
-        $saleInvoice->total_amount += $product->selling_price * $quantity;
-        $saleInvoice->save();
     }
 
     public function showAddItemFormMob(): void

@@ -1,4 +1,7 @@
 <div style="width: 1000px !important;">
+  @if ($errors->any())
+    <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
+  @endif
 
   <div class="modal enter" tabindex="-1" role="dialog" data-backdrop="static" id="purchaseItemDeleteConfirmModal">
     <div class="modal-dialog" role="document">
@@ -32,7 +35,7 @@
           </div>
 
           <div class="mx-2 ml-3 mt-3 mb-3">
-            <button wire:click="deletePurchaseItem({{ $purchaseItem }})"
+            <button wire:click="deletePurchaseItem"
                 class="btn btn-sm btn-danger mr-3 p-2"
                 data-dismiss="modal">
               {{ __('Remove') }}

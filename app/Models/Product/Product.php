@@ -209,37 +209,18 @@ class Product extends Model
         return $this->hasMany('App\Models\Product\ProductOption', 'product_id', 'product_id');
     }
 
-    public function isUsedToday()
+    public function isUsedToday(): bool
     {
-        $openingStockTimestamp = $this->opening_stock_timestamp;
+        // Imported/legacy items may not have an opening timestamp. Never compare null with ">".
+        $opening = $this->opening_stock_timestamp;
+        $today = now()->toDateString();
+        $day = fn (Builder $q, string $column) => $q->where($column, $today)
+            ->when($opening !== null, fn (Builder $q) => $q->where('created_at', '>', $opening));
 
-        if (
-            count($this->purchaseItems()
-                ->whereHas('purchase',
-                    function (Builder $query)
-                      use($openingStockTimestamp) {
-                        $query->where('created_at', '>', $openingStockTimestamp)
-                            ->where('purchase_date',  date('Y-m-d'));
-                })->get()) > 0
-
-        ) {
-            return true;
-        }
-
-        if (
-            count($this->saleInvoiceItems()
-                ->whereHas('saleInvoice',
-                    function (Builder $query)
-                      use($openingStockTimestamp) {
-                        $query->where('created_at', '>', $openingStockTimestamp)
-                            ->where('sale_invoice_date',  date('Y-m-d'));
-                })->get()) > 0
-
-        ) {
-            return true;
-        }
-
-        return false;
+        return \Illuminate\Support\Facades\DB::table('stock_movements')->where('product_id', $this->getKey())
+                ->where('type', '!=', 'opening')->whereBetween('created_at', [now()->startOfDay(), now()->endOfDay()])->exists()
+            || $this->purchaseItems()->whereHas('purchase', fn (Builder $q) => $day($q, 'purchase_date'))->exists()
+            || $this->saleInvoiceItems()->whereHas('saleInvoice', fn (Builder $q) => $day($q, 'sale_invoice_date'))->exists();
     }
 
     public function getLastSpecPosition()

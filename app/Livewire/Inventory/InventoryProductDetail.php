@@ -32,24 +32,11 @@ class InventoryProductDetail extends Component
 
     public function render(): View
     {
-        if ($this->product->stock_applicable == 'no') {
-            return '<div>Stock not enabled for this product</div>';
-        }
-
-        if ($this->product->opening_stock_timestamp === null) {
-            return '<div>Product inventory setting is wrong.
-            <br />
-            Opening stock time is not given.
-            <br />
-            Contact support for assistance.</div> ';
-        }
-
-        if ($this->product->opening_stock_count === null) {
-            return '<div>Product inventory setting is wrong.
-            <br />
-            Opening stock count not given.
-            <br />
-            Contact support for assistance.</div> ';
+        // A legacy document reconciliation needs an opening date and count.
+        // New warehouse activity is authoritative even when those fields are absent.
+        if ($this->product->stock_applicable !== 'yes' || $this->product->opening_stock_timestamp === null
+            || $this->product->opening_stock_count === null) {
+            return view('livewire.inventory.inventory-product-history-notice');
         }
 
         $this->getTransactionsForDateRange();

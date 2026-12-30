@@ -2,6 +2,7 @@
 
 namespace App\Services\Shop;
 
+use App\Services\Inventory\TradeStockService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\UploadedFile;
@@ -40,10 +41,7 @@ class SaleInvoiceService
      */
     public function canDeleteSaleInvoice(int $sale_invoice_id): bool
     {
-        $saleInvoice = SaleInvoice::find($sale_invoice_id);
-
-        // Todo
-        return true;
+        return app(TradeStockService::class)->canEditDocument('sale', $sale_invoice_id);
     }
 
     /**
@@ -54,20 +52,6 @@ class SaleInvoiceService
      */
     public function deleteSaleInvoice(int $sale_invoice_id): void
     {
-        $saleInvoice = SaleInvoice::find($sale_invoice_id);
-
-        foreach ($saleInvoice->saleInvoicePayments as $saleInvoicePayment) {
-            $saleInvoicePayment->delete();
-        }
-
-        foreach ($saleInvoice->saleInvoiceAdditions as $saleInvoiceAddition) {
-            $saleInvoiceAddition->delete();
-        }
-
-        foreach ($saleInvoice->saleInvoiceItems as $saleInvoiceItem) {
-            $saleInvoiceItem->delete();
-        }
-
-        $saleInvoice->delete();
+        app(TradeStockService::class)->removeDocument('sale', $sale_invoice_id);
     }
 }

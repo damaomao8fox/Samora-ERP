@@ -4,7 +4,7 @@ namespace App\Livewire\Purchase\Dashboard;
 
 use Livewire\Component;
 use Illuminate\View\View;
-use App\PurchaseItem;
+use App\Services\Inventory\TradeStockService;
 
 class PurchaseEditorConfirmPurchaseItemDelete extends Component
 {
@@ -15,44 +15,10 @@ class PurchaseEditorConfirmPurchaseItemDelete extends Component
         return view('livewire.purchase.dashboard.purchase-editor-confirm-purchase-item-delete');
     }
 
-    public function deletePurchaseItem(PurchaseItem $purchaseItem): void
+    public function deletePurchaseItem(): void
     {
-        $product = $purchaseItem->product;
-        $quantity = $purchaseItem->quantity;
-
-        $purchaseItem->delete();
-
-        /* Do inventory update */
-        $this->updateInventory($product, $quantity, 'out');
-
+        app(TradeStockService::class)->removeLine('purchase', $this->purchaseItem->purchase_id, $this->purchaseItem->getKey());
         $this->dispatch('purchaseItemDeleted');
     }
 
-    public function updateInventory($product, $quantity, $direction): void
-    {
-        if ($product->baseProduct) {
-            $baseProduct = $product->baseProduct;
-            $diffQty = $product->inventory_unit_consumption * $quantity;
-
-            if ($direction == 'in') {
-                $baseProduct->stock_count += $diffQty;
-            } else if ($direction == 'out') {
-                $baseProduct->stock_count -= $diffQty;
-            } else {
-                // Todo
-            }
-
-            $baseProduct->save();
-        } else {
-            if ($direction == 'in') {
-                $product->stock_count += $quantity; 
-            } else if ($direction == 'out') {
-                $product->stock_count -= $quantity; 
-            } else {
-                // Todo
-            }
-
-            $product->save();
-        }
-    }
 }

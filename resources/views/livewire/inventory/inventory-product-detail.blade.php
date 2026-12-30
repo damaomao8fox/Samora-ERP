@@ -3,6 +3,9 @@
   <h1 class="h5">
     {{ $product->name }}
   </h1>
+  <p class="alert alert-info">以下为历史采购、销售单据的推算记录，不包含手工出入库、跨仓调拨、盘点或退货。请在
+    <a class="alert-link" href="{{ route('inventory.warehouses', ['item'=>$product->product_id, 'q'=>$product->product_id]) }}">仓库作业台</a>核对当前结存与流水。</p>
+
 
   <div class="d-flex py-2 mb-3 border-top border-bottom  bg-white">
     <div class="mr-3">

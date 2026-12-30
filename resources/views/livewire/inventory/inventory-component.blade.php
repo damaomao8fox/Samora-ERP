@@ -27,7 +27,7 @@
       --}}
 
       @if ($modes['productDetail'])
-        @livewire ('inventory-product-detail', ['product' => $displayingProduct,])
+        @livewire ('inventory.inventory-product-detail', ['product' => $displayingProduct,])
       @elseif (true || $modes['productList'])
         {{-- Simple list --}}
         <div class="table-responsive bg-white border">
@@ -46,7 +46,7 @@
               @if (count($products) > 0)
                 @foreach ($products as $product)
                   @if ($product->stock_applicable == 'yes')
-                    <tr wire:click="displayProductDetail({{ $product }})" role="button">
+                    <tr wire:click="displayProductDetail({{ $product->product_id }})" role="button">
                       <td style="width: 50px;">
                         @if ($product->image_path)
                           <img src="{{ asset('storage/' . $product->image_path) }}" class="mr-3" style="width: 35px; height: 35px;">

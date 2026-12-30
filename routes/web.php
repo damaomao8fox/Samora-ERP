@@ -51,6 +51,13 @@ Route::get('/dashboard/company', 'CompanyController@index')->name('company');
 Route::get('/dashboard/report', 'ReportController@index')->name('dashboard-report');
 Route::get('/dashboard/changePassword', 'ChangePasswordController@index')->name('dashboard-change-password');
 Route::get('/dashboard/inventory', 'InventoryController@index')->name('dashboard-inventory');
+Route::middleware(['auth', 'verified', 'isAdmin'])->group(function () {
+    Route::get('/dashboard/inventory/warehouses', 'WarehouseInventoryController@index')->name('inventory.warehouses');
+    Route::post('/dashboard/inventory/warehouses', 'WarehouseInventoryController@storeWarehouse')->name('inventory.warehouses.store');
+    Route::post('/dashboard/inventory/movements', 'WarehouseInventoryController@postMovement')->name('inventory.movements.store');
+    Route::get('/dashboard/inventory/returns', 'InventoryReturnsController@index')->name('inventory.returns.index');
+    Route::post('/dashboard/inventory/returns', 'InventoryReturnsController@store')->name('inventory.returns.store');
+});
 Route::get('/dashboard/todo', 'TodoController@index')->name('dashboard-todo');
 Route::get('/dashboard/team', 'TeamController@index')->name('dashboard-team');
 Route::get('/dashboard/help', 'HelpController@index')->name('dashboard-help');
