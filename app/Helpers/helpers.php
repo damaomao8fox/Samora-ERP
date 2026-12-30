@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use App\Support\ModuleFlags;
 use App\Models\Company\Company;
 use App\Models\Cms\CmsTheme\CmsTheme;
 use App\Models\Cms\CmsNavMenu\CmsNavMenu;
@@ -14,7 +15,7 @@ if (!class_exists('App\Helpers\RouteHelper')) {
 if (!function_exists('has_module')) {
     function has_module(string $module): bool
     {
-        return config('app.modules.' . $module) == true;
+        return ModuleFlags::enabled($module);
     }
 }
 
@@ -22,6 +23,8 @@ if (!function_exists('share_global_view_data')) {
 
     function share_global_view_data(): void
     {
+        View::share('cmsTheme', null);
+        View::share('cmsNavMenu', null);
         if (!is_database_connected()) {
             return;
         }
@@ -32,12 +35,12 @@ if (!function_exists('share_global_view_data')) {
                 View::share('company', $company);
             }
 
-            if (Schema::hasTable('cms_theme')) {
+            if (ModuleFlags::enabled('cms') && Schema::hasTable('cms_theme')) {
                 $cmsTheme = CmsTheme::first();
                 View::share('cmsTheme', $cmsTheme);
             }
 
-            if (Schema::hasTable('cms_nav_menu')) {
+            if (ModuleFlags::enabled('cms') && Schema::hasTable('cms_nav_menu')) {
                 $cmsNavMenu = CmsNavMenu::first();
                 View::share('cmsNavMenu', $cmsNavMenu);
             }

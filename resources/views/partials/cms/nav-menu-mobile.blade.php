@@ -84,13 +84,15 @@
         @if ($cmsNavMenu)
           @foreach ($cmsNavMenu->cmsNavMenuItems()->orderBy('order', 'asc')->get() as $cmsNavMenuItem)
             @if ($cmsNavMenuItem->type == 'item')
+              @continue(! \App\Helpers\RouteHelper::webpageEnabled($cmsNavMenuItem->webpage))
               <li class="nav-item px-2 py-1 bg-transparent border-bottom">
                 <a class="nav-link h6 text-reset mb-0"
-                    href="{{ route('website-webpage-' . $cmsNavMenuItem->webpage->permalink) }}">
+                    href="{{ route('website-webpage', ['permalink' => ltrim($cmsNavMenuItem->webpage->permalink, '/')]) }}">
                   {{ \App\Support\UiLabels::display($cmsNavMenuItem->name) }}
                 </a>
               </li>
             @else
+              @continue(! $cmsNavMenuItem->cmsNavMenuDropdownItems->contains(fn ($i) => \App\Helpers\RouteHelper::webpageEnabled($i->webpage)))
               <li class="nav-item dropdown px-2 pt-1 border-bottom">
                 <a class="nav-link dropdown-toggle h6 mb-0 text-reset mb-1" href="#"
                     id="navbarDropdown-{{ \App\Support\UiLabels::display($cmsNavMenuItem->name) }}"
@@ -100,6 +102,7 @@
                 <div class="dropdown-menu p-0 bg-transparent border-0" aria-labelledby="navbarDropdown-{{ \App\Support\UiLabels::display($cmsNavMenuItem->name) }}">
                   @if ($cmsNavMenuItem->cmsNavMenuDropdownItems)
                     @foreach ($cmsNavMenuItem->cmsNavMenuDropdownItems as $cmsNavMenuDropdownItem)
+      @continue(! \App\Helpers\RouteHelper::webpageEnabled($cmsNavMenuDropdownItem->webpage))
                       <a class="dropdown-item border-bottom text-decoration-none py-2"
 
                           style="
@@ -110,7 +113,7 @@
                                 white
                               @endif;
                           "
-                          href="{{ route('website-webpage-' . $cmsNavMenuDropdownItem->webpage->permalink) }}"
+                          href="{{ route('website-webpage', ['permalink' => ltrim($cmsNavMenuDropdownItem->webpage->permalink, '/')]) }}"
                           onMouseOver="this.style.background='@if ($cmsTheme){{ $cmsTheme->top_header_bg_color }} @endif'; this.style.color='@if ($cmsTheme){{ $cmsTheme->top_header_text_color }} @endif'"
                       >
                         {{ \App\Support\UiLabels::display($cmsNavMenuDropdownItem->name) }}

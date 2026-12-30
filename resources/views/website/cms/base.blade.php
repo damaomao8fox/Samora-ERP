@@ -175,14 +175,20 @@
       | Header
       |
       --}}
-      @include (config('app.header_blade_file'))
+      @if (\App\Support\ModuleFlags::enabled('cms'))
+        @include (config('app.header_blade_file'))
+      @else
+        @include('partials.ecomm-website.core-header')
+      @endif
 
       {{--
       |
       | Nav menu
       |
       --}}
-      @include ('partials.cms.website.nav-menu.nav-menu-default')
+      @module('cms')
+        @include ('partials.cms.website.nav-menu.nav-menu-default')
+      @endmodule
 
       {{--
       |
@@ -199,7 +205,11 @@
       | Footer
       |
       --}}
-      @include (config('app.footer_blade_file'))
+      @if (\App\Support\ModuleFlags::enabled('cms'))
+        @include (config('app.footer_blade_file'))
+      @else
+        @include('partials.ecomm-website.core-footer')
+      @endif
     </div>
   @endif
 

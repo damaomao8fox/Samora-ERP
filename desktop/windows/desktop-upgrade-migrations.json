@@ -4,5 +4,6 @@
   "2026_12_30_000010_create_inventory_returns_table.php",
   "2026_12_30_000020_create_position_permissions_tables.php",
   "2026_12_30_000030_create_cn_accounting_tables.php",
-  "2026_12_30_000040_create_cn_vat_tables.php"
+  "2026_12_30_000040_create_cn_vat_tables.php",
+  "2026_12_30_000050_create_module_flags_table.php"
 ]

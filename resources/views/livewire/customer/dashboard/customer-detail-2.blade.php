@@ -85,6 +85,7 @@
         </div>
       </div>
 
+      @module('education')
       @if (false)
       <div class="bg-white border mb-2">
 
@@ -129,6 +130,7 @@
       </div>
       @endif
 
+      @endmodule
       {{--
          |
          | Sales history
@@ -226,6 +228,7 @@
         </div>
       </div>
 
+      @module('documents')
       <div class="row" style="margin: auto;">
         <div class="col-md-6">
           <div class="bg-white border p-2">
@@ -297,6 +300,7 @@
           </div>
         </div>
       </div>
+      @endmodule
     </div>
     @endif
   </div>

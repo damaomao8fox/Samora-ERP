@@ -41,33 +41,8 @@ return [
     'no_cmp_display'          => env('NO_CMP_DISPLAY', 'please_create_company'),
     'date_type'               => env('DATE_TYPE', 'standard'),
 
-    /*
-    |--------------------------------------------------------------------------
-    | Modules
-    |--------------------------------------------------------------------------
-    |
-    | These are the modules available. To enable a module, set its value to
-    | true. To disable a module, set its value to false.
-    |
-    */
-
-    'modules' => [
-        'dashboard'  => true,
-        'product'    => true,
-        'shop'       => true,
-        'cms'        => true,
-        'team'       => true,
-        'report'     => true,
-        'accounting' => true,
-        'crm'        => true,
-        'calendar'   => true,
-        'hr'         => true,
-        'project'    => true,
-        'document'   => true,
-        'school'     => true,
-        'hfn'        => true,
-        'educ'        => false,
-    ],
+    // Optional product modules are managed in the ERP's module settings.
+    // See config/modules.php; operational state is stored in the local database.
 
     /*
     |--------------------------------------------------------------------------

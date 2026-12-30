@@ -113,9 +113,11 @@
           </h2>
           <div>
             <div class="my-1">
-              <a href="/contact-us" class="text-reset text-decoration-none text-underline">
+              @module('marketing')
+<a href="/contact-us" class="text-reset text-decoration-none text-underline">
                 {{ __('Contact us') }}
               </a>
+@endmodule
             </div>
             <div class="my-1">
               <a href="/post" class="text-reset text-decoration-none text-underline">
@@ -166,7 +168,9 @@
 
         {{-- Subscribe us --}}
         <div class="col-md-3">
-          @livewire ('ecomm-website.subscribe-us', ['introMessage' => __('Please enter your email address to get latest updates on our activities.'),])
+          @module('marketing')
+@livewire ('ecomm-website.subscribe-us', ['introMessage' => __('Please enter your email address to get latest updates on our activities.'),])
+@endmodule
         </div>
       </div>
     </div>

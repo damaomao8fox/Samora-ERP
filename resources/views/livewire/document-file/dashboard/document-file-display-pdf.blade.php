@@ -1,7 +1,7 @@
 <div>
 
   <div>
-    <iframe src="{{ asset('storage/' . $documentFile->filePath) }}">
+    <iframe src="{{ route('dashboard-document-file-pdf-display', ['id' => $documentFile->document_file_id]) }}">
     </iframe>
   </div>
 

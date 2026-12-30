@@ -5,23 +5,23 @@ namespace App\Livewire\Appointment\Website;
 use Livewire\Component;
 use Illuminate\View\View;
 use Carbon\Carbon;
-use App\Company;
+use App\Models\Company\Company;
 use App\Models\Appointment\Appointment;
-use App\TeamMember;
+use App\Models\Team\TeamMember;
 
 class AppointmentCreate extends Component
 {
-    public Company $company;
+    public ?Company $company = null;
 
     public TeamMember $teamMember;
 
-    public string $appointment_date;
-    public string $appointment_time;
-    public string $applicant_name;
-    public string $applicant_phone;
-    public string $applicant_description;
+    public string $appointment_date = '';
+    public string $appointment_time = '';
+    public string $applicant_name = '';
+    public string $applicant_phone = '';
+    public string $applicant_description = '';
 
-    public array $availableTimes;
+    public array $availableTimes = [];
 
     public function render(): View
     {

@@ -49,7 +49,7 @@
       </div>
 
       <div class="modal-footer">
-        <a href="{{ route('website-webpage-' . \App\WebpageCategory::where('name', 'notice')->first()->webpages()->where('is_post', 'yes')->where('visibility', 'public')->orderBy('webpage_id', 'desc')->first()->permalink) }}"
+        <a href="{{ route('website-webpage', ['permalink' => ltrim(\App\WebpageCategory::where('name', 'notice')->first()->webpages()->where('is_post', 'yes')->where('visibility', 'public')->orderBy('webpage_id', 'desc')->first()->permalink, '/')]) }}"
             class="btn btn-primary">
               {{ __('Open this notice') }}
         </a>

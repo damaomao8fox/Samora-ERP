@@ -16,6 +16,7 @@
             <!-- Blog Posts -->
             <div class="row">
                 @foreach ($webpages as $webpage)
+        @continue(! \App\Helpers\RouteHelper::webpageEnabled($webpage))
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="card h-100 border-0 shadow-sm blog-card o-float-up">
                         <div class="blog-post-image @if (! $webpage->featured_image_path) bg-primary @endif">
@@ -58,7 +59,7 @@
                                     <i class="fas fa-user-circle mr-1"></i>
                                     By {{ $webpage->creator->name }}
                                 </small>
-                                <a href="{{ route('website-webpage-' . $webpage->permalink) }}" class="btn btn-outline-primary btn-sm o-hover-left">
+                                <a href="{{ route('website-webpage', ['permalink' => ltrim($webpage->permalink, '/')]) }}" class="btn btn-outline-primary btn-sm o-hover-left">
                                     {{ __('Read More') }} <i class="fas fa-arrow-right ml-1"></i>
                                 </a>
                             </div>

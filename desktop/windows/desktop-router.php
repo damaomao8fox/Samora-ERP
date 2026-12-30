@@ -29,10 +29,16 @@ if ($uri !== '/' && $uri !== '/index.php') {
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') readfile($logo);
         return true;
     }
-    if (strpos($uri, '/storage/') === 0) {
+    if (stripos($uri, '/storage/') === 0) {
         $base = realpath(getenv('LARAVEL_STORAGE_PATH').'/app/public');
         $target = $base !== false ? realpath($base.'/'.substr($uri, 9)) : false;
         if ($target === false || !$within($target, $base) || !is_file($target)) {
+            http_response_code(404); exit('Not found');
+        }
+        // Document files must go through the gated Laravel preview endpoint,
+        // never through the public storage shortcut (even with the module on).
+        $documents = realpath($base.'/documentFile');
+        if ($documents !== false && $within($target, $documents)) {
             http_response_code(404); exit('Not found');
         }
         $type = (new finfo(FILEINFO_MIME_TYPE))->file($target) ?: 'application/octet-stream';

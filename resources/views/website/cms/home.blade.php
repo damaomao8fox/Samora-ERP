@@ -34,7 +34,9 @@
 @endsection
 
 @section ('content')
-  @livewire ('cms.website.latest-notice-ticker')
+  @module('collaboration')
+    @livewire ('cms.website.latest-notice-ticker')
+  @endmodule
   {{--
   |
   | Carousal component.
@@ -76,7 +78,9 @@
           </div>
           <div class="col-md-6 pt-5 px-md-5 pb-5">
             <div class="mb-5">
-              @include ('partials.school.school-quick-links-display')
+              @module('education')
+                @include ('partials.school.school-quick-links-display')
+              @endmodule
             </div>
             <div class="d-flex-rm flex-column-rm justify-content-center-rm h-100-rm">
               <h1 class="h1 mb-4 o-heading o-ascent-text-color">
@@ -104,7 +108,7 @@
                       @endif
                         ;
               ">
-                @if (\App\Models\Cms\Webpage\Webpage::where('name', 'Contact us')->orWhere('permalink', '/contact-us')->first())
+                @if (\App\Support\ModuleFlags::enabled('marketing') && \App\Models\Cms\Webpage\Webpage::where('name', 'Contact us')->orWhere('permalink', '/contact-us')->first())
                   <div class="border-rm" style="{{-- background-color: rgba(0, 0, 0, 0.5) --}}">
                     <a href="{{ \App\Models\Cms\Webpage\Webpage::where('name', 'Contact us')->orWhere('permalink', '/contact-us')->first()->permalink }}"
                         class="btn btn-primary py-3 o-heading text-white h4 badge-pill px-4 o-float-up"
@@ -182,7 +186,8 @@
         @if (count($featuredWebpages) > 0)
           <div class="row mb-4" style="margin: auto;">
             @foreach ($featuredWebpages as $webpage)
-              <div class="col-6 mb-1 p-0 pr-1 border bg-danger"> <a href="{{ route('website-webpage-' . $webpage->permalink) }}">
+              @continue(! \App\Helpers\RouteHelper::webpageEnabled($webpage))
+              <div class="col-6 mb-1 p-0 pr-1 border bg-danger"> <a href="{{ route('website-webpage', ['permalink' => ltrim($webpage->permalink, '/')]) }}">
                   <div style="
                     background-image: @if ($cmsTheme)
                       url({{ asset('storage/' . $webpage->featured_image_path) }})
@@ -318,7 +323,9 @@
   --}}
   <div class="container-fluid py-5 border-rm bg-light-rm text-white" style="background-color: #001a2a;">
     <div class="container">
-      @livewire ('testimonial.website.testimonial-list')
+      @module('marketing')
+        @livewire ('testimonial.website.testimonial-list')
+      @endmodule
     </div>
   </div>
 

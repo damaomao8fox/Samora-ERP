@@ -3,11 +3,12 @@
   @if (false)
     @if (count($posts) > 0)
       @foreach ($posts as $post)
+        @continue(! \App\Helpers\RouteHelper::webpageEnabled($post))
         <div class="bg-white border mb-2 o-border-radius py-3 my-4 px-3 o-float-up">
           <div class="text-dark">
             <div class="row" style="margin: auto;">
               <div class="col-md-8 p-0">
-                <a href="{{ route('website-webpage-' . $post->permalink) }}" class="text-reset">
+                <a href="{{ route('website-webpage', ['permalink' => ltrim($post->permalink, '/')]) }}" class="text-reset">
                   <h2 class="h5 o-heading">
                     {{ $post->name }}
                   </h2>
@@ -46,6 +47,7 @@
               <!-- Blog Posts -->
               <div class="row">
                   @foreach ($posts as $post)
+        @continue(! \App\Helpers\RouteHelper::webpageEnabled($post))
                   <div class="col-lg-4 col-md-6 mb-5">
                     <div class="d-flex flex-column h-100 o-float-up">
                       @if ($post->hasCategory('notice'))
@@ -98,7 +100,7 @@
                                       <i class="fas fa-user-circle mr-1"></i>
                                       By {{ $post->creator->name }}
                                   </small>
-                                  <a href="{{ route('website-webpage-' . $post->permalink) }}" class="btn btn-outline-primary btn-sm o-hover-left">
+                                  <a href="{{ route('website-webpage', ['permalink' => ltrim($post->permalink, '/')]) }}" class="btn btn-outline-primary btn-sm o-hover-left">
                                       {{ __('Read More') }} <i class="fas fa-arrow-right ml-1"></i>
                                   </a>
                               </div>

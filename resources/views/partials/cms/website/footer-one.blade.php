@@ -89,17 +89,23 @@
           </div>
 
           <div class="my-4">
-            <a href="/contact-us" class="text-decoration-none">{{ __('Contact us') }}</a>
+            @module('marketing')
+<a href="/contact-us" class="text-decoration-none">{{ __('Contact us') }}</a>
+@endmodule
             <br/>
             <a href="/post" class="text-decoration-none">{{ __('Blog') }}</a>
             <br/>
-            <a href="/write-testimonial" class="text-decoration-none">{{ __('Feedback') }}</a>
+            @module('marketing')
+<a href="/write-testimonial" class="text-decoration-none">{{ __('Feedback') }}</a>
+@endmodule
           </div>
         </div>
 
         <div class="col-md-4 py-4">
           {{-- Subscribe us --}}
-          @livewire ('ecomm-website.subscribe-us')
+          @module('marketing')
+@livewire ('ecomm-website.subscribe-us')
+@endmodule
 
           <h2 class="h5 my-3 font-weight-bold">
             {{ __('Follow us') }}

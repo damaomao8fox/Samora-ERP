@@ -11,7 +11,7 @@
                   @if ($notices != null && count($notices) >0)
                     @foreach ($notices as $notice)
                       <span class="o-ticker-item">
-                          <a href="{{ route('website-webpage-' . $notice->permalink) }}" class="text-decoration-none text-reset">
+                          <a href="{{ route('website-webpage', ['permalink' => ltrim($notice->permalink, '/')]) }}" class="text-decoration-none text-reset">
                             📢
                             {{ $notice->name }}
                           </a>

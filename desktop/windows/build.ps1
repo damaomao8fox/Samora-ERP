@@ -22,7 +22,7 @@ if($LASTEXITCODE){throw 'Uninstaller compile failed'}
 $worktreeFlag=@(); if($WorkingTree){$worktreeFlag+='--working-tree'}
 & python (Join-Path $PSScriptRoot 'pack.py') --runtime-payload $runtime --base-ref $BaseRef --output $output @worktreeFlag
 if($LASTEXITCODE){throw 'Payload assembly failed'}
-$exe=Join-Path $output 'Samora-ERP-0.1.0-dev-Windows-x86_64-Setup.exe'
+$exe=Join-Path $output 'Samora-ERP-0.1.1-dev-Windows-x86_64-Setup.exe'
 & $csc /nologo /target:winexe /platform:x64 /optimize+ /main:Setup /reference:System.Windows.Forms.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:Microsoft.CSharp.dll "/win32icon:$ico" "/resource:$output\payload.zip,payload" "/out:$exe" $installer
 if($LASTEXITCODE){throw 'Installer compile failed'}
 $bytes=[IO.File]::ReadAllBytes($exe)

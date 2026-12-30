@@ -1,9 +1,9 @@
 <div>
-  <a href="{{ route($btnRoute) }}"
+  <a href="{{ route($btnRoute, $btnParams ?? []) }}"
       class="btn font-weight-bold p-3 rounded-0"
       style="
           background-color:
-              @if(Route::current()->getName() == $btnRoute)
+              @if(url()->current() === route($btnRoute, $btnParams ?? []))
                 @if ($cmsTheme)
                   {{ $cmsTheme->ascent_bg_color }}
                 @else
@@ -13,7 +13,7 @@
               @endif
           ;
           color:
-              @if(Route::current()->getName() == $btnRoute)
+              @if(url()->current() === route($btnRoute, $btnParams ?? []))
                @if ($cmsTheme)
                  {{ $cmsTheme->ascent_text_color }}
                @else

@@ -20,12 +20,12 @@ try {
         if(!DB::table('migrations')->where('migration',basename($file,'.php'))->exists())$pending[]=$file;
     }
     if (!$pending) {
-        foreach(['admin_invitations','warehouses','warehouse_stocks','stock_movements','inventory_returns','rbac_positions','rbac_position_permissions','rbac_position_warehouses','rbac_user_positions','cn_books','cn_accounts','cn_periods','cn_vouchers','cn_voucher_lines','cn_vat_rules','cn_vat_records'] as $table) if(!Schema::hasTable($table))throw new RuntimeException('Desktop schema incomplete.');
+        foreach(['admin_invitations','warehouses','warehouse_stocks','stock_movements','inventory_returns','rbac_positions','rbac_position_permissions','rbac_position_warehouses','rbac_user_positions','cn_books','cn_accounts','cn_periods','cn_vouchers','cn_voucher_lines','cn_vat_rules','cn_vat_records','erp_module_flags'] as $table) if(!Schema::hasTable($table))throw new RuntimeException('Desktop schema incomplete.');
         echo "Desktop schema current.\n"; exit(0);
     }
     $parent=dirname($database).DIRECTORY_SEPARATOR.'Backups';
     if (!is_dir($parent) && !mkdir($parent,0700,true)) throw new RuntimeException('Cannot create backup folder.');
-    $backup=$parent.DIRECTORY_SEPARATOR.'samora-before-cn-finance-upgrade-'.date('Ymd-His').'-'.bin2hex(random_bytes(4)).'.sqlite';
+    $backup=$parent.DIRECTORY_SEPARATOR.'samora-before-schema-upgrade-'.date('Ymd-His').'-'.bin2hex(random_bytes(4)).'.sqlite';
     if (file_exists($backup)) throw new RuntimeException('Backup name conflict.');
     DB::connection()->getPdo()->prepare('VACUUM INTO ?')->execute([$backup]);
     $verify=new PDO('sqlite:'.$backup);
@@ -37,7 +37,7 @@ try {
         echo $kernel->output();
         if($exit!==0)throw new RuntimeException('Database upgrade failed; original backup retained.');
     }
-    foreach(['admin_invitations','warehouses','warehouse_stocks','stock_movements','inventory_returns','rbac_positions','rbac_position_permissions','rbac_position_warehouses','rbac_user_positions','cn_books','cn_accounts','cn_periods','cn_vouchers','cn_voucher_lines','cn_vat_rules','cn_vat_records'] as $table) if(!Schema::hasTable($table))throw new RuntimeException('Expected desktop table missing: '.$table);
+    foreach(['admin_invitations','warehouses','warehouse_stocks','stock_movements','inventory_returns','rbac_positions','rbac_position_permissions','rbac_position_warehouses','rbac_user_positions','cn_books','cn_accounts','cn_periods','cn_vouchers','cn_voucher_lines','cn_vat_rules','cn_vat_records','erp_module_flags'] as $table) if(!Schema::hasTable($table))throw new RuntimeException('Expected desktop table missing: '.$table);
     if(DB::table('users')->count()!==$before || count(DB::select('PRAGMA foreign_key_check'))!==0)throw new RuntimeException('Upgrade validation failed; original backup retained.');
-    echo "China finance schema upgraded; existing accounts and business records retained.\n";
+    echo "Desktop schema upgraded; existing accounts and business records retained.\n";
 } catch(Throwable $e) { fwrite(STDERR,get_class($e).': '.$e->getMessage()."\n"); exit(1); }

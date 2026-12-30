@@ -64,6 +64,10 @@ if base == 'b194341fd2cc29e9b469f8bdf033c6ffab67dc8f':
     check(runtime_digest.hexdigest() == 'e5de823bbe9b9da5634edb7487f2daa5faedc9c2efb19b3dfce25807b6fe53fb',
           'Runtime archive is not the verified v1.0.0 base payload.')
 
+if base == '3e93d27429d71e55ff66500324d1a68a277a2a05':
+    check(runtime_digest.hexdigest() == '4e78c38b311df68c41e45f6575b2949842c8079cc3b1a6bb976225cab0d07ff8',
+          'Runtime archive is not the verified Samora 0.1.0-dev payload.')
+
 desktop_files = ('desktop-init.php','desktop-upgrade.php','desktop-upgrade-migrations.json',
                  'desktop-demo-data.json','desktop-demo-seed.php','desktop-router.php')
 launchers = ('Samora.exe','Uninstall.exe')
@@ -132,7 +136,7 @@ with zipfile.ZipFile(output/'payload.zip') as z:
     check(all(f in names for f in required), 'Missing packaged runtime dependency.')
     print('Verified',len(names),'archive entries.')
 manifest = {
-    'product':'Samora ERP','development_version':'0.1.0-dev','source_commit':head,
+    'product':'Samora ERP','development_version':'0.1.1-dev','source_commit':head,
     'source_mode':'working-tree' if args.working_tree else 'clean-commit',
     'runtime_base_commit':base,'runtime_payload_sha256':runtime_digest.hexdigest(),
     'overlays':[{'path':p,'sha256':hashlib.sha256(b).hexdigest() if b is not None else None} for p,b in sorted(overlays.items())],

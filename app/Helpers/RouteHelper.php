@@ -2,82 +2,49 @@
 
 namespace App\Helpers;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Route;
 use App\Models\Cms\Webpage\Webpage;
+use App\Support\ModuleFlags;
 
 class RouteHelper
 {
-    private static array $skipCommands = [
-        'package:discover',
-        'optimize:clear',
-        'config:cache',
-        'route:cache',
-        'route:clear',
-        'view:cache',
-        'cache:clear',
-        'migrate',
-        'migrate:fresh',
-        'migrate:refresh',
-        'migrate:reset',
-        'migrate:rollback',
-        'migrate:status',
-        'db:seed'
-    ];
-
-
-    public static function canLoadDynamicRoutes(): bool
+    /** Only local content paths, never application endpoints or schemes. */
+    public static function isPublicPermalink(string $path): bool
     {
-        return self::isNotInSkipCommands() && self::isDatabaseConnected();
-    }
-
-
-    private static function isNotInSkipCommands(): bool
-    {
-        if (!app()->runningInConsole()) {
-            return true;
-        }
-
-        $command = $_SERVER['argv'][1] ?? '';
-        return !in_array($command, self::$skipCommands);
-    }
-
-
-    private static function isDatabaseConnected(): bool
-    {
-        try {
-            DB::connection()->getPdo();
-            return true;
-        } catch (\Exception $e) {
+        if (!preg_match('#^/(?!/)[\pL\pM\pN\x20._~!$&()+,;=@/-]+$#uD', $path)) {
             return false;
         }
+        if (preg_match('~(?:^|/)\.{1,2}(?:/|$)|//|/$~', $path)) {
+            return false;
+        }
+        return !preg_match('~^/(?:dashboard|staff|cms|api|livewire|storage|build|vendor|login|logout|register|password|email|user|checkout|product|document|book-appointment|vacancy|o|write-testimonial)(?:/|$)~i', $path);
     }
 
-
-    public static function loadWebpageRoutes(): void
+    /** Shared between the route, CMS navigation, and Livewire updates of an open page. */
+    public static function webpageEnabled(?Webpage $page): bool
     {
-        try {
-            if (!Schema::hasTable('webpage')) {
-                return;
-            }
-
-            $webpages = Webpage::where('visibility', 'public')->get();
-
-            foreach ($webpages as $webpage) {
-                Route::get($webpage->permalink, 'WebsiteController@webpage')
-                    ->name('website-webpage-' . $webpage->permalink);
-            }
-        } catch (\Exception $e) {
-            logger('Dynamic webpage routes loading failed: ' . $e->getMessage());
+        if (!$page || $page->visibility !== 'public' || !self::isPublicPermalink((string) $page->permalink)
+            || !ModuleFlags::enabled('cms')) {
+            return false;
         }
-    }
-
-
-    public static function loadDynamicRoutes(): void
-    {
-        if (self::canLoadDynamicRoutes()) {
-            self::loadWebpageRoutes();
+        $module = match (strtolower((string) $page->name)) {
+            'calendar' => 'collaboration',
+            'contact us' => 'marketing',
+            'downloads' => 'documents',
+            'careers' => 'recruitment',
+            'teams', 'sponsors', 'organizing committee', 'committee', 'fixtures' => 'events',
+            default => null,
+        };
+        if ($module && !ModuleFlags::enabled($module)) {
+            return false;
         }
+        $byPath = match (strtolower((string) $page->permalink)) {
+            '/calendar' => 'collaboration',
+            '/contact-us' => 'marketing',
+            default => null,
+        };
+        if ($byPath && !ModuleFlags::enabled($byPath)) {
+            return false;
+        }
+        return ModuleFlags::enabled('appointments') || !$page->webpageTeams()->exists();
     }
 }

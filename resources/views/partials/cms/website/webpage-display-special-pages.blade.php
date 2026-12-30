@@ -250,7 +250,7 @@
   @livewire ('cms.website.contact-component')
 
   {{-- Show quick contacts team if needed --}}
-  @if (count(\App\Models\Team\Team::whereRaw('LOWER(name) = LOWER(?)', ['Quick Contacts'])->first()?->teamMembers ?? []) > 0)
+  @if (\App\Support\ModuleFlags::enabled('events') && count(\App\Models\Team\Team::whereRaw('LOWER(name) = LOWER(?)', ['Quick Contacts'])->first()?->teamMembers ?? []) > 0)
     <div class="container-fluid px-3 py-2 border-top" style="background-color: #fff;">
       <div class="container p-0">
         @if (\App\Models\Team\Team::whereRaw('LOWER(name) = LOWER(?)', ['Quick Contacts'])->first())

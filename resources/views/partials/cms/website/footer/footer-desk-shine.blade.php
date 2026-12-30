@@ -26,9 +26,11 @@
         </h2>
         <div>
           <div class="mb-2">
-            <a href="/contact-us" class="text-reset text-decoration-none text-underline">
+            @module('marketing')
+<a href="/contact-us" class="text-reset text-decoration-none text-underline">
               {{ __('Contact us') }}
             </a>
+@endmodule
           </div>
           <div class="mb-2">
             <a href="/post" class="text-reset text-decoration-none text-underline">
@@ -85,10 +87,12 @@
         </div>
       </div>
       <div class="col-md-4 py-4">
-        @livewire ('ecomm-website.subscribe-us', [
+        @module('marketing')
+@livewire ('ecomm-website.subscribe-us', [
             'introMessage' => __('Please enter your email address to get latest updates on our activities.'),
             'headingTextColor' => config('app.website_footer_heading_color'),
         ])
+@endmodule
       </div>
       <div class="col-md-4 py-4">
       </div>

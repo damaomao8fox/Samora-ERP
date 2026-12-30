@@ -5,7 +5,8 @@
   <div class="dropdown-menu" aria-labelledby="navbarDropdown-{{ $loop->iteration }}">
     @if ($cmsNavMenuItem->cmsNavMenuDropdownItems)
       @foreach ($cmsNavMenuItem->cmsNavMenuDropdownItems as $cmsNavMenuDropdownItem)
-        <a class="dropdown-item" href="{{ route('website-webpage-' . $cmsNavMenuDropdownItem->webpage->permalink) }}">
+      @continue(! \App\Helpers\RouteHelper::webpageEnabled($cmsNavMenuDropdownItem->webpage))
+        <a class="dropdown-item" href="{{ route('website-webpage', ['permalink' => ltrim($cmsNavMenuDropdownItem->webpage->permalink, '/')]) }}">
           {{ $cmsNavMenuDropdownItem->name }}
         </a>
       @endforeach

@@ -41,7 +41,7 @@
                   <a href=" {{ route('website-document-file-pdf-display', $documentFile->document_file_id) }}" target="_blank" class="mr-3">
                     {{ __('View file') }}
                   </a>
-                  <a href=" {{ asset('storage/' . $documentFile->file_path) }}" class="mr-3" download="{{ $documentFile->name }}">
+                  <a href=" {{ route('website-document-file-pdf-display', ['id' => $documentFile->document_file_id, 'download' => 1]) }}" class="mr-3" download="{{ $documentFile->name }}">
                     {{ __('Download') }}
                   </a>
                 </td>

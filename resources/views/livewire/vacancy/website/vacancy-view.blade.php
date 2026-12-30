@@ -8,7 +8,7 @@
     <div class="text-muted">
       <span class="mr-3">
       {{ __('Posted on') }}
-      {{ $vacancy->created_at->toDateString() }}
+      {{ $vacancy->created_at?->toDateString() ?? '—' }}
       </span>
     </div>
 

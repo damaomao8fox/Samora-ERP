@@ -15,9 +15,9 @@ using System.Reflection;
 [assembly: AssemblyTitle("Samora ERP（钐合ERP）")]
 [assembly: AssemblyProduct("Samora ERP")]
 [assembly: AssemblyDescription("Samora ERP Chinese Windows x64 launcher")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
-[assembly: AssemblyInformationalVersion("0.1.0-dev")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
+[assembly: AssemblyInformationalVersion("0.1.1-dev")]
 
 internal static class Program {
     internal static string LocalData {get {return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SamoraERP","Desktop");}}
@@ -32,7 +32,7 @@ internal static class Program {
                 string password=Host.Secret();
                 host.Init("QA 管理员","qa@example.invalid",password);
                 host.Start();host.Smoke(password);host.Stop();host.Start();host.Smoke(password);
-                File.WriteAllText(Path.Combine(data,"smoke-result.txt"),"PASS: 59 public/admin routes, Chinese login, noticeboard, checkout, contact, CSS, restart (same routes), persistence and uploaded file storage; preloaded demo products, customers, notices visible.");
+                File.WriteAllText(Path.Combine(data,"smoke-result.txt"),"PASS: core public/admin routes, Chinese login, default-off module route protection, administrator module toggle and re-disable, CSS, restart, persistence and uploaded file storage; preloaded demo products and customers visible.");
             } return 0; }
             catch(Exception e){File.WriteAllText(Path.Combine(data,"smoke-result.txt"),"FAIL: "+e);return 1;}
         }
@@ -128,7 +128,8 @@ internal sealed class Host:IDisposable {
     void Append(string text){try{lock(this){File.AppendAllText(Log,DateTime.Now.ToString("s")+" "+text+"\r\n");}}catch(IOException){}}
     public void Smoke(string password){
         using(var c=new Client()){
-            foreach(var path in new[]{"/","/home","/about-us","/products","/calendar","/noticeboard","/gallery","/contact-us","/checkout","/user/signup","/write-testimonial","/login"}){string page=c.DownloadString(Url+path);if(path=="/noticeboard"&&!page.Contains("最新动态和公告"))throw new Exception("Noticeboard translation missing");if(path=="/checkout"&&!page.Contains("购物车为空"))throw new Exception("Empty checkout translation missing");if(path=="/contact-us"&&!page.Contains("联系我们"))throw new Exception("Contact translation missing");}
+            foreach(var path in new[]{"/","/home","/products","/checkout","/user/signup","/login"}){string page=c.DownloadString(Url+path);if(path=="/checkout"&&!page.Contains("购物车为空"))throw new Exception("Empty checkout translation missing");}
+            foreach(var path in new[]{"/about-us","/calendar","/noticeboard","/gallery","/contact-us","/write-testimonial"}) Expect404(c,path);
             if(!c.DownloadString(Url+"/storage/samora-erp.svg").Contains("<svg"))throw new Exception("Bundled brand logo missing");
             string login=c.DownloadString(Url+"/login");
             if(!c.HasCookie(new Uri(Url),"samora_erp_session"))throw new Exception("Isolated session cookie missing");
@@ -139,15 +140,31 @@ internal sealed class Host:IDisposable {
             c.Headers[HttpRequestHeader.ContentType]="application/x-www-form-urlencoded";
             string result=c.UploadString(Url+"/login",form);
             if(!result.Contains("工作台"))throw new Exception("Login failed");
-            foreach(var item in new[]{new[]{"dashboard","工作台"},new[]{"dashboard/product","商品"},new[]{"dashboard/accounting","会计"},new[]{"dashboard/purchase","采购"},new[]{"dashboard/customer","客户"}}){
+            foreach(var item in new[]{new[]{"dashboard","工作台"},new[]{"dashboard/product","商品"},new[]{"dashboard/china-accounting","会计"},new[]{"dashboard/purchase","采购"},new[]{"dashboard/customer","客户"}}){
                 var page=c.DownloadString(Url+"/"+item[0]);if(!page.Contains(item[1])||page.Contains("请输入密码"))throw new Exception("Page failed "+item[0]);
             }
-            foreach(var path in new[]{"/dashboard","/dashboard/product-category","/dashboard/product","/dashboard/sale","/dashboard/takeaway","/dashboard/sale-quotation","/dashboard/expense","/dashboard/purchase","/dashboard/customer","/dashboard/vendor","/dashboard/daybook","/dashboard/weekbook","/dashboard/product-vendor","/dashboard/product-question","/dashboard/cafesale","/dashboard/onlineorder","/dashboard/accounting","/dashboard/settings","/dashboard/company","/dashboard/report","/dashboard/changePassword","/dashboard/inventory","/dashboard/todo","/dashboard/team","/dashboard/help","/dashboard/users","/dashboard/user-group","/dashboard/own-profile","/dashboard/contact-form","/dashboard/appointment","/dashboard/vacancy","/dashboard/testimonial","/dashboard/document/url-link","/dashboard/document/file","/dashboard/educ/institution","/cms/webpage","/cms/post","/cms/navMenu","/cms/theme","/cms/gallery","/dashboard/calendar/calendar","/dashboard/vat","/dashboard/quick-contacts","/dashboard/sponsors","/dashboard/calendar/calendar-group","/dashboard/organizing-committee","/dashboard/newsletter-subscription"}){string page=c.DownloadString(Url+path);if(page.Contains("请输入密码")&&!page.Contains("工作台"))throw new Exception("Unexpected login redirect: "+path);}
-            if(!c.DownloadString(Url+"/dashboard/product").Contains("礼品套装") || !c.DownloadString(Url+"/dashboard/customer").Contains("拾光花店") || !c.DownloadString(Url+"/noticeboard").Contains("年末会员优惠活动公告"))throw new Exception("Demo fixture not rendered");
+            foreach(var path in new[]{"/dashboard","/dashboard/product-category","/dashboard/product","/dashboard/sale","/dashboard/sale-quotation","/dashboard/expense","/dashboard/purchase","/dashboard/customer","/dashboard/vendor","/dashboard/daybook","/dashboard/weekbook","/dashboard/product-vendor","/dashboard/product-question","/dashboard/onlineorder","/dashboard/settings","/dashboard/company","/dashboard/report","/dashboard/changePassword","/dashboard/inventory","/dashboard/help","/dashboard/users","/dashboard/user-group","/dashboard/own-profile","/dashboard/modules","/dashboard/china-accounting","/dashboard/china-vat","/dashboard/positions","/dashboard/inventory/warehouses","/dashboard/inventory/returns"}){string page=c.DownloadString(Url+path);if(page.Contains("请输入密码")&&!page.Contains("工作台"))throw new Exception("Unexpected login redirect: "+path);}
+            foreach(var path in new[]{"/dashboard/takeaway","/dashboard/cafesale","/dashboard/accounting","/dashboard/vat","/dashboard/todo","/dashboard/team","/dashboard/contact-form","/dashboard/appointment","/dashboard/vacancy","/dashboard/testimonial","/dashboard/document/url-link","/dashboard/document/file","/dashboard/educ/institution","/dashboard/calendar/calendar","/dashboard/calendar/calendar-group","/dashboard/quick-contacts","/dashboard/sponsors","/dashboard/organizing-committee","/dashboard/newsletter-subscription","/cms/webpage","/cms/post","/cms/navMenu","/cms/theme","/cms/gallery"}) Expect404(c,path);
+            SetModule(c,"collaboration",true);
+            if(string.IsNullOrEmpty(c.DownloadString(Url+"/dashboard/todo")))throw new Exception("Enabled module unavailable");
+            SetModule(c,"collaboration",false);
+            Expect404(c,"/dashboard/todo");
+            if(!c.DownloadString(Url+"/dashboard/product").Contains("礼品套装") || !c.DownloadString(Url+"/dashboard/customer").Contains("拾光花店"))throw new Exception("Demo fixture not rendered");
             if(c.DownloadData(Url+"/css/app.css").Length<10000)throw new Exception("CSS unavailable");
             File.WriteAllText(Path.Combine(Storage,"app","public","test-asset.txt"),"synthetic test");
             if(c.DownloadString(Url+"/storage/test-asset.txt")!="synthetic test")throw new Exception("Persistent public storage failed");
         }
+    }
+    void Expect404(Client c,string path){
+        try { c.DownloadString(Url+path); throw new Exception("Disabled module returned a successful response: "+path); }
+        catch(WebException e) { var response=e.Response as HttpWebResponse; if(response==null)throw; using(response){ if(response.StatusCode!=HttpStatusCode.NotFound) throw new Exception("Expected disabled module 404: "+path+" returned "+response.StatusCode); } }
+    }
+    void SetModule(Client c,string key,bool enabled){
+        string page=c.DownloadString(Url+"/dashboard/modules");
+        var m=Regex.Match(page,"name=\"_token\"\\s+value=\"([^\"]+)\"");
+        if(!m.Success)throw new Exception("Module configuration CSRF token missing");
+        c.Headers[HttpRequestHeader.ContentType]="application/x-www-form-urlencoded";
+        c.UploadString(Url+"/dashboard/modules/"+key,"_token="+Uri.EscapeDataString(WebUtility.HtmlDecode(m.Groups[1].Value))+"&enabled="+(enabled?"1":"0"));
     }
     sealed class Client:WebClient{
         readonly CookieContainer cookies=new CookieContainer();

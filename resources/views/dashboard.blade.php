@@ -59,7 +59,7 @@
       @endif
 
       {{-- Notice glance --}}
-      @if (has_module('crm'))
+      @if (\App\Support\ModuleFlags::enabled('collaboration'))
         <div class="col-12 col-md-3">
           <div class="mb-2">
             @livewire ('cms.dashboard.notice-glance-component')
@@ -68,7 +68,7 @@
       @endif
 
       {{-- Contact form glance --}}
-			@if (has_module('crm'))
+			@if (\App\Support\ModuleFlags::enabled('marketing'))
         <div class="col-12 col-md-3">
           <div class="mb-2">
             @livewire ('contact-form.dashboard.contact-message-glance-component')
@@ -83,7 +83,7 @@
     |
     --}}
     <div>
-			@if (has_module('project'))
+			@if (\App\Support\ModuleFlags::enabled('collaboration'))
         @livewire ('todo.dashboard.todo-glance')
       @endif
     </div>
@@ -102,7 +102,7 @@
         {{ __('It seems you have not created company yet. Please create company.') }}
         <br />
         <i class="fas fa-exclamation-circle text-danger mr-1"></i>
-        Please got to More > Company from the left menu to create company.
+        请到「系统管理 → 企业资料」创建企业。
       </div>
     @endif
   </div>

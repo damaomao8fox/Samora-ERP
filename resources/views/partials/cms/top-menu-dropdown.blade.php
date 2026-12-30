@@ -14,8 +14,9 @@
   </button>
   <div class="dropdown-menu p-0" aria-labelledby="dropdownMenuButton-{{ $cmsNavMenuItem->cms_nav_menu_item_id }}">
     @foreach ($cmsNavMenuItem->cmsNavMenuDropdownItems as $cmsNavMenuDropdownItem)
+      @continue(! \App\Helpers\RouteHelper::webpageEnabled($cmsNavMenuDropdownItem->webpage))
       <a class="dropdown-item"
-        href="{{ route('website-webpage-' . $cmsNavMenuDropdownItem->webpage->permalink) }}"
+        href="{{ route('website-webpage', ['permalink' => ltrim($cmsNavMenuDropdownItem->webpage->permalink, '/')]) }}"
         style="
           @if ($cmsTheme)
             background-color: {{ $cmsTheme->nav_menu_bg_color }};

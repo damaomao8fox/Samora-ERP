@@ -3,6 +3,9 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Blade;
+use App\Support\ModuleFlags;
+use App\Support\ModuleComponentGuard;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -23,6 +26,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+
+        Blade::if('module', static fn (string $key) => ModuleFlags::enabled($key));
+        ModuleComponentGuard::boot();
 
         if (is_running_migration_command()) {
             return;

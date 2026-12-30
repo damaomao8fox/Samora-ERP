@@ -21,7 +21,7 @@
         @foreach ($notices as $notice) 
         <tr class="border-bottom-rm border-0-rm">
           <td class="border-0 border-bottom-danger p-0 py-2">
-            <a href="{{ route('website-webpage-' . $notice->permalink) }}" class="text-decoration-none text-reset">
+            <a href="{{ route('website-webpage', ['permalink' => ltrim($notice->permalink, '/')]) }}" class="text-decoration-none text-reset">
               <div class="border-bottom pb-3">
                 <div class="h6 o-heading">
                   <i class="fas fa-exclamation-circle mr-1"></i>
@@ -58,13 +58,13 @@
   </div>
 
   <div class="py-3 border-rm">
-    @if (Route::has('website-webpage-/notice'))
-      <a href="{{ route('website-webpage-/notice') }}">
+    @if (\App\Helpers\RouteHelper::webpageEnabled(\App\Models\Cms\Webpage\Webpage::where('permalink', '/notice')->where('visibility', 'public')->first()))
+      <a href="{{ route('website-webpage', ['permalink' => 'notice']) }}">
         {{ __('See all notice') }}
         <i class="fas fa-link ml-2"></i>
       </a>
-    @elseif (Route::has('website-webpage-/noticeboard'))
-      <a href="{{ route('website-webpage-/noticeboard') }}" class="btn btn-success btn-block badge-pill o-heading text-white h5 py-3">
+    @elseif (\App\Helpers\RouteHelper::webpageEnabled(\App\Models\Cms\Webpage\Webpage::where('permalink', '/noticeboard')->where('visibility', 'public')->first()))
+      <a href="{{ route('website-webpage', ['permalink' => 'noticeboard']) }}" class="btn btn-success btn-block badge-pill o-heading text-white h5 py-3">
         {{ __('See all notice') }}
         <i class="fas fa-arrow-right ml-2"></i>
       </a>

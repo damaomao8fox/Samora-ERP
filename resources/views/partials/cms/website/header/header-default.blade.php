@@ -46,9 +46,11 @@
         </div>
         <div class="">
           <div class="h-100 d-flex flex-column justify-content-center">
-            <a href="/contact-us" class="btn btn-primary-rm btn-lg o-ascent-color o-border-radius-sm">
+            @module('marketing')
+<a href="/contact-us" class="btn btn-primary-rm btn-lg o-ascent-color o-border-radius-sm">
               {{ __('Contact us') }}
             </a>
+@endmodule
           </div>
         </div>
       </div>

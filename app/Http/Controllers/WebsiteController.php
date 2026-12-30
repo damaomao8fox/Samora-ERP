@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\RouteHelper;
+use App\Support\ModuleFlags;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use App\Models\Product\Product;
@@ -15,6 +19,24 @@ use App\Models\DocumentFile\DocumentFile;
 
 class WebsiteController extends Controller
 {
+    public function landing(): View
+    {
+        return config('app.site_type') !== 'erp' && ModuleFlags::enabled('cms')
+            ? $this->cmsHome() : $this->homePage();
+    }
+
+    public function productsLanding(): View
+    {
+        // The catalog is core. Enabling CMS restores its optional page presentation.
+        if (ModuleFlags::enabled('cms')) {
+            $page = Webpage::where('permalink', '/products')->where('visibility', 'public')->first();
+            if (RouteHelper::webpageEnabled($page)) {
+                return $this->renderWebpage($page);
+            }
+        }
+        return $this->homePage();
+    }
+
     public function homePage(): View
     {
         $products = Product::all();
@@ -149,12 +171,18 @@ class WebsiteController extends Controller
             ->with('featuredWebpages', $featuredWebpages);
     }
 
-    public function webpage(): View
+    public function webpage(string $permalink): View
+    {
+        $path = '/' . $permalink;
+        abort_unless(RouteHelper::isPublicPermalink($path), 404);
+        $webpage = Webpage::where('permalink', $path)->where('visibility', 'public')->firstOrFail();
+        abort_unless(RouteHelper::webpageEnabled($webpage), 404);
+        return $this->renderWebpage($webpage);
+    }
+
+    private function renderWebpage(Webpage $webpage): View
     {
         $company = Company::first();
-        $permalink = '/' . request()->path();
-        $webpage = Webpage::where('permalink', $permalink)->first();
-
         return view('website.cms.webpage')
             ->with('company', $company)
             ->with('webpage', $webpage);
@@ -165,7 +193,7 @@ class WebsiteController extends Controller
         $products = Product::all();
         $productCategories = ProductCategory::where('does_sell', 'yes')->get();
         $company = Company::first();
-        $seatTable = SeatTable::find($id);
+        $seatTable = SeatTable::findOrFail($id);
 
         return view('website.cafe-sale.seat-table-view')
             ->with('seatTable', $seatTable)
@@ -177,7 +205,7 @@ class WebsiteController extends Controller
     public function bookAppointment($id): View
     {
         $company = Company::first();
-        $teamMember = TeamMember::find($id);
+        $teamMember = TeamMember::findOrFail($id);
 
         return view('website.appointment.book-appointment')
             ->with('teamMember', $teamMember)
@@ -187,7 +215,7 @@ class WebsiteController extends Controller
     public function vacancyView($id, $name): View
     {
         $company = Company::first();
-        $vacancy = Vacancy::find($id);
+        $vacancy = Vacancy::findOrFail($id);
 
         return view('website.vacancy.vacancy-view')
             ->with('vacancy', $vacancy)
@@ -220,8 +248,20 @@ class WebsiteController extends Controller
 
     public function pdfDisplayFile($documentFileId)
     {
-        $documentFile = DocumentFile::find($documentFileId);
-
-        return response()->file('storage/' . $documentFile->file_path);
+        $document = DocumentFile::findOrFail($documentFileId);
+        // No group means public; restricted documents retain the existing group policy.
+        abort_if($document->userGroups()->exists() && !Gate::allows('view-document-file', $document), 404);
+        $disk = Storage::disk('public');
+        $directory = realpath($disk->path('documentFile'));
+        $relative = (string) $document->file_path;
+        abort_unless(preg_match('~^documentFile/[^/\\\\\x00]+$~D', $relative), 404);
+        $target = realpath($disk->path($relative));
+        abort_unless($directory && $target && is_file($target) && dirname($target) === $directory, 404);
+        $headers = ['Cache-Control'=>'private, no-store', 'X-Content-Type-Options'=>'nosniff',
+                    'Content-Security-Policy'=>"default-src 'none'; sandbox"];
+        if (request()->boolean('download') || (new \finfo(FILEINFO_MIME_TYPE))->file($target) !== 'application/pdf') {
+            return response()->download($target, basename($relative), $headers);
+        }
+        return response()->file($target, $headers);
     }
 }

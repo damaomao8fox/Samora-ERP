@@ -16,7 +16,7 @@
               <div class="col-md-8">
                 <div class="text-secondary">
                   {{ __('Posted on') }}
-                  {{ $vacancy->created_at->toDateString() }}
+                  {{ $vacancy->created_at?->toDateString() ?? '—' }}
                 </div>
                 <h2 class="h5 font-weight-bold">
                   {{ $vacancy->title }}

@@ -1,7 +1,8 @@
 <div>
 
   @foreach ($webpages as $webpage)
-    <a href="{{ route('website-webpage-' . $webpage->permalink) }}">
+        @continue(! \App\Helpers\RouteHelper::webpageEnabled($webpage))
+    <a href="{{ route('website-webpage', ['permalink' => ltrim($webpage->permalink, '/')]) }}">
       {{ $webpage->permalink }}
     </a>
   @endforeach

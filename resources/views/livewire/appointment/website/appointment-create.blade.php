@@ -1,4 +1,8 @@
 <div>
+  @php
+    $appointmentTheme = \App\Support\ModuleFlags::enabled('cms')
+        ? \App\Models\Cms\CmsTheme\CmsTheme::first() : null;
+  @endphp
 
   <div class="container py-4">
     <div class="border shadow">
@@ -6,21 +10,21 @@
       style="
       background-image:
           linear-gradient(to right,
-            @if (\App\CmsTheme::first())
-              {{ \App\CmsTheme::first()->ascent_bg_color }}
+            @if ($appointmentTheme)
+              {{ $appointmentTheme->ascent_bg_color }}
             @else
               orange
             @endif
           ,
-            @if (\App\CmsTheme::first())
-              {{ \App\CmsTheme::first()->ascent_bg_color }}
+            @if ($appointmentTheme)
+              {{ $appointmentTheme->ascent_bg_color }}
             @else
               orange
             @endif
           );
       color:
-            @if (\App\CmsTheme::first())
-              {{ \App\CmsTheme::first()->ascent_text_color }}
+            @if ($appointmentTheme)
+              {{ $appointmentTheme->ascent_text_color }}
             @else
               white
             @endif

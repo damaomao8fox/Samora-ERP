@@ -7,10 +7,11 @@
           {{ __('Latest posts') }}
         </th>
       </tr>
-      @foreach ($webpages as $webpage) 
+      @foreach ($webpages as $webpage)
+        @continue(! \App\Helpers\RouteHelper::webpageEnabled($webpage))
       <tr>
         <td>
-          <a href="{{ route('website-webpage-' . $webpage->permalink) }}" class="text-reset text-decoration-none">
+          <a href="{{ route('website-webpage', ['permalink' => ltrim($webpage->permalink, '/')]) }}" class="text-reset text-decoration-none">
             {{ \App\Support\UiLabels::display($webpage->name) }}
           </a>
         </td>

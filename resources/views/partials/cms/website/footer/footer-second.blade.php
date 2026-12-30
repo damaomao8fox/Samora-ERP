@@ -59,13 +59,17 @@
                         <h3 class="h5 font-weight-bold mb-4 text-white">{{ __('Quick Links') }}</h3>
                         <ul class="list-unstyled">
                             <li class="mb-3">
-                                <a href="/contact-us" class="text-white text-decoration-none">{{ __('Contact Us') }}</a>
+                                @module('marketing')
+<a href="/contact-us" class="text-white text-decoration-none">{{ __('Contact Us') }}</a>
+@endmodule
                             </li>
                             <li class="mb-3">
                                 <a href="/post" class="text-white text-decoration-none">{{ __('Blogs') }}</a>
                             </li>
                             <li class="mb-3">
-                                <a href="/write-testimonial" class="text-white text-decoration-none">{{ __('Feedback') }}</a>
+                                @module('marketing')
+<a href="/write-testimonial" class="text-white text-decoration-none">{{ __('Feedback') }}</a>
+@endmodule
                             </li>
                     </div>
                 </div>
@@ -101,8 +105,12 @@
                                 </a>
                             @endif
                         </div>
-                        <h3 class="h5 font-weight-bold mb-4 text-center text-md-left text-white">{{ __('Subscribe') }}</h3>
-                        @livewire('ecomm-website.subscribe-us', ['introMessage' => __('Please enter your email address to get latest updates on our activities.')])
+                        @module('marketing')
+<h3 class="h5 font-weight-bold mb-4 text-center text-md-left text-white">{{ __('Subscribe') }}</h3>
+@endmodule
+                        @module('marketing')
+@livewire('ecomm-website.subscribe-us', ['introMessage' => __('Please enter your email address to get latest updates on our activities.')])
+@endmodule
                     </div>
                 </div>
             </div>
