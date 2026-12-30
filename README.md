@@ -5,7 +5,14 @@
 
 **面向中小型商贸、电商企业的轻量级 ERP。**
 
-Samora ERP 目前为独立本地开发项目（0.1.1-dev），目标是将采购、销售、库存和财务整合到一个可追溯的业务系统中。原项目与新项目的源码、安装目录、账号和数据相互独立；当前没有公开发布或远程仓库。
+Samora ERP 目前为独立开发项目（0.1.1-dev），目标是将采购、销售、库存和财务整合到一个可追溯的业务系统中。原项目与新项目的源码、安装目录、账号和数据相互独立；已建立独立私有 GitHub 仓库。
+
+## 下载与安装
+
+- [v0.1.1-dev 开发版](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.1-dev)
+- [Windows x64 EXE 安装包](https://github.com/damaomao8fox/Samora-ERP/releases/download/v0.1.1-dev/Samora-ERP-0.1.1-dev-Windows-x86_64-Setup.exe)
+- 发布标签对应已通过测试的源码 6837a9e；如已安装旧版，请卸载时选择保留数据后再安装新版。
+- 仓库为私有，下载需登录已授权账号。
 
 ## 已继承的业务能力
 

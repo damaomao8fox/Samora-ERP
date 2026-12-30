@@ -2,7 +2,11 @@
 
 [简体中文](README.md) | English
 
-Samora ERP is an independent local development project (0.1.1-dev) targeting small and medium-sized trading and e-commerce businesses. It inherits the reviewed baseline of the upstream project but has its own application identity, future releases, and isolated settings and data. No remote repository or public release has been created.
+Samora ERP is an independent development project (0.1.1-dev) targeting small and medium-sized trading and e-commerce businesses. It inherits the reviewed baseline of the upstream project but has its own application identity, future releases, and isolated settings and data. The independent GitHub repository is private.
+
+- [v0.1.1-dev pre-release](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.1-dev)
+- [Windows x64 installer](https://github.com/damaomao8fox/Samora-ERP/releases/download/v0.1.1-dev/Samora-ERP-0.1.1-dev-Windows-x86_64-Setup.exe)
+- Release source: verified commit 6837a9e; uninstall the prior version with data retention before installing an upgrade. An authorized GitHub account is required to download.
 
 ### Core-first configuration
 
