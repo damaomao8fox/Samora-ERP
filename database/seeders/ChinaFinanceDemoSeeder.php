@@ -9,8 +9,8 @@ final class ChinaFinanceDemoSeeder
 {
     public static function seedForFreshDesktop(int $actor): void
     {
-        if (PHP_SAPI !== 'cli' || getenv('SAMARIUM_INIT') !== '1' ||
-            getenv('SAMARIUM_DESKTOP') !== '1' || $actor <= 0 ||
+        if (PHP_SAPI !== 'cli' || getenv('SAMORA_INIT') !== '1' ||
+            getenv('SAMORA_DESKTOP') !== '1' || $actor <= 0 ||
             DB::table('cn_books')->exists()) {
             throw new \RuntimeException('Refusing to seed China finance demonstration outside fresh desktop initialization.');
         }

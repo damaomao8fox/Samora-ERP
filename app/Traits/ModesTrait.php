@@ -3,9 +3,9 @@
 namespace App\Traits;
 
 /**
- * Samarium - A Laravel Livewire Application For Users
+ * Samora ERP - A Laravel Livewire Application For Users
  *
- * @package  Samarium
+ * @package  SamoraERP
  * @author   _____
  */
 

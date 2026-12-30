@@ -209,9 +209,7 @@
           </div>
           <div class="d-flex justify-content-center">
             {{ __('Powered by') }}
-            <a href="https://github.com/oitcode/samarium" class="ml-1">
-              Samarium
-            </a>
+            <span class="ml-1">{{ __('Samora ERP') }}</span>
             <i class="fas fa-check-circle ml-2"></i> 
           </div>
         </div>

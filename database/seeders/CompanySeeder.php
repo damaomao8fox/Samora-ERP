@@ -28,7 +28,7 @@ class CompanySeeder extends Seeder
             'fb_link' => 'https://facebook.com',
             'insta_link' => 'https://instagram.com',
 
-            'logo_image_path' => 'samarium-logo-1.png',
+            'logo_image_path' => 'samora-erp.svg',
 
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),

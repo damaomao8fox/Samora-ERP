@@ -1,9 +1,9 @@
 <?php
 // Local desktop package first-run setup. Only called by the Windows launcher.
-if (PHP_SAPI !== 'cli' || getenv('SAMARIUM_INIT') !== '1') { exit(2); }
-$name = getenv('SAMARIUM_ADMIN_NAME');
-$email = getenv('SAMARIUM_ADMIN_EMAIL');
-$password = getenv('SAMARIUM_ADMIN_PASSWORD');
+if (PHP_SAPI !== 'cli' || getenv('SAMORA_DESKTOP') !== '1' || getenv('SAMORA_INIT') !== '1') { exit(2); }
+$name = getenv('SAMORA_ADMIN_NAME');
+$email = getenv('SAMORA_ADMIN_EMAIL');
+$password = getenv('SAMORA_ADMIN_PASSWORD');
 if (!$name || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password ?: '') < 10) {
     fwrite(STDERR, "Invalid first administrator details.\n"); exit(2);
 }
@@ -68,7 +68,7 @@ try {
         // Fresh isolated sample books; never executed by desktop-upgrade.php.
         \Database\Seeders\ChinaFinanceDemoSeeder::seedForFreshDesktop((int)$admin->id);
     });
-    echo "Samarium local database initialized.\n";
+    echo "Samora local database initialized.\n";
 } catch (Throwable $e) {
     fwrite(STDERR, get_class($e).": ".$e->getMessage()."\n");
     exit(1);

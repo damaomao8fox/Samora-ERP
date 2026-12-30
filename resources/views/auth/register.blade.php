@@ -11,6 +11,7 @@
     <div class="row justify-content-center">
       <div class="col-md-7 col-lg-5">
         <div class="card shadow-sm"><div class="card-body">
+          <div class="small text-muted mb-2">{{ __('Samora ERP') }}</div>
           <h1 class="h4">注册账户</h1>
           <p class="text-muted">普通账户可直接注册；管理员账户需要现有管理员邀请。</p>
           @if ($errors->any())

@@ -184,7 +184,7 @@
     </div>
     <div>
       {{ __('Powered by') }}
-      <a href="https://github.com/oitcode/samarium" class="text-reset" target="_blank"><u>Samarium</u></a>
+      <span class="ml-1">{{ __('Samora ERP') }}</span>
       <i class="fas fa-check-circle ml-2"></i>
     </div>
   </div>

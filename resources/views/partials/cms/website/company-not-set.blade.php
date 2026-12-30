@@ -3,7 +3,7 @@
     <div class="mt-3 d-flex justify-content-center">
       <div>
         <h1 class="h1">
-          <strong>Samarium ERP</strong>
+          <strong>{{ __('Samora ERP') }}</strong>
         </h1>
         <p class="text-muted">
           {{ __('The open source ERP') }}

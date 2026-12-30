@@ -1,4 +1,4 @@
-"""Black-box inventory tests. Set SAMARIUM_TEST_PHP if PHP is not on PATH.
+"""Black-box inventory tests. Set SAMORA_TEST_PHP if PHP is not on PATH.
 Uses a throwaway SQLite database and the loopback HTTP server from registration QA.
 """
 import contextlib

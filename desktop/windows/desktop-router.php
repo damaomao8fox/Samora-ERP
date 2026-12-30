@@ -17,6 +17,18 @@ if ($uri !== '/' && $uri !== '/index.php') {
     };
     // On Windows the persistent storage is separate from the installed application.
     // Serve only data explicitly saved on Laravel's public disk, without symlinks.
+    // Inline SVG is allowed only for this immutable, bundled product mark.
+    // Uploaded files are deliberately not consulted for this exact URL.
+    if ($uri === '/storage/samora-erp.svg') {
+        $logo = __DIR__.'/storage/app/public/samora-erp.svg';
+        if (!is_file($logo)) { http_response_code(404); exit('Not found'); }
+        header('Content-Type: image/svg+xml');
+        header('X-Content-Type-Options: nosniff');
+        header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox");
+        header('Content-Length: '.filesize($logo));
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') readfile($logo);
+        return true;
+    }
     if (strpos($uri, '/storage/') === 0) {
         $base = realpath(getenv('LARAVEL_STORAGE_PATH').'/app/public');
         $target = $base !== false ? realpath($base.'/'.substr($uri, 9)) : false;

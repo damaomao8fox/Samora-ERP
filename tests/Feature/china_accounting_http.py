@@ -1,5 +1,5 @@
 """Exercise accounting through Laravel HTTP/CSRF on disposable SQLite databases.
-Optional SAMARIUM_TEST_APP / SAMARIUM_TEST_PHP as in account_registration_http.py.
+Optional SAMORA_TEST_APP / SAMORA_TEST_PHP as in account_registration_http.py.
 """
 import contextlib
 import re

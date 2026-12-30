@@ -1,5 +1,5 @@
 """Real Laravel HTTP/CSRF/SQLite tests. Uses private fixtures only.
-SAMARIUM_TEST_PHP may point at the desktop php.exe. Run: python tests/Feature/inventory_returns_http.py
+SAMORA_TEST_PHP may point at the desktop php.exe. Run: python tests/Feature/inventory_returns_http.py
 """
 import contextlib
 import sqlite3

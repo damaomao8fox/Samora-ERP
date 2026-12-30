@@ -1,7 +1,7 @@
 """Black-box registration tests. Python 3.9+, installed Composer production dependencies,
 PHP with PDO SQLite; no PHPUnit, external services or real ERP database required.
 Run from any directory: python tests/Feature/account_registration_http.py
-Optionally set SAMARIUM_TEST_PHP to the bundled php.exe and SAMARIUM_TEST_APP to an extracted app directory.
+Optionally set SAMORA_TEST_PHP to the bundled php.exe and SAMORA_TEST_APP to an extracted app directory.
 """
 import base64
 import contextlib
@@ -25,7 +25,7 @@ from urllib.parse import unquote, urlencode, urlsplit
 from urllib.request import (HTTPCookieProcessor, HTTPRedirectHandler, ProxyHandler,
                             Request, build_opener)
 
-ROOT = Path(os.environ.get("SAMARIUM_TEST_APP") or Path(__file__).resolve().parents[2]).resolve()
+ROOT = Path(os.environ.get("SAMORA_TEST_APP") or Path(__file__).resolve().parents[2]).resolve()
 ISSUE = "/dashboard/admin-invitations"
 PASS = "Example-Only-Passphrase9!"
 OWNER = "owner@example.test"
@@ -117,12 +117,12 @@ foreach (['Company','Webpage','CmsNavMenu','CmsTheme','Accounting','PaymentTypes
 class Registration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory(prefix="samarium-reg-")
+        cls.tmp = tempfile.TemporaryDirectory(prefix="samora-erp-reg-")
         cls.addClassCleanup(cls.tmp.cleanup)
         cls.root = Path(cls.tmp.name)
         cls.seed = cls.root / "fixture.sqlite"
         cls.seed.touch()
-        php = Path(os.environ.get("SAMARIUM_TEST_PHP") or shutil.which("php") or "php")
+        php = Path(os.environ.get("SAMORA_TEST_PHP") or shutil.which("php") or "php")
         cls.php = [str(php)]
         if (php.parent / "php.ini").is_file() and (php.parent / "ext").is_dir():
             cls.php += ["-c", str(php.parent / "php.ini"), "-d", "extension_dir=" + str(php.parent / "ext")]
@@ -141,7 +141,7 @@ class Registration(unittest.TestCase):
                    DB_CONNECTION="sqlite", DB_DATABASE=str(db), DATABASE_URL="",
                    SESSION_DRIVER="file", SESSION_DOMAIN="", SESSION_SECURE_COOKIE="false",
                    CACHE_DRIVER="file", CACHE_STORE="file", QUEUE_CONNECTION="sync",
-                   MAIL_MAILER="log", LOG_CHANNEL="single", SAMARIUM_DESKTOP="0",
+                   MAIL_MAILER="log", LOG_CHANNEL="single", SAMORA_DESKTOP="0",
                    QA_DATABASE=str(db), QA_OWNER=OWNER, QA_PASSWORD=PASS)
         for kind in ("CONFIG", "ROUTES", "EVENTS", "PACKAGES", "SERVICES"):
             env["APP_" + kind + "_CACHE"] = os.path.relpath(work / (kind.lower() + ".php"), ROOT)
@@ -170,7 +170,7 @@ class Registration(unittest.TestCase):
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
         base = f"http://127.0.0.1:{port}"
-        self.env.update(APP_URL=base, SAMARIUM_DESKTOP="1" if desktop else "0")
+        self.env.update(APP_URL=base, SAMORA_DESKTOP="1" if desktop else "0")
         router = "desktop-router.php" if desktop and (ROOT / "desktop-router.php").is_file() else "server.php"
         proc = subprocess.Popen([*self.php, "-S", f"127.0.0.1:{port}", "-t", "public", router],
                                 cwd=ROOT, env=self.env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,

@@ -18,7 +18,7 @@
   <!-- CSRF Token -->
   <meta name="csrf-token" content="{{ csrf_token() }}">
 
-  <title>{{ config('app.name', 'Laravel') }}</title>
+  <title>{{ config('app.name', 'Samora ERP') }}</title>
 
   <!-- Scripts -->
   <script src="{{ asset('js/app.js') }}" defer></script>
@@ -63,7 +63,8 @@
       <div class="px-3 bg-white border shadow-sm o-border-radius">
         <div class="text-center p-3 pt-5">
           <div class="">
-            <i class="fas fa-user-circle fa-4x o-package-color-darker-text"></i>
+            <img src="{{ asset('favicon.ico') }}" width="56" height="56" alt="">
+            <div class="font-weight-bold mt-2">{{ __('Samora ERP') }}</div>
             <div class="h4 my-3 o-heading o-package-color-darker-text">
               {{ __('Login') }}
             </div>

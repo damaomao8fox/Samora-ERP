@@ -25,7 +25,7 @@ class CmsThemeSeeder extends Seeder
             'footer_bg_color' => 'white',
             'footer_text_color' => '#123',
             'heading_color' => '#123',
-            'hero_image_path' => 'samarium-logo-1.png',
+            'hero_image_path' => 'samora-erp.svg',
 
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),

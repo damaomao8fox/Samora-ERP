@@ -1,4 +1,7 @@
 #!/bin/bash
+set -e
+cd -- "$(dirname -- "$0")"
+if [ -e .env ]; then echo 'Existing configuration found; refusing to overwrite it.' >&2; exit 1; fi
 
 ##
 ##  app-install.sh
@@ -22,7 +25,7 @@
 ##
 
 echo '================================================================================'
-echo 'Welcome'
+echo 'Welcome to Samora ERP'
 echo '================================================================================'
 
 
@@ -32,12 +35,14 @@ echo '==========================================================================
 ##
 clear
 echo '-- Setting up database'
-echo -n 'Database name: '
-read dbName
+echo -n 'New Samora ERP database name [samora_erp]: '
+read -r dbName
+dbName=${dbName:-samora_erp}
 echo ''
 echo ''
-echo -n 'Database username: '
-read dbUserName
+echo -n 'New Samora ERP database username [samora_erp_user]: '
+read -r dbUserName
+dbUserName=${dbUserName:-samora_erp_user}
 echo -n 'Database password: '
 read -s dbPassword
 echo 'Need to execute'
@@ -52,10 +57,10 @@ read z
 
 clear
 echo '-- Creating env file'
-cp env.example .env
-sed -i "s/DB_DATABASE=/DB_DATABASE=$dbName/" .env
-sed -i "s/DB_USERNAME=/DB_USERNAME=$dbUserName/" .env
-sed -i "s/DB_PASSWORD=/DB_PASSWORD=$dbPassword/" .env
+cp .env.example .env
+sed -i "s/^DB_DATABASE=.*/DB_DATABASE=$dbName/" .env
+sed -i "s/^DB_USERNAME=.*/DB_USERNAME=$dbUserName/" .env
+sed -i "s/^DB_PASSWORD=.*/DB_PASSWORD=$dbPassword/" .env
 
 
 clear
@@ -104,5 +109,5 @@ read z
 
 clear
 echo '================================================================================'
-echo 'App install completed'
+echo 'Samora ERP install completed'
 echo '================================================================================'

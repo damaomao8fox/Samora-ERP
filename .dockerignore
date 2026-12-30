@@ -1,0 +1,24 @@
+# Local state, secrets and generated dependencies are never image inputs.
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!.env.docker.example
+**/auth.json
+**/*.sqlite
+**/*.sqlite-*
+**/*.db
+**/*.db-*
+/vendor
+/node_modules
+/public/storage
+/storage/app/*
+!/storage/app/.gitignore
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/bootstrap/cache/*.php
+/desktop/windows/build

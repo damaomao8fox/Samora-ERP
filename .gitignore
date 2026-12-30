@@ -16,3 +16,10 @@ yarn-error.log
 /stubs
 /phpunit/report
 /public/storage
+
+# Independent local project data and build outputs
+/database/*.sqlite
+/database/*.sqlite3
+/database/*.sqlite-*
+/desktop/windows/build/
+*.key

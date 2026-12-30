@@ -1,6 +1,6 @@
 {{--
  **
- * Samarium  -  A Laravel Livewire Application For Users
+ * Samora ERP - Laravel Livewire dashboard
  *
 --}}
 

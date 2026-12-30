@@ -9,7 +9,7 @@
 <div class="d-flex justify-content-center bg-light text-dark p-3 pt-5 pt-md-3">
   <div>
     <h1>
-      <strong>Samarium ERP</strong>
+      <strong>{{ __('Samora ERP') }}</strong>
     </h1>
     <p>
       ERP| CMS | Ecommerce

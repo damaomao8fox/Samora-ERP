@@ -1,5 +1,5 @@
 <?php
-if (PHP_SAPI !== 'cli' || getenv('SAMARIUM_DESKTOP') !== '1' || getenv('SAMARIUM_UPGRADE') !== '1') { exit(2); }
+if (PHP_SAPI !== 'cli' || getenv('SAMORA_DESKTOP') !== '1' || getenv('SAMORA_UPGRADE') !== '1') { exit(2); }
 require __DIR__.'/vendor/autoload.php';
 $_SERVER['argv'][1]='migrate';
 $app=require __DIR__.'/bootstrap/app.php';
@@ -25,7 +25,7 @@ try {
     }
     $parent=dirname($database).DIRECTORY_SEPARATOR.'Backups';
     if (!is_dir($parent) && !mkdir($parent,0700,true)) throw new RuntimeException('Cannot create backup folder.');
-    $backup=$parent.DIRECTORY_SEPARATOR.'samarium-before-cn-finance-upgrade-'.date('Ymd-His').'-'.bin2hex(random_bytes(4)).'.sqlite';
+    $backup=$parent.DIRECTORY_SEPARATOR.'samora-before-cn-finance-upgrade-'.date('Ymd-His').'-'.bin2hex(random_bytes(4)).'.sqlite';
     if (file_exists($backup)) throw new RuntimeException('Backup name conflict.');
     DB::connection()->getPdo()->prepare('VACUUM INTO ?')->execute([$backup]);
     $verify=new PDO('sqlite:'.$backup);

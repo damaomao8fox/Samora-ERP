@@ -4,7 +4,7 @@
   <div>
     <h2 class="h4 font-weight-bold mb-0">
       <i class="fas fa-feather-alt mr-1"></i>
-      Samarium
+      {{ __('Samora ERP') }}
     </h2>
   </div>
 </div>

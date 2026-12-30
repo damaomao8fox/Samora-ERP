@@ -46,8 +46,8 @@ RUN npm install
 # Copy Apache virtual host configuration
 COPY apache-config.conf /etc/apache2/sites-available/000-default.conf
 
-# Expose port for php artisan serve
-EXPOSE 8000:80
+# Apache listens on port 80; Compose binds it to the Samora ERP loopback port.
+EXPOSE 80
 
 # Start Apache
 CMD ["apache2-foreground"]

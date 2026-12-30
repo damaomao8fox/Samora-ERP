@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Samora ERP'),
 
     /*
     |--------------------------------------------------------------------------
@@ -189,7 +189,7 @@ return [
     'env' => env('APP_ENV', 'production'),
 
     // Set only by the loopback-only Windows desktop launcher, never by request input.
-    'desktop_mode' => filter_var(env('SAMARIUM_DESKTOP', false), FILTER_VALIDATE_BOOLEAN),
+    'desktop_mode' => filter_var(env('SAMORA_DESKTOP', false), FILTER_VALIDATE_BOOLEAN),
 
     /*
     |--------------------------------------------------------------------------

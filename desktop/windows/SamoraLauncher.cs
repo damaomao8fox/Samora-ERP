@@ -12,15 +12,16 @@ using System.Windows.Forms;
 using System.Drawing;
 using System.Reflection;
 
-[assembly: AssemblyTitle("Samarium ERP 中文版")]
-[assembly: AssemblyProduct("Samarium ERP")]
-[assembly: AssemblyDescription("Samarium ERP Chinese Windows x64 launcher")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyTitle("Samora ERP（钐合ERP）")]
+[assembly: AssemblyProduct("Samora ERP")]
+[assembly: AssemblyDescription("Samora ERP Chinese Windows x64 launcher")]
+[assembly: AssemblyVersion("0.1.0.0")]
+[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyInformationalVersion("0.1.0-dev")]
 
 internal static class Program {
-    internal static string LocalData {get {return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SamariumERP","ChineseDesktop");}}
-    internal const string MutexName=@"Local\SamariumERP_ChineseDesktop";
+    internal static string LocalData {get {return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SamoraERP","Desktop");}}
+    internal const string MutexName=@"Local\SamoraERP_Desktop";
     [STAThread] static int Main(string[] args) {
         string appRoot=Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
         if(args.Length==2 && args[0]=="--smoke-test") {
@@ -38,9 +39,9 @@ internal static class Program {
         Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
         bool created;
         using(var gate=new Mutex(true,MutexName,out created)) {
-            if(!created){MessageBox.Show("Samarium 已在运行，请使用已有的控制窗口。","Samarium ERP");return 0;}
+            if(!created){MessageBox.Show("钐合ERP 已在运行，请使用已有的控制窗口。","Samora ERP");return 0;}
             try {using(var host=new Host(appRoot,LocalData))using(var form=new Control(host))Application.Run(form);}
-            catch(Exception e){MessageBox.Show("启动失败："+e.Message,"Samarium ERP",MessageBoxButtons.OK,MessageBoxIcon.Error);return 1;}
+            catch(Exception e){MessageBox.Show("启动失败："+e.Message,"Samora ERP",MessageBoxButtons.OK,MessageBoxIcon.Error);return 1;}
         } return 0;
     }
 }
@@ -53,9 +54,9 @@ internal sealed class Host:IDisposable {
     public string Url {get{return "http://127.0.0.1:"+port;}}
     public Host(string root,string data) {
         App=Path.Combine(root,"app");Php=Path.Combine(root,"php");Data=Path.GetFullPath(data);
-        Db=Path.Combine(Data,"samarium.sqlite");Key=Path.Combine(Data,"app.key");Log=Path.Combine(Data,"launcher.log");Storage=Path.Combine(Data,"storage");
+        Db=Path.Combine(Data,"samora.sqlite");Key=Path.Combine(Data,"app.key");Log=Path.Combine(Data,"launcher.log");Storage=Path.Combine(Data,"storage");
         if(!File.Exists(Path.Combine(Php,"php.exe"))||!File.Exists(Path.Combine(App,"vendor","autoload.php")))throw new IOException("安装文件不完整，请重新安装。");
-        Directory.CreateDirectory(Data); string marker=Path.Combine(Data,"data.marker"); if(!File.Exists(marker)){if(Directory.GetFileSystemEntries(Data).Length!=0)throw new IOException("Existing unmarked data directory; refusing to overwrite."); File.WriteAllText(marker,"SamariumERP-ChineseDesktop:data-v1");} else if(File.ReadAllText(marker).Trim()!="SamariumERP-ChineseDesktop:data-v1")throw new IOException("Invalid data marker.");
+        Directory.CreateDirectory(Data); string marker=Path.Combine(Data,"data.marker"); if(!File.Exists(marker)){if(Directory.GetFileSystemEntries(Data).Length!=0)throw new IOException("Existing unmarked data directory; refusing to overwrite."); File.WriteAllText(marker,"SamoraERP-Desktop:data-v1");} else if(File.ReadAllText(marker).Trim()!="SamoraERP-Desktop:data-v1")throw new IOException("Invalid data marker.");
         foreach(string path in new[]{"app","app/public","app/private","framework/cache/data","framework/sessions","framework/views","logs"})Directory.CreateDirectory(Path.Combine(Storage,path));
         if(File.Exists(Key))appKey=File.ReadAllText(Key).Trim();
         else {if(Initialized)throw new IOException("已有数据库缺少应用密钥，拒绝覆盖数据。");appKey="base64:"+Convert.ToBase64String(RandomBytes(32));using(var file=File.Open(Key,FileMode.CreateNew))using(var writer=new StreamWriter(file))writer.WriteLine(appKey);}
@@ -69,10 +70,10 @@ internal sealed class Host:IDisposable {
         p.WorkingDirectory=App;p.UseShellExecute=false;p.CreateNoWindow=true;
         var e=p.EnvironmentVariables;
         foreach(string key in new[]{"APP_BASE_PATH","DATABASE_URL","DB_URL","APP_CONFIG_CACHE","APP_SERVICES_CACHE","APP_PACKAGES_CACHE","APP_ROUTES_CACHE","APP_EVENTS_CACHE","SESSION_DOMAIN","SESSION_SECURE_COOKIE","ASSET_URL"})e.Remove(key);
-        e["APP_NAME"]="Samarium ERP";e["APP_ENV"]="production";e["APP_DEBUG"]="false";e["APP_KEY"]=appKey;e["APP_LOCALE"]="zh_CN";
+        e["APP_NAME"]="Samora ERP";e["APP_ENV"]="production";e["APP_DEBUG"]="false";e["APP_KEY"]=appKey;e["APP_LOCALE"]="zh_CN";
         e["APP_URL"]=port==0?"http://127.0.0.1:8000":Url;e["DB_CONNECTION"]="sqlite";e["DB_DATABASE"]=database;e["DB_FOREIGN_KEYS"]="true";
-        e["CACHE_STORE"]="file";e["CACHE_DRIVER"]="file";e["SESSION_DRIVER"]="file";e["QUEUE_CONNECTION"]="sync";
-        e["MAIL_MAILER"]="log";e["LOG_CHANNEL"]="single";e["FILESYSTEM_DRIVER"]="local";e["SITE_TYPE"]="erp";e["CMP_TYPE"]="cafe";e["PHP_INI_SCAN_DIR"]="";e["SAMARIUM_DESKTOP"]="1";
+        e["CACHE_STORE"]="file";e["CACHE_DRIVER"]="file";e["SESSION_DRIVER"]="file";e["SESSION_COOKIE"]="samora_erp_session";e["QUEUE_CONNECTION"]="sync";
+        e["MAIL_MAILER"]="log";e["LOG_CHANNEL"]="single";e["FILESYSTEM_DRIVER"]="local";e["SITE_TYPE"]="erp";e["CMP_TYPE"]="cafe";e["PHP_INI_SCAN_DIR"]="";e["SAMORA_DESKTOP"]="1";
         e["LARAVEL_STORAGE_PATH"]=Storage;
         return p;
     }
@@ -82,7 +83,7 @@ internal sealed class Host:IDisposable {
         string db=Path.Combine(Data,"new-"+Guid.NewGuid().ToString("N").Substring(0,8)+".sqlite");
         using(File.Create(db)) {}
         var info=PhpInfo("desktop-init.php",db);
-        info.EnvironmentVariables["SAMARIUM_INIT"]="1";info.EnvironmentVariables["SAMARIUM_ADMIN_NAME"]=name;info.EnvironmentVariables["SAMARIUM_ADMIN_EMAIL"]=email;info.EnvironmentVariables["SAMARIUM_ADMIN_PASSWORD"]=password;
+        info.EnvironmentVariables["SAMORA_INIT"]="1";info.EnvironmentVariables["SAMORA_ADMIN_NAME"]=name;info.EnvironmentVariables["SAMORA_ADMIN_EMAIL"]=email;info.EnvironmentVariables["SAMORA_ADMIN_PASSWORD"]=password;
         info.RedirectStandardOutput=true;info.RedirectStandardError=true;
         using(var p=Process.Start(info)){
             var output=p.StandardOutput.ReadToEndAsync();var error=p.StandardError.ReadToEndAsync();
@@ -95,7 +96,7 @@ internal sealed class Host:IDisposable {
     static int Port(){var socket=new TcpListener(IPAddress.Loopback,0);try{socket.Start();return ((IPEndPoint)socket.LocalEndpoint).Port;}finally{socket.Stop();}}
     void EnsureInventorySchema(){
         var info=PhpInfo("desktop-upgrade.php",Db);
-        info.EnvironmentVariables["SAMARIUM_UPGRADE"]="1";
+        info.EnvironmentVariables["SAMORA_UPGRADE"]="1";
         info.RedirectStandardOutput=true;info.RedirectStandardError=true;
         using(var p=Process.Start(info)){
             var output=p.StandardOutput.ReadToEndAsync();var error=p.StandardError.ReadToEndAsync();
@@ -128,7 +129,9 @@ internal sealed class Host:IDisposable {
     public void Smoke(string password){
         using(var c=new Client()){
             foreach(var path in new[]{"/","/home","/about-us","/products","/calendar","/noticeboard","/gallery","/contact-us","/checkout","/user/signup","/write-testimonial","/login"}){string page=c.DownloadString(Url+path);if(path=="/noticeboard"&&!page.Contains("最新动态和公告"))throw new Exception("Noticeboard translation missing");if(path=="/checkout"&&!page.Contains("购物车为空"))throw new Exception("Empty checkout translation missing");if(path=="/contact-us"&&!page.Contains("联系我们"))throw new Exception("Contact translation missing");}
+            if(!c.DownloadString(Url+"/storage/samora-erp.svg").Contains("<svg"))throw new Exception("Bundled brand logo missing");
             string login=c.DownloadString(Url+"/login");
+            if(!c.HasCookie(new Uri(Url),"samora_erp_session"))throw new Exception("Isolated session cookie missing");
             if(!login.Contains("登录")||!login.Contains("请输入密码"))throw new Exception("Chinese login missing");
             var m=Regex.Match(login,"name=\"_token\"\\s+value=\"([^\"]+)\"");
             if(!m.Success)throw new Exception("CSRF token missing");
@@ -148,6 +151,7 @@ internal sealed class Host:IDisposable {
     }
     sealed class Client:WebClient{
         readonly CookieContainer cookies=new CookieContainer();
+        public bool HasCookie(Uri uri,string name){return cookies.GetCookies(uri)[name]!=null;}
         public Client(){Encoding=Encoding.UTF8;Proxy=null;}
         protected override WebRequest GetWebRequest(Uri address){var w=(HttpWebRequest)base.GetWebRequest(address);w.CookieContainer=cookies;w.Timeout=5000;w.ReadWriteTimeout=5000;return w;}
     }
@@ -155,8 +159,8 @@ internal sealed class Host:IDisposable {
 
 internal sealed class Control:Form {
     readonly Host host;readonly Label status;readonly Button open,stop;
-    public Control(Host h){host=h;Text="Samarium ERP · 中文版";Size=new Size(510,260);FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;Font=new Font("Microsoft YaHei UI",10);
-        var title=new Label(){Text="Samarium 企业经营管理系统",Font=new Font("Microsoft YaHei UI",15,FontStyle.Bold),Left=24,Top=18,Width=450,Height=35};Controls.Add(title);
+    public Control(Host h){host=h;Text="Samora ERP · 钐合ERP";Size=new Size(510,260);FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;Font=new Font("Microsoft YaHei UI",10);
+        var title=new Label(){Text="钐合ERP · 企业经营管理系统",Font=new Font("Microsoft YaHei UI",15,FontStyle.Bold),Left=24,Top=18,Width=450,Height=35};Controls.Add(title);
         status=new Label(){Left=25,Top=64,Width=450,Height=52,Text="准备启动本地系统……"};Controls.Add(status);
         open=new Button(){Text="打开工作台",Left=24,Top=128,Width=140,Height=38};stop=new Button(){Text="停止服务",Left=179,Top=128,Width=130,Height=38};var data=new Button(){Text="数据文件夹",Left=325,Top=128,Width=140,Height=38};
         Controls.AddRange(new System.Windows.Forms.Control[]{open,stop,data});open.Click+=(s,e)=>Launch();stop.Click+=(s,e)=>{host.Stop();status.Text="本地服务已停止。";};data.Click+=(s,e)=>Process.Start("explorer.exe", "\""+host.Data+"\"");
@@ -168,7 +172,7 @@ internal sealed class Control:Form {
                 using(var dlg=new SetupAccount()){if(dlg.ShowDialog(this)!=DialogResult.OK){status.Text="尚未初始化，请点击“打开工作台”继续。";return;}status.Text="正在初始化数据库……";Refresh();host.Init(dlg.AdminName,dlg.Email,dlg.Password);}
             }
             status.Text="正在启动……";Refresh();host.Start();status.Text="本机服务运行中："+host.Url+"\r\n关闭窗口会停止服务。";Process.Start(host.Url);
-        }catch(Exception ex){status.Text="操作失败；日志位于数据文件夹。";MessageBox.Show(ex.Message,"Samarium ERP",MessageBoxButtons.OK,MessageBoxIcon.Error);}
+        }catch(Exception ex){status.Text="操作失败；日志位于数据文件夹。";MessageBox.Show(ex.Message,"Samora ERP",MessageBoxButtons.OK,MessageBoxIcon.Error);}
     }
 }
 internal sealed class SetupAccount:Form{
