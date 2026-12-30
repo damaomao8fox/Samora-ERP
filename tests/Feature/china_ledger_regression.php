@@ -1,0 +1,92 @@
+<?php
+// Standalone isolated test: public identifiers below are synthetic; never opens an installed ERP database.
+use App\Services\ChinaAccounting\LedgerService;
+use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+
+chdir(dirname(__DIR__,2));
+foreach (['APP_ENV'=>'testing','DB_CONNECTION'=>'sqlite','DB_DATABASE'=>':memory:','DB_URL'=>'','SESSION_DRIVER'=>'array','CACHE_STORE'=>'array'] as $key=>$value) {
+    putenv("$key=$value"); $_ENV[$key]=$_SERVER[$key]=$value;
+}
+require 'vendor/autoload.php';
+$app=require 'bootstrap/app.php'; $app->make(Kernel::class)->bootstrap();
+config(['database.default'=>'sqlite','database.connections.sqlite.database'=>':memory:','database.connections.sqlite.url'=>null,'session.driver'=>'array','cache.default'=>'array']);
+set_exception_handler(function(Throwable $e) {fwrite(STDERR, $e->getMessage().PHP_EOL);exit(1);});
+DB::purge('sqlite');
+if (DB::connection()->getDatabaseName()!==':memory:') throw new RuntimeException('Refuse non-memory database');
+$m=require 'database/migrations/2026_12_30_000030_create_cn_accounting_tables.php'; $m->up();
+$n=0;
+$eq=function($got,$want,$what) use (&$n) {
+    if ($got!==$want) throw new RuntimeException("$what expected ".json_encode($want,256).' got '.json_encode($got,256));
+    echo 'PASS '.(++$n)." $what\n";
+};
+$denied=function(callable $fn,string $what) use ($eq) {
+    try {$fn();} catch (ValidationException|QueryException $e) {$eq(true,true,$what);return;}
+    throw new RuntimeException("Should reject: $what");
+};
+$svc=new LedgerService;
+$eq(DB::table('cn_books')->count(),0,'migration does not seed or reinterpret an existing book');
+$a=$svc->createBook('QA one','general','2026-01-01',71);
+$b=$svc->createBook('QA two','small','2026-01-01',72);
+$denied(fn()=>$svc->createBook('QA one','small','2026-01-01',71),'duplicate book name');
+$denied(fn()=>$svc->createBook('QA invalid','small','2026-02-30',71),'invalid calendar date');
+$denied(fn()=>$svc->createBook('QA invalid','other','2026-02-01',71),'unknown taxpayer type');
+$eq(DB::table('cn_accounts')->where('book_id',$a)->count(),69,'66 first-level base accounts plus 3 VAT detail codes');
+$eq(DB::table('cn_books')->where('id',$a)->value('currency'),'CNY','separate currency');
+$pair=fn($x,$y,$v,$partner=null)=>[['account_code'=>$x,'debit_cents'=>$v,'credit_cents'=>0,'partner'=>$partner],['account_code'=>$y,'debit_cents'=>0,'credit_cents'=>$v,'partner'=>$partner]];
+$opening=$svc->createDraft($a,'2026-01-01','opening',$pair('1002','3001',100000),71,null,'opening');
+$denied(fn()=>$svc->post($a,$opening,71),'cannot post unreviewed draft');
+$denied(fn()=>$svc->review($a,$opening,71),'maker cannot audit own voucher');
+$denied(fn()=>$svc->review($b,$opening,72),'cross-book voucher ID denied');
+$denied(fn()=>$svc->createDraft($a,'2026-01-01','opening twice',$pair('1002','3001',100000),71,null,'opening'),'single active opening');
+$denied(fn()=>$svc->createDraft($a,'2025-12-31','old',$pair('1002','3001',10),71),'no pre-inception vouchers');
+$denied(fn()=>$svc->createDraft($a,'2026-01-02','bad lines',[['account_code'=>'1002','debit_cents'=>60],['account_code'=>'5001','credit_cents'=>61]],71),'unbalanced cents denied');
+foreach ([0,-1,0.51,'1.20','1e2',true,'1000000000000000'] as $input) $denied(fn()=>$svc->createDraft($a,'2026-01-02','bad cents',$pair('1002','5001',$input),71),'invalid cents type/range');
+$denied(fn()=>$svc->createDraft($a,'2026-01-02','no partner',$pair('1122','5001',10),71),'AR requires partner');
+$svc->review($a,$opening,72); $svc->post($a,$opening,71);
+$saleLines=$pair('1122','5001',12345,'QA buyer');
+$ticket=$svc->createDraft($a,'2026-01-10','sale',$saleLines,71,'demo:sale:1','business');
+$eq($svc->createDraft($a,'2026-01-10','sale',$saleLines,71,'demo:sale:1','business'),$ticket,'idempotent exact retry');
+$denied(fn()=>$svc->createDraft($a,'2026-01-10','other',$saleLines,71,'demo:sale:1','business'),'source collision rejects different contents');
+$denied(fn()=>$svc->closePeriod($a,'2026-01',71),'open drafts block closing');
+$svc->review($a,$ticket,72); $svc->post($a,$ticket,71);
+$manual=$svc->createDraft($a,'2026-01-05','temporary',$pair('1002','5001',10),71);
+$denied(fn()=>$svc->editDraft($a,$manual,'2026-01-05','other',$pair('1002','5001',11),72),'only original maker can edit');
+$svc->editDraft($a,$manual,'2026-01-06','revised',$pair('1002','5001',21),71);
+$eq(DB::table('cn_voucher_lines')->where('voucher_id',$manual)->sum('debit_cents'),21,'draft revised atomically');
+$svc->voidDraft($a,$manual,71);
+$eq(DB::table('cn_vouchers')->where('id',$manual)->value('status'),'void','void retains audit row');
+$denied(fn()=>$svc->voidDraft($a,$ticket,71),'posted cannot void');
+$denied(fn()=>DB::table('cn_vouchers')->where('id',$ticket)->update(['summary'=>'changed']),'database trigger prevents posted header update');
+$denied(fn()=>DB::table('cn_voucher_lines')->where('voucher_id',$ticket)->delete(),'database trigger prevents posted line deletion');
+$foreign=DB::table('cn_accounts')->where(['book_id'=>$b,'code'=>'1002'])->value('id');
+$draft=$svc->createDraft($a,'2026-01-15','test scope',$pair('1002','5001',5),71);
+$denied(fn()=>DB::table('cn_voucher_lines')->insert(['voucher_id'=>$draft,'account_id'=>$foreign,'debit_cents'=>7,'credit_cents'=>0]),'database trigger rejects cross-book accounts');
+$svc->voidDraft($a,$draft,71);
+$tb=collect($svc->trialBalance($a,'2026-01-01','2026-01-31'))->keyBy('code');
+$eq($tb[1002]['opening_debit_cents'],100000,'initial funding is in opening balance');
+$eq($tb[1002]['debit_cents'],0,'opening is excluded from current movement');
+$eq($tb[1122]['closing_debit_cents'],12345,'AR includes only posted amounts');
+$eq($tb[5001]['closing_credit_cents'],12345,'credit balance signed correctly');
+$eq($tb->sum('closing_debit_cents'),$tb->sum('closing_credit_cents'),'closing trial balance matches');
+$eq($svc->accountEntries($a,'1122','2026-01-01','2026-01-31')->total(),1,'detail ledger exactly one posted AR line');
+$eq($svc->accountEntries($b,'1122','2026-01-01','2026-01-31')->total(),0,'detail ledger excludes other book');
+$denied(fn()=>$svc->closePeriod($a,'2026-02',71),'cannot skip an unclosed month');
+$svc->closePeriod($a,'2026-01',71);
+$eq($svc->createDraft($a,'2026-01-10','sale',$saleLines,71,'demo:sale:1','business'),$ticket,'retry after close returns existing voucher without mutation');
+$denied(fn()=>$svc->createDraft($a,'2026-01-19','new',$pair('1002','5001',3),71),'closed month cannot add voucher');
+$denied(fn()=>$svc->reverse($a,$ticket,'2026-01-31','old period',71),'no backdated reversal in closed month');
+$rev=$svc->reverse($a,$ticket,'2026-02-01','incorrect entry',71);
+$eq(DB::table('cn_vouchers')->where('id',$rev)->value('status'),'draft','reversal needs separate review');
+$denied(fn()=>$svc->reverse($a,$ticket,'2026-02-01','twice',71),'cannot reverse twice');
+$svc->review($a,$rev,72);$svc->post($a,$rev,71);
+$feb=collect($svc->trialBalance($a,'2026-02-01','2026-02-28'))->keyBy('code');
+$eq($feb[1122]['opening_debit_cents'],12345,'next period starts with prior AR');
+$eq($feb[1122]['closing_debit_cents'],0,'opposite posted entry clears receivable');
+$eq($feb[1122]['credit_cents'],12345,'reversal movement remains visible');
+$eq($feb[1002]['closing_debit_cents'],100000,'other accounts untouched');
+$eq(DB::select('PRAGMA foreign_key_check'),[],'foreign keys remain consistent');
+$m->down();
+echo "$n isolated ledger assertions passed.\n";

@@ -25,6 +25,15 @@
 
 @section ('content')
   <div class="p-0">
+    @can ('is-verified-admin')
+      <div class="card border-0 shadow-sm mt-3">
+        <div class="card-body d-flex flex-wrap align-items-center">
+          <strong class="mr-3">中国财务管理</strong>
+          <a class="btn btn-outline-primary mr-2 my-1" href="{{ route('cn.accounting.index') }}">中国财务账套</a>
+          <a class="btn btn-outline-primary my-1" href="{{ route('china-vat.index') }}">中国增值税</a>
+        </div>
+      </div>
+    @endcan
     {{--
     |
     | Upper part

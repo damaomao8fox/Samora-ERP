@@ -21,6 +21,17 @@ Auth::routes(['verify' => true, 'register' => false]);
 Route::get('/register', 'Auth\RegisterController@showRegistrationForm')->name('register');
 Route::post('/register', 'Auth\RegisterController@register')->middleware('throttle:10,1,registration:')->name('register.store');
 Route::middleware(['auth', 'verified', 'isAdmin'])->group(function () {
+    // China finance is isolated from legacy accounting and restricted to verified administrators.
+    Route::get('/dashboard/china-accounting', 'ChinaAccountingController@index')->name('cn.accounting.index');
+    Route::post('/dashboard/china-accounting', 'ChinaAccountingController@storeBook')->name('cn.accounting.books.store');
+    Route::get('/dashboard/china-accounting/{book}', 'ChinaAccountingController@show')->whereNumber('book')->name('cn.accounting.show');
+    Route::post('/dashboard/china-accounting/{book}/vouchers', 'ChinaAccountingController@storeVoucher')->whereNumber('book')->name('cn.accounting.vouchers.store');
+    Route::post('/dashboard/china-accounting/{book}/vouchers/{voucher}/{action}', 'ChinaAccountingController@transition')->whereNumber(['book','voucher'])->whereIn('action', ['review','post','reverse','void'])->name('cn.accounting.vouchers.transition');
+    Route::post('/dashboard/china-accounting/{book}/close', 'ChinaAccountingController@close')->whereNumber('book')->name('cn.accounting.close');
+    Route::get('/dashboard/china-vat', 'ChinaVatController@index')->name('china-vat.index');
+    Route::post('/dashboard/china-vat/records', 'ChinaVatController@storeRecord')->name('china-vat.records.store');
+    Route::post('/dashboard/china-vat/rules', 'ChinaVatController@storeRule')->name('china-vat.rules.store');
+    Route::post('/dashboard/china-vat/records/{record}/reverse', 'ChinaVatController@reverseRecord')->whereNumber('record')->name('china-vat.records.reverse');
     Route::get('/dashboard/admin-invitations', 'AdminInvitationController@index')->name('admin-invitations.index');
     Route::post('/dashboard/admin-invitations', 'AdminInvitationController@store')->middleware('throttle:10,1,admin-invite:')->name('admin-invitations.store');
     Route::get('/dashboard/positions', 'AdminPositionController@index')->name('positions.index');

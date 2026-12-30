@@ -234,6 +234,18 @@
     ])
   @endif
 
+  @can ('is-admin')
+    @include ('partials.dashboard.app-left-menu-button', [
+      'btnRoute' => 'cn.accounting.index',
+      'iconFaClass' => 'fas fa-book',
+      'btnText' => '中国财务账套',
+    ])
+    @include ('partials.dashboard.app-left-menu-button', [
+      'btnRoute' => 'china-vat.index',
+      'iconFaClass' => 'fas fa-calculator',
+      'btnText' => '中国增值税',
+    ])
+  @endcan
   @if (has_module('accounting'))
     @include ('partials.dashboard.app-left-menu-button', [
       'btnRoute' => 'dashboard-accounting',
