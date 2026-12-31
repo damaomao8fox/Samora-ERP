@@ -1,60 +1,62 @@
 name: samora_erp
-
 services:
-  app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: samora_erp_app
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:8010:80"
-    environment:
-      - APP_ENV=local
-      - DB_HOST=db
-      - DB_DATABASE=${DB_DATABASE:-samora_erp}
-      - DB_USERNAME=${DB_USERNAME:-samora_erp_user}
-      - DB_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in .env}
-    volumes:
-      - app-storage:/var/www/html/storage
-      - app-cache:/var/www/html/bootstrap/cache
-      - ./:/var/www/html
-      - /var/www/html/node_modules
-      - /var/www/html/vendor
-    depends_on:
-      - db
-    networks:
-      - app-network
-
   db:
     image: mysql:8.0
-    container_name: samora_erp_db
-    restart: unless-stopped
+    command: ["--log-bin-trust-function-creators=1"]
     environment:
-      MYSQL_DATABASE: ${DB_DATABASE:-samora_erp}
-      MYSQL_USER: ${DB_USERNAME:-samora_erp_user}
-      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: samora_erp
+      MYSQL_USER: samora_erp_user
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Run sh docker/init-env.sh .env.docker first}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Missing MySQL root password}
     volumes:
       - dbdata:/var/lib/mysql
-    ports:
-      - "127.0.0.1:21877:3306"
-    networks:
-      - app-network
-
-  redis:
-    image: redis:alpine
-    container_name: samora_erp_redis
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=tcp -h127.0.0.1 -u\"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -se 'SELECT 1' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 50
+      start_period: 30s
     restart: unless-stopped
-    networks:
-      - app-network
-
-networks:
-  app-network:
-    driver: bridge
-
+  app:
+    image: ${SAMORA_IMAGE:-samora-erp:local}
+    build:
+      context: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SAMORA_HTTP_PORT:-8010}:80"
+    environment:
+      APP_NAME: "钐合ERP"
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: ${APP_URL:-http://127.0.0.1:${SAMORA_HTTP_PORT:-8010}}
+      APP_KEY: ${APP_KEY:?Missing Laravel app key}
+      APP_LOCALE: zh_CN
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_DATABASE: samora_erp
+      DB_USERNAME: samora_erp_user
+      DB_PASSWORD: ${DB_PASSWORD:?Missing application database password}
+      CACHE_DRIVER: file
+      SESSION_DRIVER: file
+      SESSION_COOKIE: samora_erp_session
+      QUEUE_CONNECTION: sync
+      BROADCAST_DRIVER: log
+      MAIL_MAILER: array
+      MAIL_FROM_ADDRESS: nobody@example.invalid
+      MAIL_FROM_NAME: "钐合ERP"
+    volumes:
+      - app-storage:/var/www/html/storage
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/login') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 25
+      start_period: 30s
+    restart: unless-stopped
 volumes:
   app-storage:
-  app-cache:
   dbdata:
-    driver: local

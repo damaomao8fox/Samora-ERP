@@ -2,11 +2,12 @@
 
 [简体中文](README.md) | English
 
-Samora ERP is an independent development project (0.1.1-dev) targeting small and medium-sized trading and e-commerce businesses. It inherits the reviewed baseline of the upstream project but has its own application identity, future releases, and isolated settings and data. The independent GitHub repository is public.
+Samora ERP is an independent development project targeting small and medium-sized trading and e-commerce businesses. It inherits the reviewed baseline of the upstream project but has its own application identity, future releases, and isolated settings and data. The independent GitHub repository is public.
 
-- [v0.1.1-dev pre-release](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.1-dev)
+- [Linux x86_64: v0.1.2-dev offline Docker bundle and SHA-256](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.2-dev) · [Start here](docker/START-HERE.md). Includes both the app and MySQL images and binds only to localhost. This Linux packaging release does not replace the Windows installer.
+- [Windows v0.1.1-dev pre-release](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.1-dev)
 - [Windows x64 installer](https://github.com/damaomao8fox/Samora-ERP/releases/download/v0.1.1-dev/Samora-ERP-0.1.1-dev-Windows-x86_64-Setup.exe)
-- Release source: verified revision identified by the release tag and source-manifest.json; uninstall the prior version with data retention before installing an upgrade. No GitHub login is required to download.
+- Windows installer source: verified revision identified by the release tag and source-manifest.json; uninstall the prior version with data retention before installing an upgrade. No GitHub login is required to download.
 
 ### Core-first configuration
 
@@ -23,6 +24,18 @@ Sales, purchasing, products, inventory, customers, suppliers, Chinese accounting
 The Laravel 11 / PHP / Blade / Livewire / Bootstrap application uses SQLite for the Windows desktop and supports separately configured source deployments. Match dependencies to the committed lock files, make a new environment file and application key, and use a separate database. See [desktop Windows build sources](desktop/windows/README.md).
 
 This is a demonstration and development foundation, not certified production accounting or tax software. Business-to-ledger automation, statutory reports, cash flow, tax filing and complete security auditing are not yet implemented.
+
+## Build from source on Linux x86_64
+
+A source build needs network access for build dependencies. For offline installation from the release assets use the [bundle guide](docker/START-HERE.md) instead.
+
+```sh
+sh docker/init-env.sh .env.docker
+docker compose -p samora-erp-source --env-file .env.docker up -d --build --wait --wait-timeout 300
+docker compose -p samora-erp-source --env-file .env.docker exec app php docker/create-admin.php
+```
+
+Sign in at <http://127.0.0.1:8010/login>. Docker initializes core records only, not the Windows interview dataset. The database has no published host port. Keep your environment file, Compose project name and volumes; never use `down -v` if you need to retain data.
 
 ## Regression testing
 

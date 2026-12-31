@@ -1,0 +1,74 @@
+name: Build and verify Linux Docker release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag at the dispatched main commit (v0.1.2-dev)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+concurrency:
+  group: docker-release-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify source tag and release tooling
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" == 'v0.1.2-dev' ]]
+          test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$GITHUB_SHA"
+          if ! /usr/bin/python3 -c 'import yaml' 2>/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends python3-yaml
+          fi
+          docker compose version
+      - name: Build images from source and smoke-test the offline bundle
+        shell: bash
+        run: bash docker/build-linux-release.sh "$TAG" "$RUNNER_TEMP/release-out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: samora-linux-release
+          path: ${{ runner.temp }}/release-out/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+
+  attach:
+    needs: build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Attach verified assets only to the pre-existing draft
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" == 'v0.1.2-dev' ]]
+          test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" -n samora-linux-release --dir result
+          cd result
+          bundle="Samora-ERP-${TAG#v}-Linux-amd64-Docker.tar.gz"
+          sha256sum -c "$bundle.sha256"
+          # No clobber and no automatic publication. Both assets are required.
+          gh release upload "$TAG" "$bundle" "$bundle.sha256" --repo "$GITHUB_REPOSITORY"

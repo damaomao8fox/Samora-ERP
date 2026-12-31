@@ -27,3 +27,8 @@ yarn-error.log
 # Python regression test artifacts
 __pycache__/
 *.py[cod]
+
+# Generated Docker credentials; never commit or publish.
+.env.docker
+.env.docker.*
+!.env.docker.example

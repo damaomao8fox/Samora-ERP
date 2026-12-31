@@ -5,13 +5,14 @@
 
 **面向中小型商贸、电商企业的轻量级 ERP。**
 
-Samora ERP 目前为独立开发项目（0.1.1-dev），目标是将采购、销售、库存和财务整合到一个可追溯的业务系统中。原项目与新项目的源码、安装目录、账号和数据相互独立；已建立独立公开 GitHub 仓库。
+Samora ERP 是独立开发项目，目标是将采购、销售、库存和财务整合到一个可追溯的业务系统中。原项目与新项目的源码、安装目录、账号和数据相互独立；已建立独立公开 GitHub 仓库。
 
 ## 下载与安装
 
-- [v0.1.1-dev 开发版](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.1-dev)
+- [Linux x86_64：v0.1.2-dev Docker 离线发布包与 SHA-256](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.2-dev) · [安装指南](docker/START-HERE.md)。包含应用和 MySQL 镜像，无需单独拉取；只在本机开放 Web 端口。此版仅更新 Linux Docker 包，未重新发布 Windows EXE。
+- [Windows：v0.1.1-dev 开发版](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.1-dev)
 - [Windows x64 EXE 安装包](https://github.com/damaomao8fox/Samora-ERP/releases/download/v0.1.1-dev/Samora-ERP-0.1.1-dev-Windows-x86_64-Setup.exe)
-- 发布标签对应安装包已验证的源码（见 source-manifest.json）；如已安装旧版，请卸载时选择保留数据后再安装新版。
+- Windows 安装包的对应源码见其发布标签及 source-manifest.json；如已安装旧版，请卸载时选择保留数据后再安装新版。
 - 源码与安装包可公开访问与下载，无需登录。
 
 ## 已继承的业务能力
@@ -33,7 +34,7 @@ Samora ERP 目前为独立开发项目（0.1.1-dev），目标是将采购、销
 | --- | --- |
 | 前端 | Laravel Blade、Livewire、Bootstrap、Chart.js |
 | 后端 | PHP 8.2+、Laravel 11、Eloquent ORM |
-| 数据持久化 | SQLite（桌面）；MySQL 等（源码部署需单独配置验证） |
+| 数据持久化 | SQLite（Windows 桌面）；MySQL 8.0（Linux Docker） |
 | 桌面 | .NET Framework x64 启动、安装程序，绑定本机回环地址 |
 
 ## 本地开发
@@ -43,7 +44,15 @@ Samora ERP 目前为独立开发项目（0.1.1-dev），目标是将采购、销
 3. 配置后运行 php artisan migrate（开发空库），再启动 php artisan serve --host=127.0.0.1 --port=8010。不要对来源不明的既有数据库运行迁移。
 4. Windows 本地构建说明见 [desktop/windows](desktop/windows/README.md)。双项目安装目录、SQLite 文件、注册表、互斥锁和数据标识应保持独立。
 
-本地 Docker Compose 使用独立容器 samora_erp_app、samora_erp_db 和 samora_erp_redis。复制 .env.docker.example 为 .env，分别设置 DB_PASSWORD 与 MYSQL_ROOT_PASSWORD 的强密码后，再运行 docker compose up -d --build。Web 端口仅绑定 127.0.0.1:8010，MySQL 宿主端口为 127.0.0.1:21877，数据库名 samora_erp。
+从源码在 Linux x86_64 构建（需要联网拉取构建依赖；安装离线包请改看[发布包指南](docker/START-HERE.md)）：
+
+```sh
+sh docker/init-env.sh .env.docker
+docker compose -p samora-erp-source --env-file .env.docker up -d --build --wait --wait-timeout 300
+docker compose -p samora-erp-source --env-file .env.docker exec app php docker/create-admin.php
+```
+
+默认通过 <http://127.0.0.1:8010/login> 登录。首次用终端交互创建管理员；Docker 仅初始化基础数据，不复制 Windows 演示库。数据库无对外端口，数据库和应用文件保存在命名卷中。重启沿用同一个项目名和密钥，勿用 `down -v`。
 
 ## 下一阶段
 
