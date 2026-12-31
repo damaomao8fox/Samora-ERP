@@ -44,8 +44,10 @@ def read_source(path):
 def npm_graph(content, name):
     manifest = json.loads(content)
     manifest.pop('name', None)
+    manifest.pop('version', None)  # project metadata, not a dependency version
     if name == 'package-lock.json' and '' in manifest.get('packages', {}):
         manifest['packages'][''].pop('name', None)
+        manifest['packages'][''].pop('version', None)
     return manifest
 
 head = git('rev-parse', 'HEAD').decode().strip()
@@ -60,13 +62,15 @@ runtime_digest = hashlib.sha256()
 with args.runtime_payload.open('rb') as fp:
     for block in iter(lambda: fp.read(1024*1024), b''):
         runtime_digest.update(block)
-if base == 'a37e8ed733eb7b0468f16472abcdb41fec3272f3':
-    check(runtime_digest.hexdigest() == 'e5de823bbe9b9da5634edb7487f2daa5faedc9c2efb19b3dfce25807b6fe53fb',
-          'Runtime archive is not the verified v1.0.0 base payload.')
-
-if base == '79a2bfc5ef774e355dfa70cb7e548b60d909e1c6':
-    check(runtime_digest.hexdigest() == '4e78c38b311df68c41e45f6575b2949842c8079cc3b1a6bb976225cab0d07ff8',
-          'Runtime archive is not the verified Samora 0.1.0-dev payload.')
+# Fail closed: only verified source/runtime pairs can supply unchanged binary dependencies.
+verified_runtimes = {
+    'a37e8ed733eb7b0468f16472abcdb41fec3272f3': 'e5de823bbe9b9da5634edb7487f2daa5faedc9c2efb19b3dfce25807b6fe53fb',
+    '79a2bfc5ef774e355dfa70cb7e548b60d909e1c6': '4e78c38b311df68c41e45f6575b2949842c8079cc3b1a6bb976225cab0d07ff8',
+    '27e527518418b6b8e394df72ed10bb087bb7f498': 'a0ee0a9b10f2673e2b4aef9c14163b5da7ddcfac2a271cfba32e8d96922fcd17',
+}
+check(base in verified_runtimes and runtime_digest.hexdigest() == verified_runtimes[base],
+      'Unverified runtime input or source base; use a documented matching pair.')
+version = read_source('VERSION').decode('ascii').strip()
 
 desktop_files = ('desktop-init.php','desktop-upgrade.php','desktop-upgrade-migrations.json',
                  'desktop-demo-data.json','desktop-demo-seed.php','desktop-router.php')
@@ -76,7 +80,7 @@ allowed_root_files = {
     '.env.example','.env.docker.example','.gitignore','CODE_OF_CONDUCT.md','Dockerfile',
     'apache-config.conf','app-install.sh','artisan','composer.json','composer.lock','docker-compose.yml',
     'package-lock.json','package.json','phpunit.xml','server.php','webpack.mix.js',
-    'README.md','README.en.md','CHANGELOG.md','LICENSE','UPSTREAM.md',
+    'README.md','README.en.md','CHANGELOG.md','LICENSE','UPSTREAM.md','VERSION',
 }
 overlays = {}
 with zipfile.ZipFile(args.runtime_payload) as src:
@@ -86,7 +90,7 @@ with zipfile.ZipFile(args.runtime_payload) as src:
               'Source/runtime lockfile mismatch: '+lock)
     check(all(f in src.namelist() for f in required),'Missing runtime assets.')
     for path in sorted(changed):
-        if path.startswith('desktop/windows/') or path == '.dockerignore':
+        if path.startswith(('desktop/windows/', '.github/', 'docker/', 'scripts/release/', 'release/')) or path in {'.dockerignore', '.gitattributes', 'scripts/verify-platform-release.py', 'tests/test_verify_platform_release.py'}:
             continue
         if path.startswith('storage/app/public/') and read_source(path) is None:
             # Permit removal of a tracked base artwork, never include arbitrary uploads.
@@ -102,7 +106,7 @@ with zipfile.ZipFile(args.runtime_payload) as src:
         data = read_source(path)
         if path in {'package.json','package-lock.json'}:
             check(data is not None and npm_graph(data,path)==npm_graph(git('show',base+':'+path),path),
-                  'npm inputs changed beyond the project name: rebuild frontend first.')
+                  'npm dependency inputs changed: rebuild frontend first.')
         overlays['app/'+path] = data
     # A trusted upstream archive includes binaries and default logos absent from Git.
     # Ship only the rebuilt product executables and this product's own public logo.
@@ -136,7 +140,7 @@ with zipfile.ZipFile(output/'payload.zip') as z:
     check(all(f in names for f in required), 'Missing packaged runtime dependency.')
     print('Verified',len(names),'archive entries.')
 manifest = {
-    'product':'Samora ERP','development_version':'0.1.1-dev','source_commit':head,
+    'product':'Samora ERP','version':version,'source_commit':head,
     'source_mode':'working-tree' if args.working_tree else 'clean-commit',
     'runtime_base_commit':base,'runtime_payload_sha256':runtime_digest.hexdigest(),
     'overlays':[{'path':p,'sha256':hashlib.sha256(b).hexdigest() if b is not None else None} for p,b in sorted(overlays.items())],

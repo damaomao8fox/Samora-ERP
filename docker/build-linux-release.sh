@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Release builder for an isolated Linux x86_64 Docker engine, not an existing ERP instance.
 set -euo pipefail
-tag="${1:?usage: build-linux-release.sh v0.1.2-dev NEW_OUTPUT_DIR}"
+tag="${1:?usage: build-linux-release.sh vMAJOR.MINOR.PATCH NEW_OUTPUT_DIR}"
 out="${2:?supply a new output directory}"
-[[ "$tag" == 'v0.1.2-dev' ]]
+stable='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+[[ "$tag" =~ $stable ]] || { echo 'Expected stable vMAJOR.MINOR.PATCH tag' >&2; exit 2; }
 test "$(uname -sm)" = 'Linux x86_64'
 root="$(git rev-parse --show-toplevel)"
 cd "$root"
@@ -11,6 +12,7 @@ revision="$(git rev-parse 'HEAD^{commit}')"
 test "$(git rev-parse "refs/tags/$tag^{commit}")" = "$revision"
 test -z "$(git status --porcelain --untracked-files=normal)"
 version="${tag#v}"
+test "$(git show "$revision:VERSION")" = "$version"
 test ! -e "$out"
 mkdir -p "$out"
 out="$(cd "$out" && pwd)"
@@ -110,4 +112,24 @@ test "$(arch "$app")" = linux/amd64
 test "$(arch "$db")" = linux/amd64
 test "$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$app")" = "$revision"
 python3 tests/docker_release_smoke.py --compose-file "$offline/compose.yaml"
+# Emit only public build facts, and only after the reloaded bundle passes smoke tests.
+# The sidecar permits cross-platform release gating without downloading images.tar.
+python3 - "$out" "$bundle" "$version" "$revision" "$app_id" "$db_id" "$db_source" <<'PY'
+import json, sys
+from pathlib import Path
+out, bundle, version, revision, app_id, db_id, db_source = sys.argv[1:]
+out = Path(out)
+asset = out / (bundle + '.tar.gz')
+sha, name = (out / (asset.name + '.sha256')).read_text(encoding='ascii').split()
+if name != asset.name:
+    raise SystemExit('Unexpected archive in checksum file')
+public = {
+    'schema_version': 1, 'version': version, 'tag': 'v' + version,
+    'source_commit': revision, 'platform': 'linux', 'architecture': 'amd64',
+    'app_image_id': app_id, 'db_image_id': db_id, 'db_upstream_digest': db_source,
+    'bundle': asset.name, 'sha256': sha, 'bytes': asset.stat().st_size,
+    'qualified': True,
+}
+(out / (bundle + '-manifest.json')).write_text(json.dumps(public, indent=2)+'\n', encoding='utf-8')
+PY
 echo "Verified offline Linux/amd64 bundle: $bundle.tar.gz"

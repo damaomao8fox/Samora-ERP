@@ -15,9 +15,6 @@ using System.Reflection;
 [assembly: AssemblyTitle("Samora ERP（钐合ERP）")]
 [assembly: AssemblyProduct("Samora ERP")]
 [assembly: AssemblyDescription("Samora ERP Chinese Windows x64 launcher")]
-[assembly: AssemblyVersion("0.1.1.0")]
-[assembly: AssemblyFileVersion("0.1.1.0")]
-[assembly: AssemblyInformationalVersion("0.1.1-dev")]
 
 internal static class Program {
     internal static string LocalData {get {return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SamoraERP","Desktop");}}

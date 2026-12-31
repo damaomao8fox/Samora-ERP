@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing release tag at the dispatched main commit (v0.1.2-dev)
+        description: Existing stable release tag (vMAJOR.MINOR.PATCH) at the dispatched main commit
         required: true
         type: string
 
@@ -30,8 +30,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$TAG" == 'v0.1.2-dev' ]]
+          stable='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+          [[ "$TAG" =~ $stable ]]
           test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$GITHUB_SHA"
+          test "$(git show "$GITHUB_SHA:VERSION")" = "${TAG#v}"
           if ! /usr/bin/python3 -c 'import yaml' 2>/dev/null; then
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends python3-yaml
@@ -63,12 +65,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$TAG" == 'v0.1.2-dev' ]]
+          stable='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+          [[ "$TAG" =~ $stable ]]
           test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" -n samora-linux-release --dir result
           cd result
           bundle="Samora-ERP-${TAG#v}-Linux-amd64-Docker.tar.gz"
           sha256sum -c "$bundle.sha256"
-          # No clobber and no automatic publication. Both assets are required.
-          gh release upload "$TAG" "$bundle" "$bundle.sha256" --repo "$GITHUB_REPOSITORY"
+          manifest="${bundle%.tar.gz}-manifest.json"
+          # Recheck the manifest against the downloaded asset and dispatched revision.
+          jq -e --arg tag "$TAG" --arg revision "$GITHUB_SHA" --arg bundle "$bundle" \
+            --arg sha "$(cut -d' ' -f1 "$bundle.sha256")" --argjson bytes "$(stat -c%s "$bundle")" \
+            '.schema_version == 1 and .tag == $tag and .version == ($tag | ltrimstr("v"))
+             and .source_commit == $revision and .platform == "linux" and .architecture == "amd64"
+             and .qualified == true and .bundle == $bundle and .sha256 == $sha and .bytes == $bytes
+             and (.app_image_id | test("^sha256:[a-f0-9]{64}$"))
+             and (.db_image_id | test("^sha256:[a-f0-9]{64}$"))' "$manifest" > /dev/null
+          # No clobber and no automatic publication. All three assets are required.
+          gh release upload "$TAG" "$bundle" "$bundle.sha256" "$manifest" --repo "$GITHUB_REPOSITORY"

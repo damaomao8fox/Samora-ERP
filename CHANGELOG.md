@@ -1,5 +1,14 @@
 # Samora ERP 变更记录
 
+## 1.0.0（双平台统一版本）
+
+- Windows x64 安装包和 Linux x86_64 离线 Docker 包使用同一源码提交、版本号和发布标签。此版本统一打包与发布方式，不表示两端使用相同的数据库或演示数据。
+- Windows 保留 SQLite 虚构演示数据；Linux 使用 MySQL 8 和基础初始化数据。升级备份和安装说明见 [README](README.md)。
+
+## 0.1.2-dev（Linux 开发版）
+
+- 提供面向 Linux x86_64 的离线 Docker 包，包含应用和 MySQL 镜像；该标签未重新发布 Windows 安装包。
+
 ## 0.1.1-dev
 
 - 默认仅启用核心业务，非核心模块可选启用。

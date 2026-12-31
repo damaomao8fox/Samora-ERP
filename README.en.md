@@ -4,10 +4,22 @@
 
 Samora ERP is an independent development project targeting small and medium-sized trading and e-commerce businesses. It inherits the reviewed baseline of the upstream project but has its own application identity, future releases, and isolated settings and data. The independent GitHub repository is public.
 
-- [Linux x86_64: v0.1.2-dev offline Docker bundle and SHA-256](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.2-dev) · [Start here](docker/START-HERE.md). Includes both the app and MySQL images and binds only to localhost. This Linux packaging release does not replace the Windows installer.
-- [Windows v0.1.1-dev pre-release](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.1-dev)
-- [Windows x64 installer](https://github.com/damaomao8fox/Samora-ERP/releases/download/v0.1.1-dev/Samora-ERP-0.1.1-dev-Windows-x86_64-Setup.exe)
-- Windows installer source: verified revision identified by the release tag and source-manifest.json; uninstall the prior version with data retention before installing an upgrade. No GitHub login is required to download.
+## Downloads · v1.0.0
+
+Windows and Linux use [one release tag and source revision](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v1.0.0). Choose the package for your operating system.
+
+| Platform | Download | First run |
+| --- | --- | --- |
+| Windows x64 | [EXE installer](https://github.com/damaomao8fox/Samora-ERP/releases/download/v1.0.0/Samora-ERP-1.0.0-Windows-x86_64-Setup.exe) | Create your own administrator account. The local SQLite database includes fictional interview data. |
+| Linux x86_64 (amd64) | [Offline Docker bundle](https://github.com/damaomao8fox/Samora-ERP/releases/download/v1.0.0/Samora-ERP-1.0.0-Linux-amd64-Docker.tar.gz) · [SHA-256](https://github.com/damaomao8fox/Samora-ERP/releases/download/v1.0.0/Samora-ERP-1.0.0-Linux-amd64-Docker.tar.gz.sha256) | Follow the [installation guide](docker/START-HERE.md) to verify and load the app and MySQL 8 images, then create an administrator. Only core records are seeded, not the Windows interview data. |
+
+**Upgrading:** On Windows, close the app and back up your data, uninstall the previous version with data retention selected, then install the new EXE. On Linux, make sure you can restore your database, uploads and original `.env.docker`. Keep the same Compose project name, credentials and volumes; do not use `down -v`. Business data is not transferred or synchronized between platforms.
+
+**Release policy:** Both platforms take the product version from the root [VERSION](VERSION) file and share one source commit and `v<version>` tag. Publish both downloads in one GitHub Release only after both builds and their verification pass. This policy does not auto-update existing installations.
+
+Before publishing a draft release, maintainers run `python scripts/verify-platform-release.py --version 1.0.0` to check the tag, source commit and hashes of both builds. Substitute the new version on future releases. Git and an authenticated GitHub CLI are required; use `--gh` to specify the CLI path.
+
+Historical development builds: [Windows v0.1.1-dev](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.1-dev) and [Linux v0.1.2-dev](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.2-dev). See the [change log](CHANGELOG.md).
 
 ### Core-first configuration
 

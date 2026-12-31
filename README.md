@@ -7,13 +7,22 @@
 
 Samora ERP 是独立开发项目，目标是将采购、销售、库存和财务整合到一个可追溯的业务系统中。原项目与新项目的源码、安装目录、账号和数据相互独立；已建立独立公开 GitHub 仓库。
 
-## 下载与安装
+## 下载与安装 · v1.0.0
 
-- [Linux x86_64：v0.1.2-dev Docker 离线发布包与 SHA-256](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.2-dev) · [安装指南](docker/START-HERE.md)。包含应用和 MySQL 镜像，无需单独拉取；只在本机开放 Web 端口。此版仅更新 Linux Docker 包，未重新发布 Windows EXE。
-- [Windows：v0.1.1-dev 开发版](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.1-dev)
-- [Windows x64 EXE 安装包](https://github.com/damaomao8fox/Samora-ERP/releases/download/v0.1.1-dev/Samora-ERP-0.1.1-dev-Windows-x86_64-Setup.exe)
-- Windows 安装包的对应源码见其发布标签及 source-manifest.json；如已安装旧版，请卸载时选择保留数据后再安装新版。
-- 源码与安装包可公开访问与下载，无需登录。
+Windows 和 Linux 使用[同一个版本标签和源码](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v1.0.0)。请按运行环境选择，不需要同时安装两个版本。
+
+| 平台 | 下载 | 首次使用 |
+| --- | --- | --- |
+| Windows x64 | [EXE 安装包](https://github.com/damaomao8fox/Samora-ERP/releases/download/v1.0.0/Samora-ERP-1.0.0-Windows-x86_64-Setup.exe) | 安装后创建自己的管理员账号；本地 SQLite 数据库附带虚构的面试演示数据。 |
+| Linux x86_64（amd64） | [Docker 离线包](https://github.com/damaomao8fox/Samora-ERP/releases/download/v1.0.0/Samora-ERP-1.0.0-Linux-amd64-Docker.tar.gz) · [SHA-256](https://github.com/damaomao8fox/Samora-ERP/releases/download/v1.0.0/Samora-ERP-1.0.0-Linux-amd64-Docker.tar.gz.sha256) | 按[安装指南](docker/START-HERE.md)校验并导入应用和 MySQL 8 镜像，再创建管理员。只初始化系统基础记录，不含 Windows 面试演示数据。 |
+
+**从旧版升级：** Windows 请先退出程序并备份数据，卸载旧版时选择“保留数据”，再运行新安装包。Linux 请先备份并验证数据库、上传文件和原有 `.env.docker` 可恢复；沿用原 Compose 项目名、凭据和数据卷，不要执行 `down -v`。两个平台不自动迁移或同步业务数据。
+
+**后续发布约定：** 两个平台从[根目录 VERSION](VERSION)读取同一个产品版本号，使用同一源码提交和 `v<版本号>` 标签。两端构建和验证都通过后，才在同一个 GitHub Release 公开下载。版本同步不代表已安装的软件会自动更新。
+
+维护者在发布草稿阶段运行 `python scripts/verify-platform-release.py --version 1.0.0`，核对标签、源码提交和两端产物的哈希；后续版本请替换版本号。需要 Git 和已登录的 GitHub CLI，可用 `--gh` 指定其路径。
+
+历史开发版：[Windows v0.1.1-dev](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.1-dev)、[Linux v0.1.2-dev](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.2-dev)。详见[变更记录](CHANGELOG.md)。
 
 ## 已继承的业务能力
 

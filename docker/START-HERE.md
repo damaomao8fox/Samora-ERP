@@ -1,18 +1,23 @@
 # 钐合ERP：Linux x86_64 离线安装 / Offline Linux installation
 
-**版本：v0.1.2-dev。** 适合在本机运行 ERP 功能演示或开发验证。包含钐合ERP应用和 MySQL 8.0 两个 Linux/amd64 镜像；启动不需要访问镜像仓库、安装 PHP、Composer 或 Node.js。需要已安装并运行的 Docker Engine、Docker Compose v2 插件，以及 `sh`、OpenSSL、GNU tar 和 sha256sum。ARM64 和公网生产部署不在本次验证范围内。
+适合在本机运行 ERP 功能演示或开发验证。包含钐合ERP应用和 MySQL 8.0 两个 Linux/amd64 镜像；启动不需要访问镜像仓库、安装 PHP、Composer 或 Node.js。需要已安装并运行的 Docker Engine、Docker Compose v2 插件，以及 `sh`、OpenSSL、GNU tar 和 sha256sum。ARM64 和公网生产部署不在本次验证范围内。
 
 ## 1. 下载、校验、导入
 
-在 [GitHub 发布页](https://github.com/damaomao8fox/Samora-ERP/releases/tag/v0.1.2-dev) 下载下列压缩包和同名 `.sha256` 到同一目录，在 Linux 终端运行：
+在 [GitHub 发布页](https://github.com/damaomao8fox/Samora-ERP/releases) 选择要安装的版本，将该版本的 Linux/amd64 压缩包与同名 `.sha256` 文件下载到同一个新目录。不要混入其他版本的压缩包。在这个目录的 Linux 终端运行：
 
 ```sh
-B=Samora-ERP-0.1.2-dev-Linux-amd64-Docker
-sha256sum -c "$B.tar.gz.sha256"  # 必须显示 OK
-tar -xzf "$B.tar.gz"
-cd "$B"
-sha256sum -c CONTENTS.sha256
-docker load -i images.tar
+set -- Samora-ERP-*-Linux-amd64-Docker.tar.gz
+if [ "$#" -eq 1 ] && [ -f "$1" ]; then
+  B=${1%.tar.gz}
+  sha256sum -c "$B.tar.gz.sha256" &&
+    tar -xzf "$B.tar.gz" &&
+    cd "$B" &&
+    sha256sum -c CONTENTS.sha256 &&
+    docker load -i images.tar
+else
+  printf '%s\n' '此目录应当只含一个 Linux/amd64 发行压缩包。' >&2
+fi
 ```
 
 `BUILD-INFO.txt` 记录了源码提交、镜像 ID 和上游数据库镜像摘要。本包不含 .env、用户资料、数据库副本或默认管理员密码。
@@ -42,6 +47,6 @@ docker compose -p samora-erp-demo --env-file .env.docker -f compose.yaml up -d -
 
 ## English quick reference
 
-Download the matching archive and checksum from the release page. On x86_64 Linux with Docker Engine, Compose v2 and OpenSSL installed, follow the three command blocks above. Verify both checksums, load the two included images, then create a private environment file. Start Compose with `--no-build --pull never` and create your first administrator at the interactive terminal prompt. Sign in at **http://127.0.0.1:8010/login**. This release initializes core database records only; it does not contain Windows interview fixtures, real data or shared credentials.
+Choose the desired release and download its matching Linux archive and checksum into a new directory. Run the first block in that directory; do not mix archives from multiple releases. On x86_64 Linux with Docker Engine, Compose v2 and OpenSSL installed, follow the three command blocks above. Verify both checksums, load the two included images, then create a private environment file. Start Compose with `--no-build --pull never` and create your first administrator at the interactive terminal prompt. Sign in at **http://127.0.0.1:8010/login**. This release initializes core database records only; it does not contain Windows interview fixtures, real data or shared credentials.
 
 Use the same Compose project name, private environment and named volumes on restart. `down` keeps the volumes; **do not use `down -v`** for an installation you want to keep. Back up the database and uploaded files together with the private keys before upgrading. Only the application is published on loopback. This is a local demonstration/development build, not a hardened public service or certified accounting system.

@@ -11,12 +11,9 @@ using System.Linq;
 [assembly: AssemblyTitle("Samora ERP（钐合ERP）安装程序")]
 [assembly: AssemblyProduct("Samora ERP（钐合ERP）")]
 [assembly: AssemblyDescription("Samora ERP x64 offline installer")]
-[assembly: AssemblyVersion("0.1.1.0")]
-[assembly: AssemblyFileVersion("0.1.1.0")]
-[assembly: AssemblyInformationalVersion("0.1.1-dev")]
 
 internal static class InstallPaths {
-    internal const string Source="samora-erp-0.1.1-dev";
+    internal const string Source="samora-erp-"+ReleaseVersion.Value;
     internal const string Marker="SamoraERP-Desktop:"+Source;
     internal const string DataMarker="SamoraERP-Desktop:data-v1";
     internal const string UninstallKey=@"Software\Microsoft\Windows\CurrentVersion\Uninstall\SamoraERPDesktop";
@@ -48,14 +45,15 @@ internal static class InstallPaths {
     }
     internal static void VerifyInstalled(string root){
         AssertMarker(root,"install.marker",Marker);
-        foreach(string name in new[]{"Samora.exe","Uninstall.exe","php/php.exe","php/php.ini","app/vendor/autoload.php","app/lang/zh_CN.json","app/public/css/app.css","app/public/js/app.js","app/public/favicon.ico","app/storage/app/public/samora-erp.svg","app/desktop-init.php","app/desktop-upgrade.php","app/desktop-upgrade-migrations.json","app/database/migrations/2026_12_30_000050_create_module_flags_table.php","app/config/modules.php","app/desktop-demo-seed.php","app/desktop-demo-data.json","app/desktop-router.php","app/LICENSE","app/README.md"})
+        foreach(string name in new[]{"Samora.exe","Uninstall.exe","php/php.exe","php/php.ini","app/vendor/autoload.php","app/lang/zh_CN.json","app/public/css/app.css","app/public/js/app.js","app/public/favicon.ico","app/storage/app/public/samora-erp.svg","app/desktop-init.php","app/desktop-upgrade.php","app/desktop-upgrade-migrations.json","app/database/migrations/2026_12_30_000050_create_module_flags_table.php","app/config/modules.php","app/desktop-demo-seed.php","app/desktop-demo-data.json","app/desktop-router.php","app/LICENSE","app/README.md","app/VERSION"})
             if(!File.Exists(Path.Combine(root,name.Replace('/',Path.DirectorySeparatorChar))))throw new IOException("安装文件缺失："+name);
+        if(File.ReadAllText(Path.Combine(root,"app","VERSION")).Trim()!=ReleaseVersion.Value)throw new InvalidDataException("Installer and application release versions do not match.");
     }
     internal static void SetupRegistration(string root,string keyPath=null,string shortcutPath=null){ keyPath=keyPath??UninstallKey;shortcutPath=shortcutPath??Shortcut;
         using(var key=Registry.CurrentUser.CreateSubKey(keyPath)){
             var existing=key.GetValue("InstallLocation") as string;
             if(!string.IsNullOrEmpty(existing)&&!string.Equals(existing,root,StringComparison.OrdinalIgnoreCase))throw new IOException("已有不同的卸载登记。");
-            key.SetValue("DisplayName","Samora ERP（钐合ERP）");key.SetValue("DisplayVersion","0.1.1-dev");key.SetValue("Publisher","Samora ERP");key.SetValue("InstallLocation",root);
+            key.SetValue("DisplayName","Samora ERP（钐合ERP）");key.SetValue("DisplayVersion",ReleaseVersion.Value);key.SetValue("Publisher","Samora ERP");key.SetValue("InstallLocation",root);
             key.SetValue("DisplayIcon",Path.Combine(root,"Samora.exe"));key.SetValue("UninstallString",Quote(Path.Combine(root,"Uninstall.exe")));key.SetValue("NoModify",1,RegistryValueKind.DWord);key.SetValue("NoRepair",1,RegistryValueKind.DWord);
         }
         if(File.Exists(shortcutPath))throw new IOException("桌面已存在同名快捷方式，请先移除或重命名。");
@@ -83,7 +81,7 @@ internal static class Setup {
         var path=InstallPaths.App;
         try{
             if(Directory.Exists(path)){MessageBox.Show("已存在钐合ERP安装目录。请先通过卸载程序选择保留数据，再安装新版。\r\n"+path,"Samora ERP 安装",MessageBoxButtons.OK,MessageBoxIcon.Information);return 1;}
-            if(MessageBox.Show("安装 Samora ERP（钐合ERP） 0.1.1-dev · 核心模块版（Windows x64）？\r\n\r\n安装目录："+path+"\r\n\r\n无需单独安装 PHP、Node.js 或 MySQL。新建数据库时预置虚构演示数据；不导入或覆盖其他应用的数据。","Samora ERP 安装",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return 0;
+            if(MessageBox.Show("安装 Samora ERP（钐合ERP） "+ReleaseVersion.Value+" · 核心模块版（Windows x64）？\r\n\r\n安装目录："+path+"\r\n\r\n无需单独安装 PHP、Node.js 或 MySQL。新建数据库时预置虚构演示数据；不导入或覆盖其他应用的数据。","Samora ERP 安装",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return 0;
             using(var gate=new Mutex(false,@"Local\SamoraERP_Desktop_Setup")){
                 if(!gate.WaitOne(0))throw new IOException("另一个安装程序正在运行。");
                 try{
@@ -127,7 +125,7 @@ internal static class Setup {
         try{
             string app=Path.Combine(root,"a"),data=Path.Combine(root,"d");
             Extract(app);InstallPaths.VerifyInstalled(app);
-            string qaKey=@"Software\SamoraERP-QA\"+Guid.NewGuid().ToString("N"); string qaShortcut=Path.Combine(root,"qa.lnk"); try {InstallPaths.SetupRegistration(app,qaKey,qaShortcut); using(var key=Registry.CurrentUser.OpenSubKey(qaKey)){if(key==null||!string.Equals(key.GetValue("InstallLocation") as string,app,StringComparison.OrdinalIgnoreCase)||!File.Exists(qaShortcut))throw new IOException("Registration smoke failed");} } finally {InstallPaths.RemoveRegistration(app,qaKey,qaShortcut);} if(File.Exists(qaShortcut)||Registry.CurrentUser.OpenSubKey(qaKey)!=null)throw new IOException("Registration cleanup failed");
+            string qaKey=@"Software\SamoraERP-QA\"+Guid.NewGuid().ToString("N"); string qaShortcut=Path.Combine(root,"qa.lnk"); try {InstallPaths.SetupRegistration(app,qaKey,qaShortcut); using(var key=Registry.CurrentUser.OpenSubKey(qaKey)){if(key==null||(string)key.GetValue("DisplayVersion")!=ReleaseVersion.Value||!string.Equals(key.GetValue("InstallLocation") as string,app,StringComparison.OrdinalIgnoreCase)||!File.Exists(qaShortcut))throw new IOException("Registration smoke failed");} } finally {InstallPaths.RemoveRegistration(app,qaKey,qaShortcut);} if(File.Exists(qaShortcut)||Registry.CurrentUser.OpenSubKey(qaKey)!=null)throw new IOException("Registration cleanup failed");
             var p=Process.Start(new ProcessStartInfo(Path.Combine(app,"Samora.exe"),"--smoke-test "+InstallPaths.Quote(data)){UseShellExecute=false,CreateNoWindow=true});
             if(!p.WaitForExit(240000)){p.Kill();throw new TimeoutException("Launcher smoke timed out");}
             if(p.ExitCode!=0)throw new Exception(File.Exists(Path.Combine(data,"smoke-result.txt"))?File.ReadAllText(Path.Combine(data,"smoke-result.txt")):"Launcher smoke failed");
